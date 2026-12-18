@@ -8,34 +8,17 @@ A large-scale audio-visual dialogue dataset with real-time interruptions, self-r
 [![Hugging Face — coming soon](assets/huggingface.svg)](https://huggingface.co/datasets?search=VisualFD-27k)
 [![Dataset overview](assets/dataset.svg)](https://slai-aitp.github.io/VisualFD-27K/dataset.html)
 
-<table width="100%">
-  <tr>
-    <td width="33%" align="center">
-      <h3>27.3K</h3>
-      <p>Interaction hours</p>
-    </td>
-    <td width="34%" align="center">
-      <h3>597,705</h3>
-      <p>Chinese &amp; English dialogues</p>
-    </td>
-    <td width="33%" align="center">
-      <h3>300,908</h3>
-      <p>Source videos</p>
-    </td>
-  </tr>
-  <tr>
-    <td colspan="2" valign="top">
-      <h3><a href="https://slai-aitp.github.io/VisualFD-27K/#examples">▶ Watch the demos →</a></h3>
-      <p><strong>Self-revision · User interruption</strong><br>Five conversations with synchronized video, speech and bilingual transcripts.</p>
-      <p>Select <strong>Play highlight</strong> to hear the key moment.</p>
-    </td>
-    <td valign="top">
-      <h3>🤗 Get the dataset</h3>
-      <p><strong>Full release coming soon.</strong></p>
-      <p><a href="https://huggingface.co/datasets?search=VisualFD-27k">Search Hugging Face →</a></p>
-    </td>
-  </tr>
-</table>
+---
+
+**27.3K** interaction hours · **597,705** dialogues · **300,908** videos · Chinese & English
+
+### [▶ Explore the interactive demos →](https://slai-aitp.github.io/VisualFD-27K/#examples)
+
+**Self-revision · User interruption** — five conversations with synchronized video, speech and bilingual transcripts. Select **Play highlight** to hear the key moment.
+
+**[🤗 Full dataset on Hugging Face →](https://huggingface.co/datasets?search=VisualFD-27k)** — Coming soon. The link currently opens the VisualFD-27k search page.
+
+---
 
 [Introduction](#introduction) · [Dataset](#dataset) · [Examples](#examples) · [Download](#download) · [Paper](#paper-and-data)
 
@@ -87,24 +70,11 @@ Select **User** or **Assistant** beside the waveforms to hear either speaker ind
 **Paper PDF coming soon.** The paper link is reserved for the public version. Citation information and release terms will be added with the paper and dataset release. Original video and voice materials remain subject to their source terms.
 
 <details>
-<summary>Run the project page locally</summary>
+<summary>Publishing the demo page</summary>
 
-With Python 3.8 or later, run the launcher from the repository root.
+The complete project page, including the five conversations and separate speaker tracks, is included in [`docs/`](docs/). After making the repository public, a repository administrator can enable **Settings → Pages → Deploy from a branch → main → /docs**. Visitors then open the project URL directly in a browser.
 
-```sh
-bash project.sh
-```
-
-Open http://127.0.0.1:8082/. For a remote server, forward port 8082. Set `VFD_PORT` to choose a different port.
-
-</details>
-
-<details>
-<summary>Deploy with GitHub Pages</summary>
-
-Choose **GitHub Actions** under **Settings → Pages**, then run **Actions → Deploy project page → Run workflow**. After transferring the repository, update the Pages URLs in this README.
-
-To host the clips separately, set the optional repository variable `MEDIA_BASE_URL` to the HTTPS directory containing the five examples’ MP4s, thumbnails and speaker MP3s.
+[Publishing instructions](DEPLOYMENT.md)
 
 </details>
 

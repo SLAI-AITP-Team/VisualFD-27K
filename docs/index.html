@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Explore VisualFD-27k, a dataset of 597,705 Chinese and English full-duplex dialogues over 300,908 real-world videos, with 27,318.2 hours of interaction.">
+<title>VisualFD-27k: Building 27k-Hour Audio-Visual Full-Duplex Dialogue with Causal Visual–Speech Duplex Rollout</title>
+<link rel="icon" href="./logo.svg">
+<link rel="stylesheet" href="./style.css?v=solo">
+<script defer src="./examples.js"></script>
+<script defer src="./app.js?v=solo2"></script>
+</head>
+<body id="top" class="project">
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></symbol>
+<symbol id="download-icon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+<symbol id="document" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm0 0v6h6M8 12h8m-8 4h6"/></symbol>
+<symbol id="database" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="9" ry="3.5"/><path d="M3 5.5v13a9 3.5 0 0 0 18 0v-13M3 12a9 3.5 0 0 0 18 0"/></symbol>
+<!-- GitHub Octicons, mark-github-16
+MIT License
+
+Copyright (c) 2026 GitHub Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<symbol id="github-mark" viewBox="0 0 16 16" stroke="none" fill="currentColor">
+  <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+</symbol>
+<!-- https://huggingface.co/front/assets/huggingface_logo-noborder.svg -->
+<symbol id="hf-mark" viewBox="0 0 95 88" stroke="none">
+  <path fill="#FFD21E" d="M47.21 76.5a34.75 34.75 0 1 0 0-69.5 34.75 34.75 0 0 0 0 69.5Z"/>
+  <path fill="#FF9D0B" d="M81.96 41.75a34.75 34.75 0 1 0-69.5 0 34.75 34.75 0 0 0 69.5 0Zm-73.5 0a38.75 38.75 0 1 1 77.5 0 38.75 38.75 0 0 1-77.5 0Z"/>
+  <path fill="#3A3B45" d="M58.5 32.3c1.28.44 1.78 3.06 3.07 2.38a5 5 0 1 0-6.76-2.07c.61 1.15 2.55-.72 3.7-.32ZM34.95 32.3c-1.28.44-1.79 3.06-3.07 2.38a5 5 0 1 1 6.76-2.07c-.61 1.15-2.56-.72-3.7-.32Z"/>
+  <path fill="#FF323D" d="M46.96 56.29c9.83 0 13-8.76 13-13.26 0-2.34-1.57-1.6-4.09-.36-2.33 1.15-5.46 2.74-8.9 2.74-7.19 0-13-6.88-13-2.38s3.16 13.26 13 13.26Z"/>
+  <path fill="#3A3B45" fill-rule="evenodd" d="M39.43 54a8.7 8.7 0 0 1 5.3-4.49c.4-.12.81.57 1.24 1.28.4.68.82 1.37 1.24 1.37.45 0 .9-.68 1.33-1.35.45-.7.89-1.38 1.32-1.25a8.61 8.61 0 0 1 5 4.17c3.73-2.94 5.1-7.74 5.1-10.7 0-2.34-1.57-1.6-4.09-.36l-.14.07c-2.31 1.15-5.39 2.67-8.77 2.67s-6.45-1.52-8.77-2.67c-2.6-1.29-4.23-2.1-4.23.29 0 3.05 1.46 8.06 5.47 10.97Z" clip-rule="evenodd"/>
+  <path fill="#FF9D0B" d="M70.71 37a3.25 3.25 0 1 0 0-6.5 3.25 3.25 0 0 0 0 6.5ZM24.21 37a3.25 3.25 0 1 0 0-6.5 3.25 3.25 0 0 0 0 6.5ZM17.52 48c-1.62 0-3.06.66-4.07 1.87a5.97 5.97 0 0 0-1.33 3.76 7.1 7.1 0 0 0-1.94-.3c-1.55 0-2.95.59-3.94 1.66a5.8 5.8 0 0 0-.8 7 5.3 5.3 0 0 0-1.79 2.82c-.24.9-.48 2.8.8 4.74a5.22 5.22 0 0 0-.37 5.02c1.02 2.32 3.57 4.14 8.52 6.1 3.07 1.22 5.89 2 5.91 2.01a44.33 44.33 0 0 0 10.93 1.6c5.86 0 10.05-1.8 12.46-5.34 3.88-5.69 3.33-10.9-1.7-15.92-2.77-2.78-4.62-6.87-5-7.77-.78-2.66-2.84-5.62-6.25-5.62a5.7 5.7 0 0 0-4.6 2.46c-1-1.26-1.98-2.25-2.86-2.82A7.4 7.4 0 0 0 17.52 48Zm0 4c.51 0 1.14.22 1.82.65 2.14 1.36 6.25 8.43 7.76 11.18.5.92 1.37 1.31 2.14 1.31 1.55 0 2.75-1.53.15-3.48-3.92-2.93-2.55-7.72-.68-8.01.08-.02.17-.02.24-.02 1.7 0 2.45 2.93 2.45 2.93s2.2 5.52 5.98 9.3c3.77 3.77 3.97 6.8 1.22 10.83-1.88 2.75-5.47 3.58-9.16 3.58-3.81 0-7.73-.9-9.92-1.46-.11-.03-13.45-3.8-11.76-7 .28-.54.75-.76 1.34-.76 2.38 0 6.7 3.54 8.57 3.54.41 0 .7-.17.83-.6.79-2.85-12.06-4.05-10.98-8.17.2-.73.71-1.02 1.44-1.02 3.14 0 10.2 5.53 11.68 5.53.11 0 .2-.03.24-.1.74-1.2.33-2.04-4.9-5.2-5.21-3.16-8.88-5.06-6.8-7.33.24-.26.58-.38 1-.38 3.17 0 10.66 6.82 10.66 6.82s2.02 2.1 3.25 2.1c.28 0 .52-.1.68-.38.86-1.46-8.06-8.22-8.56-11.01-.34-1.9.24-2.85 1.31-2.85Z"/>
+  <path fill="#FFD21E" d="M38.6 76.69c2.75-4.04 2.55-7.07-1.22-10.84-3.78-3.77-5.98-9.3-5.98-9.3s-.82-3.2-2.69-2.9c-1.87.3-3.24 5.08.68 8.01 3.91 2.93-.78 4.92-2.29 2.17-1.5-2.75-5.62-9.82-7.76-11.18-2.13-1.35-3.63-.6-3.13 2.2.5 2.79 9.43 9.55 8.56 11-.87 1.47-3.93-1.71-3.93-1.71s-9.57-8.71-11.66-6.44c-2.08 2.27 1.59 4.17 6.8 7.33 5.23 3.16 5.64 4 4.9 5.2-.75 1.2-12.28-8.53-13.36-4.4-1.08 4.11 11.77 5.3 10.98 8.15-.8 2.85-9.06-5.38-10.74-2.18-1.7 3.21 11.65 6.98 11.76 7.01 4.3 1.12 15.25 3.49 19.08-2.12Z"/>
+  <path fill="#FF9D0B" d="M77.4 48c1.62 0 3.07.66 4.07 1.87a5.97 5.97 0 0 1 1.33 3.76 7.1 7.1 0 0 1 1.95-.3c1.55 0 2.95.59 3.94 1.66a5.8 5.8 0 0 1 .8 7 5.3 5.3 0 0 1 1.78 2.82c.24.9.48 2.8-.8 4.74a5.22 5.22 0 0 1 .37 5.02c-1.02 2.32-3.57 4.14-8.51 6.1-3.08 1.22-5.9 2-5.92 2.01a44.33 44.33 0 0 1-10.93 1.6c-5.86 0-10.05-1.8-12.46-5.34-3.88-5.69-3.33-10.9 1.7-15.92 2.78-2.78 4.63-6.87 5.01-7.77.78-2.66 2.83-5.62 6.24-5.62a5.7 5.7 0 0 1 4.6 2.46c1-1.26 1.98-2.25 2.87-2.82A7.4 7.4 0 0 1 77.4 48Zm0 4c-.51 0-1.13.22-1.82.65-2.13 1.36-6.25 8.43-7.76 11.18a2.43 2.43 0 0 1-2.14 1.31c-1.54 0-2.75-1.53-.14-3.48 3.91-2.93 2.54-7.72.67-8.01a1.54 1.54 0 0 0-.24-.02c-1.7 0-2.45 2.93-2.45 2.93s-2.2 5.52-5.97 9.3c-3.78 3.77-3.98 6.8-1.22 10.83 1.87 2.75 5.47 3.58 9.15 3.58 3.82 0 7.73-.9 9.93-1.46.1-.03 13.45-3.8 11.76-7-.29-.54-.75-.76-1.34-.76-2.38 0-6.71 3.54-8.57 3.54-.42 0-.71-.17-.83-.6-.8-2.85 12.05-4.05 10.97-8.17-.19-.73-.7-1.02-1.44-1.02-3.14 0-10.2 5.53-11.68 5.53-.1 0-.19-.03-.23-.1-.74-1.2-.34-2.04 4.88-5.2 5.23-3.16 8.9-5.06 6.8-7.33-.23-.26-.57-.38-.98-.38-3.18 0-10.67 6.82-10.67 6.82s-2.02 2.1-3.24 2.1a.74.74 0 0 1-.68-.38c-.87-1.46 8.05-8.22 8.55-11.01.34-1.9-.24-2.85-1.31-2.85Z"/>
+  <path fill="#FFD21E" d="M56.33 76.69c-2.75-4.04-2.56-7.07 1.22-10.84 3.77-3.77 5.97-9.3 5.97-9.3s.82-3.2 2.7-2.9c1.86.3 3.23 5.08-.68 8.01-3.92 2.93.78 4.92 2.28 2.17 1.51-2.75 5.63-9.82 7.76-11.18 2.13-1.35 3.64-.6 3.13 2.2-.5 2.79-9.42 9.55-8.55 11 .86 1.47 3.92-1.71 3.92-1.71s9.58-8.71 11.66-6.44c2.08 2.27-1.58 4.17-6.8 7.33-5.23 3.16-5.63 4-4.9 5.2.75 1.2 12.28-8.53 13.36-4.4 1.08 4.11-11.76 5.3-10.97 8.15.8 2.85 9.05-5.38 10.74-2.18 1.69 3.21-11.65 6.98-11.76 7.01-4.31 1.12-15.26 3.49-19.08-2.12Z"/>
+</symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4.5"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M7 4 20 12 7 20Z" fill="currentColor" stroke-width="2.5"/></symbol>
+<symbol id="revise" viewBox="0 0 24 24"><path d="M8 4 3 9l5 5M4 9h10a6 6 0 0 1 0 12h-3"/></symbol>
+<symbol id="wave" viewBox="0 0 24 24"><path d="M2 10v4m5-9v14M12 2v20m5-15v10m5-7v4"/></symbol>
+<symbol id="replay" viewBox="0 0 24 24"><path d="M3 5v6h6M3.5 11a8.5 8.5 0 1 1 2 7"/></symbol>
+</svg>
+<header><div class="wrap row">
+  <a href="#top" class="brand"><img src="./logo.svg" alt="" width="34" height="34">VisualFD-27k</a>
+  <nav aria-label="Main">
+    <a href="#examples">Examples</a>
+    <a href="#download">Download</a>
+    <a href="#dataset">Dataset</a>
+  </nav>
+</div></header>
+<main>
+<section class="hero">
+  <div class="showreel">
+    <picture aria-hidden="true">
+      <source media="(max-width: 700px)" srcset="./portrait.jpg">
+      <img src="./mosaic.jpg" alt="" fetchpriority="high">
+    </picture>
+    <video id="mosaic" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+    <div class="hero-copy wrap">
+      <h1>VisualFD<span>-27k</span></h1>
+      <p>A large-scale audio-visual dialogue dataset with real-time interruptions, <span>self-revisions</span>, and evolving visual context.</p>
+      <div class="actions" id="download">
+        <a class="watch" href="#examples" aria-label="Explore demos and play the selected highlight"><svg aria-hidden="true"><use href="#play"/></svg>Explore demos</a>
+        <a id="hub" href="https://huggingface.co/datasets?search=VisualFD-27k" title="Search Hugging Face for VisualFD-27k" aria-label="Download Dataset · Coming soon. Search Hugging Face for VisualFD-27k">
+          <svg aria-hidden="true"><use href="#hf-mark"/></svg>
+          <span>Download Dataset</span><small>Coming soon</small>
+          <svg aria-hidden="true"><use href="#download-icon"/></svg>
+        </a>
+      </div>
+      <div class="resources" role="group" aria-label="Project resources">
+        <a id="paper" href="./dataset.html#paper">Paper <small>Coming soon</small><svg aria-hidden="true"><use href="#document"/></svg></a>
+        <a id="repo" href="https://github.com/SLAI-AITP/VisualFD-27K"><svg aria-hidden="true"><use href="#github-mark"/></svg>GitHub</a>
+        <a class="link" href="./dataset.html"><svg aria-hidden="true"><use href="#database"/></svg>Dataset overview</a>
+      </div>
+      <a class="institute" href="https://www.slai.edu.cn/en">
+        <img src="./slai.png" width="697" height="111" alt="Shenzhen Loop Area Institute">
+      </a>
+    </div>
+  </div>
+  <div class="facts" role="group" aria-label="Corpus highlights">
+    <div>
+      <b>27.3K</b>
+      <span>Interaction hours</span>
+      <svg aria-hidden="true" viewBox="0 0 84 76">
+        <linearGradient id="sound" x2="1" y2=".7">
+          <stop stop-color="#c953b8"/><stop offset="1" stop-color="#6740dc"/>
+        </linearGradient>
+        <path stroke="url(#sound)" stroke-width="5" d="M6 34v8m9-16v24m9-36v48m9-32v16M42 6v64m9-49v34m9-25v16m9-27v38m9-24v10"/>
+      </svg>
+    </div>
+    <div>
+      <b>597,705</b>
+      <span>Dialogues <i>ZH / EN</i></span>
+      <svg aria-hidden="true" viewBox="0 0 84 76">
+        <linearGradient id="speech" x2=".85" y2="1">
+          <stop stop-color="#a394ff"/><stop offset="1" stop-color="#5951df"/>
+        </linearGradient>
+        <path fill="#514ec4" stroke="#8987fd" d="M34 28h33q11 0 11 11v29l-12-8H34q-11 0-11-11V39q0-11 11-11Z"/>
+        <path fill="url(#speech)" stroke="none" d="M6 20Q6 8 18 8h29q12 0 12 12v14q0 12-12 12H20L6 56Z"/>
+        <path stroke="#ffffff" stroke-width="4" d="M20 23h25M20 32h14"/>
+      </svg>
+    </div>
+    <div>
+      <b>300,908</b>
+      <span>Videos</span>
+      <svg aria-hidden="true" viewBox="0 0 84 76">
+        <linearGradient id="video" x2=".8" y2="1">
+          <stop stop-color="#41b6e4"/><stop offset="1" stop-color="#4163e1"/>
+        </linearGradient>
+        <path d="M23 8h45q10 0 10 10v27" stroke="#5776c9" stroke-width="3"/>
+        <path d="M15 16h46q9 0 9 9v28" stroke="#7fadff" stroke-width="3"/>
+        <rect x="5" y="23" width="58" height="44" rx="9" fill="url(#video)" stroke="none"/>
+        <path d="M29 36v18l14-9Z" stroke="#ffffff" fill="#ffffff"/>
+      </svg>
+    </div>
+  </div>
+</section>
+<section class="gallery" aria-labelledby="examples-title">
+  <div id="examples" class="wrap">
+    <h2 id="examples-title">Dialogue examples</h2>
+    <div class="player-frame">
+      <h3 id="scene" aria-live="polite">Opening a key fob</h3>
+      <div class="moment" hidden>
+        <div class="moment-copy">
+          <div class="tags">
+            <span class="revision"><svg aria-hidden="true"><use href="#revise"/></svg><span>Self-revision</span></span>
+            <span class="interruption"><svg aria-hidden="true"><use href="#wave"/></svg><span>User interruption</span></span>
+          </div>
+          <p id="cue" aria-live="polite"></p>
+        </div>
+        <button id="highlight"><svg aria-hidden="true"><use href="#play"/></svg><span>Play highlight</span><time></time></button>
+      </div>
+      <div class="studio">
+        <div class="screen">
+          <video id="film" playsinline controls controlslist="nodownload" preload="metadata" aria-describedby="cue description"></video>
+          <button id="start" aria-label="Play conversation"><svg><use href="#play"/></svg></button>
+          <div class="step" role="group" aria-label="Switch example">
+            <button id="prev" aria-label="Previous example"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+            <span id="counter">01 / 05</span>
+            <button id="next" aria-label="Next example"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+          </div>
+          <button id="theater" aria-label="Theater mode" title="Theater mode" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="1.5"/><path d="M6 12h12m-9-3-3 3 3 3m6-6 3 3-3 3"/></svg></button>
+        </div>
+        <section class="speech" aria-label="Synchronized transcript">
+          <div class="row"><h3>Transcript</h3><div class="languages" role="group" aria-label="Transcript language"><button id="en" aria-label="English translation" aria-pressed="true">EN</button><button id="zh" aria-label="Original Chinese" aria-pressed="false">ZH</button></div></div>
+          <div id="lines" tabindex="0"></div>
+        </section>
+        <div class="mix">
+          <audio id="solo" preload="none"></audio>
+          <div class="legend" role="group" aria-label="Listen to one speaker">
+            <button class="user" data-track="user"><svg aria-hidden="true"><use href="#play"/></svg>User</button>
+            <button class="assistant" data-track="assistant"><svg aria-hidden="true"><use href="#play"/></svg>Assistant</button>
+          </div>
+          <div class="waveform">
+            <canvas aria-hidden="true"></canvas>
+            <div id="overlap"></div><div id="needle"></div>
+            <input aria-label="Seek through the conversation" type="range" id="seek" min="0" value="0" step="0.01">
+          </div>
+          <button id="jump"><svg><use href="#replay"/></svg><span>Play interruption<small id="when"></small></span></button>
+        </div>
+      </div>
+    </div>
+    <p id="solo-error" role="alert" hidden>Audio track unavailable. Play the video to hear both speakers.</p>
+    <p id="error" role="alert" hidden>Video unavailable. The transcript and audio timeline are still available.</p>
+    <div id="choices" aria-label="Choose an example"></div>
+    <div class="example-notes">
+      <p id="description">Synthetic Mandarin audio · Select User or Assistant to hear just that speaker. Play the video to hear both.</p>
+    </div>
+    <noscript>Enable JavaScript to watch the five conversations.</noscript>
+  </div>
+</section>
+<section id="dataset" aria-labelledby="highlights-title"><div class="wrap">
+  <div class="about">
+    <h2 id="highlights-title">Full-duplex dialogue in action</h2>
+  </div>
+  <div class="features">
+    <article class="evidence">
+      <div class="illustration">
+        <div class="frames" role="img" aria-label="A blank page at 2 seconds, a pen poised above it at 5 seconds and a black line at 9.5 seconds.">
+          <div></div><div></div><div></div>
+        </div>
+        <div class="ticks" aria-hidden="true"><span>2.0 s</span><span>5.0 s</span><span>9.5 s</span></div>
+      </div>
+      <div class="copy">
+        <h3>Visual grounding</h3>
+        <p>As the scene changes, the assistant can <strong>revise its answer mid-sentence</strong>.</p>
+        <button data-demo="case-17" data-time="4.5"><svg><use href="#play"/></svg>Watch the pen stroke</button>
+      </div>
+    </article>
+    <article class="timing">
+      <div class="illustration">
+        <div class="detail-wave" role="img" aria-label="The user cuts in at 12.42 seconds. The annotated turns overlap for 703 milliseconds.">
+          <span class="cut-label">12.42 s</span>
+          <span>User</span><span>Assistant</span>
+          <canvas id="detail-plot" width="560" height="180"></canvas>
+        </div>
+      </div>
+      <div class="copy">
+        <h3>Overlapping speech</h3>
+        <p>The user can <strong>interrupt the assistant</strong> as soon as something changes on screen.</p>
+        <button data-demo="case-16" data-time="9.418"><svg><use href="#play"/></svg>Hear both voices</button>
+      </div>
+    </article>
+    <article class="follow-up">
+      <div class="illustration">
+        <div class="bubble"><b>User</b><span>“He cut off both ends. Is that necessary?”</span></div>
+        <div class="bubble"><b>Assistant</b><span>“…gives the onion a flat base…”</span></div>
+      </div>
+      <div class="copy">
+        <h3>Multi-turn dialogue</h3>
+        <p>In <strong>98.1% of dialogues</strong>, the assistant replies at least twice.</p>
+        <button data-demo="case-11" data-time="18"><svg><use href="#play"/></svg>Play the exchange</button>
+      </div>
+    </article>
+  </div>
+  <section class="rates" id="interruptions" aria-labelledby="rates-title">
+    <div class="rates-intro">
+      <div class="eyebrow">Inside the corpus</div>
+      <h2 id="rates-title">Interruptions and self-revisions</h2>
+      <p>Users interrupt the assistant or revise their own words in <strong>80.4%</strong> of dialogues. In <strong>30.0%</strong>, they do both.</p>
+      <a class="link" href="./dataset.html#counts">See the breakdown <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+    <figure>
+      <figcaption>Share of dialogues <span><i>Chinese</i><i>English</i></span></figcaption>
+      <div class="pair"><b>Either <span>behavior</span></b><div>
+        <div style="--rate:81.9%"><span></span><strong aria-label="Chinese 81.9 percent">81.9%</strong></div>
+        <div style="--rate:79%"><span></span><strong aria-label="English 79 percent">79.0%</strong></div>
+      </div></div>
+      <div class="pair"><b>User <span>interruption</span></b><div>
+        <div style="--rate:63.2%"><span></span><strong aria-label="Chinese 63.2 percent">63.2%</strong></div>
+        <div style="--rate:64.9%"><span></span><strong aria-label="English 64.9 percent">64.9%</strong></div>
+      </div></div>
+      <div class="pair"><b>User <span>self-revision</span></b><div>
+        <div style="--rate:51.8%"><span></span><strong aria-label="Chinese 51.8 percent">51.8%</strong></div>
+        <div style="--rate:41%"><span></span><strong aria-label="English 41 percent">41.0%</strong></div>
+      </div></div>
+    </figure>
+  </section>
+</div></section>
+</main>
+<footer class="wrap row"><span>VisualFD-27k · Research preview</span><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>
