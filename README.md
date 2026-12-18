@@ -8,17 +8,15 @@ A large-scale audio-visual dialogue dataset with real-time interruptions, self-r
 [![Hugging Face — coming soon](assets/huggingface.svg)](https://huggingface.co/datasets?search=VisualFD-27k)
 [![Dataset overview](assets/dataset.svg)](https://slai-aitp.github.io/VisualFD-27K/dataset.html)
 
----
-
-**27.3K** interaction hours · **597,705** dialogues · **300,908** videos · Chinese & English
-
-### [▶ Explore the interactive demos →](https://slai-aitp.github.io/VisualFD-27K/#examples)
-
-**Self-revision · User interruption** — five conversations with synchronized video, speech and bilingual transcripts. Select **Play highlight** to hear the key moment.
-
-**[🤗 Full dataset on Hugging Face →](https://huggingface.co/datasets?search=VisualFD-27k)** — Coming soon. The link currently opens the VisualFD-27k search page.
-
----
+> **🎬 VisualFD-27k at a glance**
+>
+> **27.3K** interaction hours · **597,705** dialogues · **300,908** videos · Chinese & English
+>
+> ### [▶ Explore the interactive demos →](https://slai-aitp.github.io/VisualFD-27K/#examples)
+>
+> **Self-revision · User interruption** — five conversations with synchronized video, speech and bilingual transcripts. Select **Play highlight** to hear the key moment.
+>
+> **[🤗 Full dataset on Hugging Face →](https://huggingface.co/datasets?search=VisualFD-27k)** — Coming soon. The link currently opens the VisualFD-27k search page.
 
 [Introduction](#introduction) · [Dataset](#dataset) · [Examples](#examples) · [Download](#download) · [Paper](#paper-and-data)
 
