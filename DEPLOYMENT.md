@@ -2,7 +2,15 @@
 
 The original project page is ready in `docs/`, including the video wall, five example videos, bilingual transcripts and ten separate speaker MP3s.
 
-## Enable GitHub Pages
+## Current public preview
+
+Project page: https://jjjjiaozi.github.io/VisualFD-27K-demo/
+
+Preview repository: https://github.com/jjjjiaozi/VisualFD-27K-demo
+
+The preview is served by GitHub Pages from `main /docs`. Visitors need only a browser. The organization repository can remain private while this public demo is available.
+
+## Enable GitHub Pages on the team repository
 
 A repository administrator performs these steps once.
 
@@ -14,7 +22,7 @@ A repository administrator performs these steps once.
 
 Expected project URL: https://slai-aitp.github.io/VisualFD-27K/
 
-The README's project, demo and dataset-overview links already point to this URL. Visitors need only a browser; they do not need to clone the repository, install software or run a local server.
+When the team page is live, replace the preview URL in the README with this team URL. Visitors need only a browser; they do not need to clone the repository, install software or run a local server.
 
 ## What is published
 
