@@ -4,9 +4,7 @@ A large-scale audio-visual dialogue dataset with real-time interruptions, self-r
 
 [![Paper coming soon](assets/paper.svg)](#paper-and-data)
 [![Project page](assets/project.svg)](https://slai-aitp.github.io/VisualFD-27K/)
-[![Interactive demos](assets/demo.svg)](https://slai-aitp.github.io/VisualFD-27K/#examples)
 [![Hugging Face — coming soon](assets/huggingface.svg)](https://huggingface.co/datasets?search=VisualFD-27k)
-[![Dataset overview](assets/dataset.svg)](https://slai-aitp.github.io/VisualFD-27K/dataset.html)
 
 > **🎬 VisualFD-27k at a glance**
 >
