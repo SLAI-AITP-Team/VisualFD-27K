@@ -2,6 +2,8 @@
 const $ = selector => document.querySelector(selector);
 const film = $('#film'), timeline = $('#seek'), lines = $('#lines');
 const clips = window.examples;
+const group = lang => clips.filter(clip => clip.language === lang);
+const currentGroup = () => group(current.language);
 const pad = n => String(n).padStart(2,'0');
 const clock = t => pad(Math.floor(t/60))+':'+pad(Math.floor(t)%60);
 let current, language = 'en', lastLine = -1;
@@ -179,7 +181,7 @@ function transcript(lang){
   $('#cue').lang=lang;
   $('#cue').textContent=current.cue[lang];
   $('.moment').lang=lang;
-  $('.revision span').textContent=lang==='zh'?'助手自我修正':'Self-revision';
+  $('.revision span').textContent=lang==='zh'?'助手自我修正':'User self-revision';
   $('.interruption span').textContent=lang==='zh'?'用户打断':'User interruption';
   $('#highlight time').textContent=clock(current.highlightStart);
   $('#highlight span').textContent=lang==='zh'?'播放精彩片段':'Play highlight';
@@ -211,7 +213,7 @@ function transcript(lang){
 }
 function select(index,update=true){
   leaveSolo();
-  current=clips[(index+clips.length)%clips.length];
+  current=clips[index];
   film.pause();
   $('#error').hidden=true;
   $('#start').hidden=false;
@@ -219,15 +221,18 @@ function select(index,update=true){
   film.src='./media/'+current.id+'.mp4';
   film.setAttribute('aria-label',current.title);
   $('#scene').textContent=current.title;
-  $('#counter').textContent=pad(clips.indexOf(current)+1)+' / '+pad(clips.length);
+  $('#counter').textContent=pad(currentGroup().indexOf(current)+1)+' / '+pad(currentGroup().length);
+  $('#description').textContent=(current.language==='en'?'English':'Mandarin Chinese')+' speech · Select User or Assistant to hear just that speaker. Play the video to hear both.';
   $('#when').textContent=clock(current.at)+' · '+Math.round(current.overlap*1000)+' ms';
   timeline.max=current.duration;
   $('#overlap').style.left=(100*current.at/current.duration)+'%';
   $('#overlap').style.width=(100*current.overlap/current.duration)+'%';
-  transcript(language);
+  transcript(current.language);
   plot();
   const bar=$('#choices');
+  bar.style.gridTemplateColumns='repeat('+currentGroup().length+',minmax(0,1fr))';
   Array.from(bar.children).forEach((b,i)=>{
+    b.hidden=clips[i].language!==current.language;
     b.setAttribute('aria-current',clips[i]===current);
     if(clips[i]===current && bar.scrollWidth>bar.clientWidth)
       bar.scrollLeft=b.offsetLeft-bar.offsetLeft-(bar.clientWidth-b.offsetWidth)/2;
@@ -243,14 +248,20 @@ clips.forEach((s,i)=>{
   time.textContent=clock(s.duration);
   cover.append(img,time);
   button.append(cover,s.title);
+  button.setAttribute('aria-label',(s.language==='en'?'English':'Chinese')+' dialogue: '+s.title);
   button.onclick=()=>{
     select(i);
     if($('#examples').getBoundingClientRect().top<0) $('#examples').scrollIntoView();
   };
   $('#choices').append(button);
 });
-$('#en').onclick=()=>transcript('en');
-$('#zh').onclick=()=>transcript('zh');
+// Switch complete examples: audio, video, transcript and waveform always travel together.
+function selectLanguage(lang){
+  if(current.language===lang) return;
+  select(clips.indexOf(group(lang)[0]));
+}
+$('#en').onclick=()=>selectLanguage('en');
+$('#zh').onclick=()=>selectLanguage('zh');
 const theater=$('#theater');
 function setTheater(enabled){
   $('#examples').classList.toggle('theater',enabled);
@@ -263,8 +274,12 @@ theater.onclick=()=>setTheater(theater.getAttribute('aria-pressed')!=='true');
 window.addEventListener('keydown',event=>{
   if(event.key==='Escape' && !document.fullscreenElement && theater.getAttribute('aria-pressed')==='true') setTheater(false);
 });
-$('#prev').onclick=()=>select(clips.indexOf(current)-1);
-$('#next').onclick=()=>select(clips.indexOf(current)+1);
+function stepExample(delta){
+  const list=currentGroup();
+  select(clips.indexOf(list[(list.indexOf(current)+delta+list.length)%list.length]));
+}
+$('#prev').onclick=()=>stepExample(-1);
+$('#next').onclick=()=>stepExample(1);
 $('#start').onclick=()=>playFrom();
 function playMoment(start){
   const frame=$('.player-frame');

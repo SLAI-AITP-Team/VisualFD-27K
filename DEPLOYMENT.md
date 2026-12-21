@@ -1,6 +1,6 @@
 # Publish the VisualFD-27k demo
 
-The original project page is ready in `docs/`, including the video wall, five example videos, bilingual transcripts and ten separate speaker MP3s.
+The original project page is ready in `docs/`, including the video wall, four English and four Chinese example videos, matching native-language transcripts and sixteen separate speaker MP3s.
 
 ## Current public preview
 
@@ -32,4 +32,4 @@ For a later update, replace the relevant files in `docs/` and push to `main`. Gi
 
 ## Verify the published page
 
-Check the video wall, all five examples, the User and Assistant audio buttons, English/Chinese transcript switching and the Play highlight action. Check that the repository link returns to GitHub and the full dataset is still labelled coming soon until released.
+Check the video wall, all eight examples, the User and Assistant audio buttons, English/Chinese audio-and-transcript switching and the Play highlight action. Check that the repository link returns to GitHub and the full dataset is still labelled coming soon until released.

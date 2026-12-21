@@ -7,8 +7,8 @@
 <title>VisualFD-27k: Building 27k-Hour Audio-Visual Full-Duplex Dialogue with Causal Visual–Speech Duplex Rollout</title>
 <link rel="icon" href="./logo.svg">
 <link rel="stylesheet" href="./style.css?v=solo">
-<script defer src="./examples.js"></script>
-<script defer src="./app.js?v=solo2"></script>
+<script defer src="./examples.js?v=bilingual-20261221"></script>
+<script defer src="./app.js?v=bilingual-20261221"></script>
 </head>
 <body id="top" class="project">
 <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
@@ -156,13 +156,13 @@ SOFTWARE.
           <button id="start" aria-label="Play conversation"><svg><use href="#play"/></svg></button>
           <div class="step" role="group" aria-label="Switch example">
             <button id="prev" aria-label="Previous example"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
-            <span id="counter">01 / 05</span>
+            <span id="counter">01 / 04</span>
             <button id="next" aria-label="Next example"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
           </div>
           <button id="theater" aria-label="Theater mode" title="Theater mode" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="1.5"/><path d="M6 12h12m-9-3-3 3 3 3m6-6 3 3-3 3"/></svg></button>
         </div>
         <section class="speech" aria-label="Synchronized transcript">
-          <div class="row"><h3>Transcript</h3><div class="languages" role="group" aria-label="Transcript language"><button id="en" aria-label="English translation" aria-pressed="true">EN</button><button id="zh" aria-label="Original Chinese" aria-pressed="false">ZH</button></div></div>
+          <div class="row"><h3>Speech &amp; transcript</h3><div class="languages" role="group" aria-label="Example audio and transcript language"><button id="en" aria-label="English audio and transcript — four examples" title="English audio and transcript" aria-pressed="true">EN</button><button id="zh" aria-label="Chinese audio and transcript — four examples" title="Chinese audio and transcript" aria-pressed="false">ZH</button></div></div>
           <div id="lines" tabindex="0"></div>
         </section>
         <div class="mix">
@@ -184,9 +184,9 @@ SOFTWARE.
     <p id="error" role="alert" hidden>Video unavailable. The transcript and audio timeline are still available.</p>
     <div id="choices" aria-label="Choose an example"></div>
     <div class="example-notes">
-      <p id="description">Synthetic Mandarin audio · Select User or Assistant to hear just that speaker. Play the video to hear both.</p>
+      <p id="description">English speech · Select User or Assistant to hear just that speaker. Play the video to hear both.</p>
     </div>
-    <noscript>Enable JavaScript to watch the five conversations.</noscript>
+    <noscript>Enable JavaScript to watch four English and four Chinese conversations.</noscript>
   </div>
 </section>
 <section id="dataset" aria-labelledby="highlights-title"><div class="wrap">

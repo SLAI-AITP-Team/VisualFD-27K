@@ -12,7 +12,7 @@ A large-scale audio-visual dialogue dataset with real-time interruptions, self-r
 >
 > ### [▶ Explore the interactive demos →](https://jjjjiaozi.github.io/VisualFD-27K-demo/#examples)
 >
-> **Self-revision · User interruption** — five conversations with synchronized video, speech and bilingual transcripts. Select **Play highlight** to hear the key moment.
+> **Self-revision · User interruption** — four Chinese and four English conversations with synchronized video, speech and matching transcripts. Select **Play highlight** to hear the key moment.
 >
 > **[🤗 Full dataset on Hugging Face →](https://huggingface.co/datasets?search=VisualFD-27k)** — Coming soon. The link currently opens the VisualFD-27k search page.
 
@@ -45,13 +45,16 @@ Interaction time includes pauses. Speech time sums utterance durations across bo
 
 | Example | What to look for |
 | --- | --- |
+| [Tying a tie](https://jjjjiaozi.github.io/VisualFD-27K-demo/#en-tie) (EN) | The user revises their observation as the knot forms, then cuts in when it is pulled tight. |
+| [Planting in a pot](https://jjjjiaozi.github.io/VisualFD-27K-demo/#en-plant) (EN) | The user notices that planting has already started and cuts in as the soil is pressed down. |
+| [Covering a drawer](https://jjjjiaozi.github.io/VisualFD-27K-demo/#en-poster) (EN) | The user corrects their observation, then interrupts to point out that the paper is already stuck down. |
+| [From finished cake to preparation](https://jjjjiaozi.github.io/VisualFD-27K-demo/#en-cake) (EN) | The user revises their first impression and cuts in when the video returns to preparation. |
 | [Opening a key fob](https://jjjjiaozi.github.io/VisualFD-27K-demo/#case-16) | The assistant updates its description of the screwdriver; the user cuts in. |
 | [The first pen stroke](https://jjjjiaozi.github.io/VisualFD-27K-demo/#case-17) | A line appears on a page the assistant calls blank. |
 | [Cutting an onion](https://jjjjiaozi.github.io/VisualFD-27K-demo/#case-11) | The user interrupts to ask about the chef’s actions. |
 | [The filter basket](https://jjjjiaozi.github.io/VisualFD-27K-demo/#case-18) | A dark patch becomes recognizable as a mesh basket. |
-| [Spices in the pan](https://jjjjiaozi.github.io/VisualFD-27K-demo/#case-19) | The assistant revises its prediction about what goes in first. |
 
-Select **User** or **Assistant** beside the waveforms to hear either speaker independently. The five examples use synthetic Mandarin speech with English transcript translations. Assistant answer revisions in these examples are distinct from the **user self-revisions** counted in the corpus statistics.
+Select **User** or **Assistant** beside the waveforms to hear either speaker independently. Choose **EN** or **ZH** in the player to switch between four English and four Mandarin Chinese examples. Each selection loads the corresponding synthesized speech, video, native-language transcript and speaker tracks together. Assistant answer revisions in these examples are distinct from the **user self-revisions** counted in the corpus statistics.
 
 ## Download
 
