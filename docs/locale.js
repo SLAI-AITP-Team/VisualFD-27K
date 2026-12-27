@@ -152,8 +152,6 @@ const translations = {
   "Assistant stops": "助手停止发言",
 
   // Section 4: Results
-  "Show all scores": "展开全部得分",
-  "Hide scores": "收起得分",
   "Video tasks": "视频任务",
   "Speech tasks": "纯语音",
   "On the VisualFD-Bench development set, interruption success doubles. The model also tracks evolving user intent better and revises answers more often as scenes change.": "在 VisualFD-Bench 开发集上，打断成功率翻倍。模型更能跟上用户意图的变化，也更常随画面变化修正回答。",

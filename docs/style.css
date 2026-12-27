@@ -2701,9 +2701,9 @@ html[lang="en"] .user-view[data-language="en"] { order: -1; }
 .method-layout {
   display: grid;
   grid-template-columns: minmax(0, 44fr) minmax(0, 56fr);
-  align-items: center;
-  gap: clamp(20px, 2.6vw, 36px);
-  margin-top: 26px;
+  align-items: start;
+  gap: 24px clamp(20px, 2.6vw, 36px);
+  margin-top: 22px;
 }
 
 #method ol {
@@ -2779,8 +2779,10 @@ html[lang="en"] .user-view[data-language="en"] { order: -1; }
 }
 
 .curation {
-  padding: 9px 0;
-  border-block: 1px solid var(--edge);
+  padding: 10px 0;
+  border: 1px solid var(--edge);
+  background: var(--surface-card);
+  border-radius: var(--radius-md);
 }
 
 .curation div {
@@ -2834,13 +2836,49 @@ html[lang="en"] .user-view[data-language="en"] { order: -1; }
   box-shadow: 0 0 0 3px var(--surface-tint);
 }
 
+/* Keep the worked example beside the diagram on wide screens. */
+@media (min-width: 1041px) {
+  .method-layout { grid-template-rows: 1fr auto; row-gap: 18px; }
+  #method .paper-figure { display: contents; }
+  #method .paper-figure button { grid-area: 1 / 2 / 3 / 3; }
+  #method .paper-figure figcaption {
+    grid-area: 2 / 1;
+    width: 100%;
+    margin: 0;
+    padding: 13px 10px 15px;
+    background: var(--surface-card);
+    border: 1px solid var(--edge);
+    border-radius: var(--radius-lg);
+  }
+  .method-times { margin-top: 10px; }
+  .method-times dt::before { box-shadow: 0 0 0 3px white; }
+}
+
 @media (min-width: 851px) and (max-width: 1040px) {
   #method li p { font-size: 14px; line-height: 1.5; }
   .method-layout { gap: 20px; }
+  html[lang="zh-CN"] #method li p { font-size: 15px; line-height: 1.7; }
+}
+
+@media (min-width: 851px) {
+  #method ol {
+    align-self: stretch;
+    display: grid;
+    grid-template-rows: auto auto min-content;
+  }
+  #method ol > li { align-content: start; }
+}
+
+@media (min-width: 1041px) and (max-width: 1200px) {
+  #method h3 { font-size: 16px; }
+  #method li p { font-size: 14px; line-height: 1.45; }
+  #method ol > li:not(:last-child) { padding-bottom: 16px; }
+  #method .paper-figure figcaption { padding-block: 10px; }
+  .method-layout { row-gap: 14px; }
 }
 
 @media (max-width: 850px) {
-  .method-layout { grid-template-columns: minmax(0, 1fr); }
+  .method-layout { grid-template-columns: minmax(0, 1fr); margin-top: 18px; }
 }
 
 @media (min-width: 851px) and (max-width: 1040px), (max-width: 490px) {
@@ -2909,7 +2947,7 @@ html[lang="en"] .user-view[data-language="en"] { order: -1; }
 }
 
 .score-key {
-  justify-content: space-between;
+  justify-content: flex-start;
   font-size: 13.5px;
   color: var(--sub);
   gap: 14px;
@@ -3027,19 +3065,8 @@ html[lang="en"] .user-view[data-language="en"] { order: -1; }
 .result-bar:last-child b { font-weight: 700; font-size: 16px; }
 .provisional { color: var(--sub); font-size: 12px; }
 
-.result-meta {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 16px;
-}
-
-.result-meta details[open] { width: 100%; }
-.full-scores .score-key { margin: 16px 0; }
-.full-scores:not([open]) summary span:nth-child(2),
-.full-scores[open] summary span:first-child,
-#results .wrap:not(:has(.scores:not([hidden]) .full-scores[open])) .units { display: none; }
+.result-meta { margin-top: 24px; }
+.full-scores .score-key { margin-bottom: 12px; }
 
 @media (max-width: 970px) {
   .result-switch button span:first-of-type { display: none; }
@@ -3056,56 +3083,50 @@ html[lang="en"] .user-view[data-language="en"] { order: -1; }
 }
 
 /* Full scores and evaluation protocol */
-.scores .protocol {
-  border: 0;
-  margin: 0;
-  padding: 0;
-  font-size: 14.5px;
-  color: var(--sub);
-}
-
-.scores summary {
+.protocol-toggle:not([hidden]) {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  min-height: 42px;
-  padding: 8px 12px;
-  border-radius: 8px;
-  background: #f5f7fc;
-  border: 1px solid var(--edge);
-  color: var(--ink-soft);
+  gap: 9px;
+  margin-left: auto;
+  padding: 7px 12px;
+  min-height: 36px;
+  font-size: 13px;
   font-weight: 600;
-  font-size: 13.5px;
-  cursor: pointer;
-  list-style: none;
-}
-
-.scores .full-scores summary {
   color: var(--primary);
-  background: #f1f0ff;
-  border-color: #d9d6fb;
+  border: 1px solid var(--edge);
+  border-radius: 9px;
+  background: white;
 }
 
-.scores summary:hover {
-  background: #eceffd;
-  border-color: #cfd7ee;
-  color: var(--primary);
+.protocol-toggle::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
 }
 
-.scores summary::-webkit-details-marker {
-  display: none;
+.protocol-toggle:hover, .protocol-toggle[aria-expanded="true"] {
+  background: var(--primary-soft);
 }
 
-.scores summary::after {
-  content: "+";
-  font-size: 18px;
-  line-height: 1;
-  font-weight: 500;
-  color: var(--primary);
+.protocol-toggle[aria-expanded="true"]::after {
+  transform: translateY(2px) rotate(225deg);
 }
 
-.scores details[open] summary::after {
-  content: "−";
+@media (max-width: 835px) {
+  .score-key div { flex-basis: 100%; }
+}
+
+@media (max-width: 480px) {
+  .protocol-toggle:not([hidden]) { margin-left: 0; }
+}
+
+.scores .protocol {
+  margin-bottom: 18px;
+  font-size: 14.5px;
+  color: var(--sub);
 }
 
 .protocol dl {
@@ -3466,6 +3487,11 @@ html[lang="zh-CN"] .scores table {
   --resource-muted: #bfcce5;
   background-color: #0e1629;
   color: #f7f9ff;
+}
+
+/* Leave scroll room for a direct jump to the last section. */
+#resources:target {
+  min-height: calc(100dvh - var(--nav-height) - var(--footer-height));
 }
 
 #resources {
@@ -4092,15 +4118,13 @@ footer .row {
 }
 
 @media print {
-  .scores[hidden] {
+  .protocol-toggle:not([hidden]) { display: none; }
+  .scores[hidden], .protocol[hidden] {
     display: block;
   }
   #results .scores { break-before: page; }
   #results .scores:first-of-type { break-before: auto; }
-  #results .result-meta { display: block; }
   #results tr, #results .result-highlights { break-inside: avoid; }
-  #results .full-scores summary, #results .protocol summary::after { display: none; }
-  #results .protocol summary { border: none; padding: 0; }
   .result-switch {
     display: none;
   }

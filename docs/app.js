@@ -1021,27 +1021,36 @@ function showPanel(buttons,selected){
   }
 }
 for(const [index,button] of switches.entries()){
-  button.onclick=()=>showPanel(switches,button);
+  button.onclick=()=>{
+    showPanel(switches,button);
+    // Keep the controls still unless the new results would start below the fold.
+    if(button.parentElement.getBoundingClientRect().bottom > innerHeight - 160){
+      $('#results').scrollIntoView({block:'start'});
+    }
+  };
   button.onkeydown=event=>{
     if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
     event.preventDefault();
     const offset=event.key==='ArrowLeft'?-1:1;
     const next=event.key==='Home'?0:event.key==='End'?switches.length-1:
       (index+offset+switches.length)%switches.length;
-    switches[next].focus();
+    switches[next].focus({preventScroll:true});
     switches[next].click();
   };
 }
 showPanel(switches,switches[0]);
 
-// Print every table and protocol, then restore the reader's disclosure choices.
-window.addEventListener('beforeprint',()=>{
-  const closed=document.querySelectorAll('#results details:not([open])');
-  for(const detail of closed) detail.open=true;
-  window.addEventListener('afterprint',()=>{
-    for(const detail of closed) detail.open=false;
-  },{once:true});
-});
+// Without JS, the evaluation notes remain readable. Printing includes all notes.
+for(const toggle of document.querySelectorAll('.protocol-toggle')){
+  const notes=document.getElementById(toggle.getAttribute('aria-controls'));
+  function setOpen(open){
+    notes.hidden=!open;
+    toggle.setAttribute('aria-expanded',String(open));
+  }
+  setOpen(false);
+  toggle.hidden=false;
+  toggle.onclick=()=>setOpen(notes.hidden);
+}
 
 // Tokenize only the two examples. Preserve all source text for selection and copy.
 function highlightRecord(code,python=false){

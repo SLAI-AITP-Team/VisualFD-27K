@@ -6,10 +6,10 @@
 <meta name="description" content="Explore VisualFD-27k, a dataset of 597,705 Chinese and English full-duplex dialogues over 300,908 real-world videos, with 27,318.2 hours of interaction.">
 <title>VisualFD-27k: Building 27k-Hour Audio-Visual Full-Duplex Dialogue with Realization-Guided Vision–Speech Rollout</title>
 <link rel="icon" href="./logo.svg?shared-video" type="image/svg+xml" sizes="any">
-<link rel="stylesheet" href="./style.css?54a362ea12">
-<script defer src="./locale.js?ace9a502b5"></script>
+<link rel="stylesheet" href="./style.css?f634729a5f">
+<script defer src="./locale.js?98ea208670"></script>
 <script defer src="./examples.js?selected-scenes"></script>
-<script defer src="./app.js?612c2067b1"></script>
+<script defer src="./app.js?6fa5b92bba"></script>
 </head>
 <body id="top" class="project">
 <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
@@ -636,11 +636,23 @@ SOFTWARE.
         </div>
       </div>
       <div class="result-meta">
-        <details class="full-scores">
-          <summary><span>Show all scores</span><span>Hide scores</span> (12)</summary>
+        <div class="full-scores">
           <div class="score-key" aria-label="How to read the results">
             <div><span class="gain">✓ Improved</span><span class="loss">× Declined</span><span class="same">= Unchanged</span></div>
             <p>↑ Higher is better &nbsp; ↓ Lower is better</p>
+            <button type="button" class="protocol-toggle" aria-expanded="true" aria-controls="interaction-protocol" hidden>Evaluation protocol</button>
+          </div>
+          <div class="protocol" id="interaction-protocol">
+            <dl>
+              <dt>VisualFD-Bench</dt>
+              <dd>Each task covers 50 scenarios. We report development results because earlier model outputs helped guide question selection and interruption timing.</dd>
+              <dt data-kind="interruption">User Interruption</dt>
+              <dd>An interruption succeeds if the assistant stops speaking within 2.5 seconds of the user’s first words. We measure timing only when all models were generating and playing speech as the first interruption audio arrived. The mean includes stops beyond 2.5 seconds.</dd>
+              <dt data-kind="userRevision">User Self-Revision</dt>
+              <dd>We check whether the answer fully addresses what the user ultimately asks. A reply is premature if its first recognized word precedes the end of the question. When all models wait, we measure the time from the end of the question to the first substantive answer.</dd>
+              <dt data-kind="assistantRevision">Assistant Self-Revision</dt>
+              <dd>A revision succeeds if the assistant correctly updates or clarifies the same visual attribute within 15 seconds of a change and does not retract it. Same-turn success requires updating a previously correct answer while still speaking. We report the median time from the first changed frame to the first audible word of a successful revision.</dd>
+            </dl>
           </div>
           <table>
             <caption>Visually Grounded Full-Duplex Interaction</caption>
@@ -667,20 +679,7 @@ SOFTWARE.
               <tr><th scope="row">Revision Quality (1–5) ↑</th><td>1.88</td><td><strong>2.16</strong></td><td class="gain" aria-label="Improved, 0.28 pts higher"><span aria-hidden="true">✓</span> +0.28 pts</td></tr>
             </tbody>
           </table>
-        </details>
-        <details class="protocol">
-          <summary>Evaluation protocol</summary>
-          <dl>
-            <dt>VisualFD-Bench</dt>
-            <dd>Each task covers 50 scenarios. We report development results because earlier model outputs helped guide question selection and interruption timing.</dd>
-            <dt data-kind="interruption">User Interruption</dt>
-            <dd>An interruption succeeds if the assistant stops speaking within 2.5 seconds of the user’s first words. We measure timing only when all models were generating and playing speech as the first interruption audio arrived. The mean includes stops beyond 2.5 seconds.</dd>
-            <dt data-kind="userRevision">User Self-Revision</dt>
-            <dd>We check whether the answer fully addresses what the user ultimately asks. A reply is premature if its first recognized word precedes the end of the question. When all models wait, we measure the time from the end of the question to the first substantive answer.</dd>
-            <dt data-kind="assistantRevision">Assistant Self-Revision</dt>
-            <dd>A revision succeeds if the assistant correctly updates or clarifies the same visual attribute within 15 seconds of a change and does not retract it. Same-turn success requires updating a previously correct answer while still speaking. We report the median time from the first changed frame to the first audible word of a successful revision.</dd>
-          </dl>
-        </details>
+        </div>
       </div>
     </section>
 
@@ -704,11 +703,19 @@ SOFTWARE.
         </div>
       </div>
       <div class="result-meta">
-        <details class="full-scores">
-          <summary><span>Show all scores</span><span>Hide scores</span> (7)</summary>
+        <div class="full-scores">
           <div class="score-key" aria-label="How to read the results">
             <div><span class="gain">✓ Improved</span><span class="loss">× Declined</span><span class="same">= Unchanged</span></div>
             <p>↑ Higher is better &nbsp; ↓ Lower is better</p>
+            <button type="button" class="protocol-toggle" aria-expanded="true" aria-controls="video-protocol" hidden>Evaluation protocol</button>
+          </div>
+          <div class="protocol" id="video-protocol">
+            <dl>
+              <dt>Video understanding</dt>
+              <dd>We measure multiple-choice accuracy on four streaming benchmarks, WorldSense, and short videos from Video-MME.</dd>
+              <dt>Video dialogue</dt>
+              <dd>OmniMMI measures multi-turn video question answering. Scores are provisional because the summary and per-question results differ.</dd>
+            </dl>
           </div>
           <table>
             <caption>Video Understanding and Interaction</caption>
@@ -733,16 +740,7 @@ SOFTWARE.
               <tr><th scope="row">Video-MME (short)<small>MCQ accuracy (%) ↑</small></th><td>64.00</td><td><strong>74.44</strong></td><td class="gain" aria-label="Improved, 10.44 pp higher"><span aria-hidden="true">✓</span> +10.44 pp</td></tr>
             </tbody>
           </table>
-        </details>
-        <details class="protocol">
-          <summary>Evaluation protocol</summary>
-          <dl>
-            <dt>Video understanding</dt>
-            <dd>We measure multiple-choice accuracy on four streaming benchmarks, WorldSense, and short videos from Video-MME.</dd>
-            <dt>Video dialogue</dt>
-            <dd>OmniMMI measures multi-turn video question answering. Scores are provisional because the summary and per-question results differ.</dd>
-          </dl>
-        </details>
+        </div>
       </div>
     </section>
 
@@ -767,11 +765,19 @@ SOFTWARE.
         </div>
       </div>
       <div class="result-meta">
-        <details class="full-scores">
-          <summary><span>Show all scores</span><span>Hide scores</span> (24)</summary>
+        <div class="full-scores">
           <div class="score-key" aria-label="How to read the results">
             <div><span class="gain">✓ Improved</span><span class="loss">× Declined</span><span class="same">= Unchanged</span></div>
             <p>↑ Higher is better &nbsp; ↓ Lower is better</p>
+            <button type="button" class="protocol-toggle" aria-expanded="true" aria-controls="speech-protocol" hidden>Evaluation protocol</button>
+          </div>
+          <div class="protocol" id="speech-protocol">
+            <dl>
+              <dt>Spoken instructions</dt>
+              <dd>Response quality improves on both spoken instruction benchmarks without video input.</dd>
+              <dt>Turn-taking</dt>
+              <dd>The assistant stops sooner when interrupted and is less likely to speak during a pause. It takes slightly longer to respond after a completed turn.</dd>
+            </dl>
           </div>
           <table>
             <caption>Speech-Only Interaction</caption>
@@ -816,16 +822,7 @@ SOFTWARE.
               <tr><th scope="row">HumDial-FDBench (ZH)<small>Overall score (0–100) ↑</small></th><td>52.20</td><td><strong>59.30</strong></td><td class="gain" aria-label="Improved, 7.10 pts higher"><span aria-hidden="true">✓</span> +7.10 pts</td></tr>
             </tbody>
           </table>
-        </details>
-        <details class="protocol">
-          <summary>Evaluation protocol</summary>
-          <dl>
-            <dt>Spoken instructions</dt>
-            <dd>Response quality improves on both spoken instruction benchmarks without video input.</dd>
-            <dt>Turn-taking</dt>
-            <dd>The assistant stops sooner when interrupted and is less likely to speak during a pause. It takes slightly longer to respond after a completed turn.</dd>
-          </dl>
-        </details>
+        </div>
       </div>
     </section>
 
