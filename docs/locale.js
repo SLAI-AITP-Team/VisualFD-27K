@@ -250,7 +250,7 @@ const translations = {
 Object.assign(translations, {
   "Main": "主导航",
   "Page language": "页面语言",
-  "GitHub, public demo repository": "GitHub 公开演示仓库",
+  "GitHub, VisualFD-27k repository": "VisualFD-27k 的 GitHub 仓库",
   "Corpus highlights": "数据集规模",
   "Play conversation": "播放对话",
   "Switch example": "切换样例",
