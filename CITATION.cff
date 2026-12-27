@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Please cite the VisualFD-27k dataset if you use it in your work."
+type: dataset
+title: VisualFD-27k
+authors:
+  - name: AI Training Platform Team, Shenzhen Loop Area Institute
+url: https://huggingface.co/datasets/HIT-TMG/VisualFD-27k
+repository-code: https://github.com/SLAI-AITP-Team/VisualFD-27K

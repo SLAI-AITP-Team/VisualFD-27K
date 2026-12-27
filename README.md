@@ -1,82 +1,119 @@
-# VisualFD-27k
+<h1 align="center"><img src="docs/logo.svg" width="34" alt=""> VisualFD-27k</h1>
 
-A large-scale audio-visual dialogue dataset with real-time interruptions, self-revisions, and evolving visual context.
+<p align="center">
+  <strong>Building 27k-Hour Audio-Visual Full-Duplex Dialogue<br>with Realization-Guided Vision–Speech Rollout</strong><br>
+  <span>AI Training Platform Team</span> · <span>Shenzhen Loop Area Institute</span><br>
+  <strong>English</strong> · <a href="README_zh.md">简体中文</a>
+</p>
 
-[![Paper coming soon](assets/paper.svg)](#paper-and-data)
-[![Project page](assets/project.svg)](https://jjjjiaozi.github.io/VisualFD-27K-demo/)
-[![Hugging Face — coming soon](assets/huggingface.svg)](https://huggingface.co/datasets?search=VisualFD-27k)
+<p align="center">
+  <a href="https://jjjjiaozi.github.io/VisualFD-27K-demo/"><img src="assets/project.svg" alt="Project page"></a>
+  <a href="https://huggingface.co/datasets/HIT-TMG/VisualFD-27k"><img src="assets/huggingface.svg" alt="Hugging Face dataset"></a>
+  <img src="assets/paper.svg" alt="Paper coming soon">
+</p>
 
-> **🎬 VisualFD-27k at a glance**
->
-> **27.3K** interaction hours · **597,705** dialogues · **300,908** videos · Chinese & English
->
-> ### [▶ Explore the interactive demos →](https://jjjjiaozi.github.io/VisualFD-27K-demo/#examples)
->
-> **Self-revision · User interruption** — four Chinese and four English conversations with synchronized video, speech and matching transcripts. Select **Play highlight** to hear the key moment.
->
-> **[🤗 Full dataset on Hugging Face →](https://huggingface.co/datasets?search=VisualFD-27k)** — Coming soon. The link currently opens the VisualFD-27k search page.
+<p align="center">
+  <a href="https://jjjjiaozi.github.io/VisualFD-27K-demo/#examples"><strong>Demos</strong></a> &emsp;
+  <a href="https://jjjjiaozi.github.io/VisualFD-27K-demo/#dataset">Overview</a> &emsp;
+  <a href="#method">Method</a> &emsp;
+  <a href="#results">Results</a> &emsp;
+  <a href="#try-one-dialogue">Quickstart</a> &emsp;
+  <a href="CITATION.cff">Citation</a>
+</p>
 
-[Introduction](#introduction) · [Dataset](#dataset) · [Examples](#examples) · [Download](#download) · [Paper](#paper-and-data)
+<p align="center">
+  <span><strong>27.3K</strong> hours</span> &nbsp; · &nbsp; <span><strong>597,705</strong> synthetic dialogues</span> &nbsp; · &nbsp; <span><strong>300,908</strong> real-world videos</span>
+</p>
 
-## Introduction
+**VisualFD-27k** pairs real-world videos with full-duplex dialogues in Chinese and English. **80.8%** of dialogues include a user interruption or a mid-utterance self-revision by either speaker. **95.5%** of user interruptions involve visual cues.
 
-**VisualFD-27k** pairs real-world videos with full-duplex spoken dialogues in Chinese and English. The user and assistant follow the evolving scene, with overlapping speech, interruptions and revisions as new information appears.
+[![Figure 1. Two users follow the same video. The timeline shows a user revising a question and later interrupting the assistant.](docs/media/dialogue-timeline.svg)](docs/media/dialogue-timeline.svg)
 
-- **Visual grounding.** Visual cues contribute to **95.5%** of logged user interruptions, alone or together with spoken cues.
-- **Interactive dialogue.** **80.4%** of dialogues contain a user interruption or a user self-revision; **30.0%** contain both.
-- **Multiple turns.** **98.1%** of dialogues include at least two assistant replies.
-- **Aligned audio and video.** Separate synthesized user and assistant tracks are synchronized with the video and dialogue turns.
+**Figure 1 · One video, two conversations.** Seeing a glass press into the dough, the user revises a question mid-sentence. When the red filling appears at **65.0 s**, the user interrupts at **65.4 s** and the assistant stops at **66.3 s**.
 
-## Dataset
+## Method
 
-The corpus covers **300,908 videos across 19 topics**.
+[![Figure 2 · How Visual-FD aligns visual events with speech](docs/media/synthesis-framework.svg)](docs/media/synthesis-framework.svg)
 
-| Language | Dialogues | Interaction hours | Speech hours |
-| --- | ---: | ---: | ---: |
-| Chinese | 298,703 | 13,582.9 | 12,255.2 |
-| English | 299,002 | 13,735.3 | 12,601.3 |
-| **Total** | **597,705** | **27,318.2** | **24,856.5** |
+**Figure 2 · How Visual-FD aligns visual events with speech.** When the red filling appears in Figure 1, the user has heard only part of the assistant’s reply. Word timestamps tell Visual-FD exactly which words the user has heard by then.
 
-Interaction time includes pauses. Speech time sums utterance durations across both speaker tracks. [View detailed statistics →](https://jjjjiaozi.github.io/VisualFD-27K-demo/dataset.html)
+1. **Select videos.** Choose scenes that viewers can follow without the original soundtrack and that unfold at a pace suited to conversation.
+2. **Build context for each speaker.** Combine recent frames with earlier event summaries. Tailor the user’s view to their persona and give the assistant the reference descriptions.
+3. **Generate dialogue as the video unfolds.** Align spoken words with video frames. At each visual change, preserve what has already been said and decide whether to continue, interrupt, or revise.
 
-## Examples
+## Results
 
-**[Open the interactive demo player →](https://jjjjiaozi.github.io/VisualFD-27K-demo/#examples)**
+### VisualFD-Bench
 
-| Example | What to look for |
-| --- | --- |
-| [Tying a tie](https://jjjjiaozi.github.io/VisualFD-27K-demo/#en-tie) (EN) | The user revises their observation as the knot forms, then cuts in when it is pulled tight. |
-| [Planting in a pot](https://jjjjiaozi.github.io/VisualFD-27K-demo/#en-plant) (EN) | The user notices that planting has already started and cuts in as the soil is pressed down. |
-| [Covering a drawer](https://jjjjiaozi.github.io/VisualFD-27K-demo/#en-poster) (EN) | The user corrects their observation, then interrupts to point out that the paper is already stuck down. |
-| [From finished cake to preparation](https://jjjjiaozi.github.io/VisualFD-27K-demo/#en-cake) (EN) | The user revises their first impression and cuts in when the video returns to preparation. |
-| [Opening a key fob](https://jjjjiaozi.github.io/VisualFD-27K-demo/#case-16) | The assistant updates its description of the screwdriver; the user cuts in. |
-| [The first pen stroke](https://jjjjiaozi.github.io/VisualFD-27K-demo/#case-17) | A line appears on a page the assistant calls blank. |
-| [Cutting an onion](https://jjjjiaozi.github.io/VisualFD-27K-demo/#case-11) | The user interrupts to ask about the chef’s actions. |
-| [The filter basket](https://jjjjiaozi.github.io/VisualFD-27K-demo/#case-18) | A dark patch becomes recognizable as a mesh basket. |
+Fine-tuning **MiniCPM-o 4.5** on VisualFD-27k doubled its interruption success rate. The model also tracked changes in user intent more accurately and was more likely to revise an answer while still speaking.
 
-Select **User** or **Assistant** beside the waveforms to hear either speaker independently. Choose **EN** or **ZH** in the player to switch between four English and four Mandarin Chinese examples. Each selection loads the corresponding synthesized speech, video, native-language transcript and speaker tracks together. Assistant answer revisions in these examples are distinct from the **user self-revisions** counted in the corpus statistics.
+The **VisualFD-Bench** development set covers 150 scenarios in both Chinese and English (300 examples). Gains are in percentage points (pp).
 
-## Download
+<a href="assets/visualfd-bench.en.png">
+<picture>
+  <source media="(max-width: 760px)" srcset="assets/visualfd-bench.en.mobile.png">
+  <img src="assets/visualfd-bench.en.png" width="100%" alt="Before and after fine-tuning. Interruption success rose from 29.09% to 58.18%, revised intent coverage from 69.00% to 84.00%, and same-turn assistant revision success from 0.00% to 10.20%.">
+</picture>
+</a>
 
-**The full dataset is coming soon.**
-
-- **[Hugging Face](https://huggingface.co/datasets?search=VisualFD-27k)** — currently a search link; it will be replaced with the dataset repository when released.
-- **[Project page](https://jjjjiaozi.github.io/VisualFD-27K-demo/)** — interactive examples and dataset overview.
-- **[GitHub repository](https://github.com/SLAI-AITP/VisualFD-27K)** — release updates and project files.
-
-## Paper and data
-
-**Paper PDF coming soon.** The paper link is reserved for the public version. Citation information and release terms will be added with the paper and dataset release. Original video and voice materials remain subject to their source terms.
+**Response quality and timing.** When users revised a question, answer quality rose from 3.52 to 3.84 out of 5 and premature replies fell from 64.95% to 35.05%. On examples where all models waited for the user to finish, mean response latency rose from 2.60 to 3.10 seconds.
 
 <details>
-<summary>Project page hosting</summary>
+<summary><strong>View all 12 VisualFD-Bench metrics</strong></summary>
 
-The project page is hosted publicly at [https://jjjjiaozi.github.io/VisualFD-27K-demo/](https://jjjjiaozi.github.io/VisualFD-27K-demo/). The source is included in [`docs/`](docs/), ready to publish from the team repository when its Pages settings are available.
+| User interruption | Base | Fine-tuned |
+| --- | ---: | ---: |
+| Interruption success ↑ | 29.09% | **58.18%** |
+| Stop latency ↓ | 2.91 s | **2.52 s** |
+| Response quality (1–5) ↑ | 3.74 | **3.86** |
 
-[Deployment and migration instructions](DEPLOYMENT.md)
+| User self-revision | Base | Fine-tuned |
+| --- | ---: | ---: |
+| Revised intent coverage ↑ | 69.00% | **84.00%** |
+| Premature replies ↓ | 64.95% | **35.05%** |
+| Response latency ↓ | **2.60 s** | 3.10 s |
+| Response quality (1–5) ↑ | 3.52 | **3.84** |
+
+| Assistant self-revision | Base | Fine-tuned |
+| --- | ---: | ---: |
+| Revision rate ↑ | 9.18% | **23.47%** |
+| Successful revision rate ↑ | 8.16% | **14.29%** |
+| Same-turn successful revision rate ↑ | 0.00% | **10.20%** |
+| Median latency for successful revisions ↓ | **2.80 s** | 4.24 s |
+| Revision quality (1–5) ↑ | 1.88 | **2.16** |
 
 </details>
 
-## Acknowledgements
+### Cross-task generalization
 
-The repository presentation draws on [Awesome Speech-Centric Interaction](https://github.com/HITsz-TMG/Awesome-Speech-Centric-Interaction) and [Panda-70M](https://github.com/snap-research/Panda-70M).
+Accuracy improved on all four streaming video benchmarks, with the largest gain on **OVO-Bench**. In speech-only full-duplex interaction, **HumDial-FDBench** scores rose by an average of **11.00 points** across both languages.
+
+| Benchmark | Base | Fine-tuned | Gain |
+| --- | ---: | ---: | ---: |
+| OVO-Bench | 28.22% | **45.11%** | +16.89 pp |
+| OVBench | 28.40% | **31.80%** | +3.40 pp |
+| ODV-Bench | 42.05% | **49.23%** | +7.18 pp |
+| StreamingBench | 52.81% | **60.34%** | +7.53 pp |
+| WorldSense | 27.35% | **39.99%** | +12.64 pp |
+| Video-MME (short) | 64.00% | **74.44%** | +10.44 pp |
+| HumDial-FDBench (ZH) | 52.20 | **59.30** | +7.10 |
+| HumDial-FDBench (EN) | 47.60 | **62.50** | +14.90 |
+
+## Try one dialogue
+
+From the repository root, run either command with Python 3.9 or later.
+
+```bash
+# Inspect the bundled sample offline
+python3 scripts/inspect_sample.py
+
+# Stream one English record without audio
+python3 scripts/download_hf.py \
+  --language en --limit 1
+```
+
+In the [sample dialogue](schema/sample_dialogue.json), the two turns overlap by **934 ms**. Compare `text_full` with `text_spoken` to see where the assistant stopped.
+
+[**Download the dataset**](https://huggingface.co/datasets/HIT-TMG/VisualFD-27k/tree/main) · [Field guide and audio examples](schema/DATA_CARD.md) · [Run the project page locally](DEPLOYMENT.md)
+
+The release includes metadata and synthesized speech. Obtain source videos separately. This repository has no declared license. Check the terms for code, annotations, videos, and voices before redistribution.

@@ -1,5 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
-<rect width="40" height="40" rx="12" fill="#5548ee"/>
-<path stroke="#fff" stroke-width="3.2" stroke-linecap="round" d="M8 18v4m6-11v18m6-13v8"/>
-<path stroke="#9ff5ed" stroke-width="3.2" stroke-linecap="round" d="M26 8v24m6-16v8"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title">
+  <title id="title">VisualFD-27k</title>
+  <style>
+    @media (max-width: 24px) {
+      #wave { stroke-width: 9 }
+      #echo { display: none }
+    }
+  </style>
+  <defs>
+    <linearGradient id="indigo" x1="0" y1="0" x2=".9" y2=".8">
+      <stop stop-color="#9281ff"/>
+      <stop offset=".48" stop-color="#6051f1"/>
+      <stop offset="1" stop-color="#4135c7"/>
+    </linearGradient>
+    <linearGradient id="teal" x1=".95" y1=".1" x2=".12" y2=".92">
+      <stop stop-color="#24dbc3"/>
+      <stop offset=".55" stop-color="#00afac"/>
+      <stop offset="1" stop-color="#008ca8"/>
+    </linearGradient>
+    <linearGradient id="shared" x1="0" y1=".1" x2="1" y2=".9">
+      <stop stop-color="#3521a4"/>
+      <stop offset="1" stop-color="#166cd0"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#indigo)" d="M36 10H59C79 10 92 23 92 39V56C92 76 79 89 59 89H36L15 103Q10 106 10 100V79Q2 70 2 56V43C2 23 16 10 36 10Z"/>
+  <path fill="url(#teal)" d="M92 118H69C49 118 36 105 36 89V72C36 52 49 39 69 39H92L113 25Q118 22 118 28V49Q126 58 126 72V85C126 105 112 118 92 118Z"/>
+  <path fill="url(#shared)" d="M36 89V72C36 52 49 39 69 39H92V56C92 76 79 89 59 89Z"/>
+  <path fill="white" d="M54 53Q54 47 59 50L79 61Q84 64 79 67L59 78Q54 81 54 75Z"/>
+  <g fill="none" stroke="white" stroke-linecap="round" stroke-width="6">
+    <path id="wave" d="M14 46v10M24 34v32M104 62v32M114 72v10"/>
+    <path id="echo" d="M34 40v14M94 74v14"/>
+  </g>
 </svg>

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="{{language}}">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{name}} · VisualFD-27K</title>
+<link rel="icon" href="/docs/logo.svg">
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#1f2328;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:#0969da;text-decoration:none}a:hover{text-decoration:underline}
+header,nav{display:flex;align-items:center;gap:12px;background:#f6f8fa;border-bottom:1px solid #d1d9e0;font-size:14px}
+header{padding:16px 4%;flex-wrap:wrap}
+header a{color:inherit}header img{width:28px}
+main{margin:24px auto;max-width:960px;border:1px solid #d1d9e0;border-radius:8px}
+nav{padding:14px 20px;border-radius:8px 8px 0 0;flex-wrap:wrap}
+nav strong{margin-right:auto}
+article{padding:32px;overflow-wrap:anywhere}
+article>:first-child{margin-top:0}
+h1,h2{padding-bottom:.3em;border-bottom:1px solid #d1d9e0;line-height:1.25;font-weight:600;margin:24px 0 16px}
+h1{font-size:2em}h2{font-size:1.5em}
+p,pre,blockquote,ul,ol,details,table{margin:0 0 16px}
+img{max-width:100%;vertical-align:middle}
+blockquote{border-left:4px solid #d1d9e0;padding:0 16px;color:#59636e}
+table{border-collapse:collapse;display:block;max-width:100%;overflow:auto;overflow-wrap:normal}
+td,th{padding:6px 13px;border:1px solid #d1d9e0;min-width:88px}
+tr:nth-child(even),pre{background:#f6f8fa}
+code{font:85%/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}
+pre{padding:16px;border-radius:6px;overflow:auto}
+:not(pre)>code{background:#818b981f;padding:.2em .4em;border-radius:5px}
+.dt,.kw,.at{color:#953800}.st{color:#0a3069}.dv,.ex,.cn{color:#0550ae}.co{color:#59636e}
+summary{cursor:pointer}details[open] summary{margin-bottom:12px}
+@media(max-width:700px){main{margin:0;border:0}article{padding:16px}header,nav{gap:8px;font-size:13px}h1{font-size:1.65em}}
+/* The two README files share these styles. Keep other Markdown pages plain. */
+.readme {background:#f6f8fc;color:#202b43}
+.readme header {background:white}
+.readme main {background:white;border-color:#e0e5ef;border-radius:14px;overflow:hidden}
+.readme nav {background:#fafbfe;border-color:#e0e5ef}
+.readme nav [lang] {display:none}
+.readme article {line-height:1.6;padding:28px clamp(16px,5vw,54px)}
+.readme article a {color:#4741c0}
+.readme h1 {border:0;padding:0;margin-bottom:6px;letter-spacing:-.035em}
+.readme h1 + p {color:#4f5f76;margin:0 auto 12px;text-wrap:balance}
+.readme h1 + p span {display:inline-block}
+.readme h1 + p strong:first-child {color:#162037;font-size:1.05em}
+.readme h2 {margin-top:30px;border-color:#e0e5ef;scroll-margin-top:18px}
+.readme h3 {margin:24px 0 8px}
+.readme li + li {margin-top:8px}
+.readme li::marker {color:#4741c0;font-weight:600}
+.readme ol {padding-left:1.5em}
+.readme-links {
+  display:grid;grid-template-columns:repeat(6,auto);justify-content:center;gap:3px 22px;
+  margin:18px auto;line-height:2;border-block:1px solid #e4e9f3;padding:5px 0;font-size:15px
+}
+.readme-stats {display:grid;grid-template-columns:repeat(3,1fr);margin:20px 0 16px}
+.readme-stats span {font-size:14px;line-height:1.35;color:#52627c;text-wrap:balance}
+.readme-stats span + span {border-left:1px solid #e0e5ef}
+.readme-stats strong {display:block;letter-spacing:-.03em;color:#202b43;font-size:24px;font-variant-numeric:tabular-nums}
+.readme-badges {display:flex;justify-content:center;gap:6px;align-items:center;flex-wrap:wrap}
+.readme a:has(picture) {display:block;margin:4px 0 16px}
+.readme p:has(img[src$="dialogue-timeline.svg"]) {margin-bottom:8px}
+.readme p:has(img[src$="dialogue-timeline.svg"]) + p {font-size:14px;color:#495875;text-wrap:pretty}
+.readme details summary {cursor:pointer;color:#345bb0;padding:10px 0}
+.readme details table strong {color:#067967}
+.readme table {display:table;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+.readme td,.readme th {min-width:0;padding:9px 12px;border:0;border-bottom:1px solid #e4e9f3}
+.readme th {background:#f4f6fb;color:#475672}
+.readme th:first-child {text-align:left}
+.readme tr > :not(:first-child) {white-space:nowrap}
+.readme article p {text-wrap:pretty}
+.readme article a:has(picture) {position:relative}
+.readme article a:has(picture):hover {outline:2px solid #c4c8f4;border-radius:10px}
+.readme td:nth-child(4) {color:#067967;font-weight:600}
+.readme tr:nth-child(even) {background:transparent}
+.readme pre {border:1px solid #e1e7f2;border-radius:10px;background:#f7f9fd}
+.readme article p:last-child {font-size:14px;color:#52627c;margin-bottom:0}
+@media(max-width:700px) {
+  .readme main {border-radius:0}
+  .readme article {font-size:15px;padding-block:22px}
+  .readme-links {grid-template-columns:repeat(3,1fr);column-gap:4px;font-size:14px}
+  .readme-links a {line-height:1.25;align-self:center;padding:6px 0}
+  .readme-stats strong {font-size:clamp(18px,5.1vw,23px)}
+  .readme-stats span {font-size:12px}
+  .readme table {font-size:clamp(11px,3.1vw,13px)}
+  .readme th,.readme td {padding:8px 3px;overflow-wrap:anywhere}
+  .readme pre {white-space:pre-wrap;overflow-wrap:anywhere;padding:12px}
+  .readme pre code {font-size:12px}
+  .readme article > p:first-of-type {font-size:14px}
+}
+</style>
+<header><img src="/docs/logo.svg" alt=""><span>SLAI-AITP-Team</span> / <a href="/"><strong>VisualFD-27K</strong></a></header>
+<main>
+<nav><strong>{{name}}</strong><a href="/README.md" lang="en">English</a><a href="/README_zh.md" lang="zh">简体中文</a><a href="/docs/">Project Page ↗</a></nav>
+<article>{{article}}</article>
+</main>
+<script>
+// The repository links are portable. In the preview, open the matching local sections.
+if (['README.md', 'README_zh.md'].includes('{{name}}')) {
+  document.body.classList.add('readme');
+  // The Markdown uses spaces and separators for GitHub. The preview uses a grid.
+  for (const [selector, className] of [
+    ['a[href$="#examples"]', 'readme-links'],
+    ['span > strong', 'readme-stats'],
+    ['img[src="assets/project.svg"]', 'readme-badges']
+  ]) {
+    const row = document.querySelector('article ' + selector)?.closest('p');
+    if (!row) continue;
+    row.classList.add(className);
+    row.replaceChildren(...row.children);
+  }
+  if (document.documentElement.lang === 'zh-CN') document.querySelector('nav a:last-child').textContent = '项目主页 ↗';
+  const project = 'https://jjjjiaozi.github.io/VisualFD-27K-demo/';
+  const destinations = new Map([
+    [project, ''], [project + '#dataset', '#dataset'], [project + '#examples', '#examples'],
+    ['#try-one-dialogue', '#quickstart'], ['#读取一段对话', '#quickstart'],
+    ['CITATION.cff', '#resources']
+  ]);
+  for (const link of document.querySelectorAll('article a[href]')) {
+    const target = destinations.get(decodeURI(link.getAttribute('href')));
+    if (target !== undefined) link.href = '/docs/' + target;
+  }
+}
+</script>
+</html>

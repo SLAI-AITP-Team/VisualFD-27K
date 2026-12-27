@@ -4,18 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Explore VisualFD-27k, a dataset of 597,705 Chinese and English full-duplex dialogues over 300,908 real-world videos, with 27,318.2 hours of interaction.">
-<title>VisualFD-27k: Building 27k-Hour Audio-Visual Full-Duplex Dialogue with Causal Visual–Speech Duplex Rollout</title>
-<link rel="icon" href="./logo.svg">
-<link rel="stylesheet" href="./style.css?v=solo">
-<script defer src="./examples.js?v=bilingual-20261221"></script>
-<script defer src="./app.js?v=bilingual-20261221"></script>
+<title>VisualFD-27k: Building 27k-Hour Audio-Visual Full-Duplex Dialogue with Realization-Guided Vision–Speech Rollout</title>
+<link rel="icon" href="./logo.svg?shared-video" type="image/svg+xml" sizes="any">
+<link rel="stylesheet" href="./style.css?54a362ea12">
+<script defer src="./locale.js?ace9a502b5"></script>
+<script defer src="./examples.js?selected-scenes"></script>
+<script defer src="./app.js?612c2067b1"></script>
 </head>
 <body id="top" class="project">
 <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></symbol>
-<symbol id="download-icon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
 <symbol id="document" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm0 0v6h6M8 12h8m-8 4h6"/></symbol>
 <symbol id="database" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="9" ry="3.5"/><path d="M3 5.5v13a9 3.5 0 0 0 18 0v-13M3 12a9 3.5 0 0 0 18 0"/></symbol>
+<symbol id="filter-funnel" viewBox="0 0 24 24"><path d="M3 5h18l-7 8v5l-4 2v-7L3 5Z"/></symbol>
+<symbol id="layers" viewBox="0 0 24 24"><path d="m12 3 9 4.5-9 4.5-9-4.5L12 3Zm-9 9 9 4.5 9-4.5M3 16.5 12 21l9-4.5"/></symbol>
+<symbol id="timeline" viewBox="0 0 24 24"><path d="M4 12h16M7 8v8m5-10v12m5-9v6"/></symbol>
 <!-- GitHub Octicons, mark-github-16
 MIT License
 
@@ -40,9 +43,8 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 -->
 <symbol id="github-mark" viewBox="0 0 16 16" stroke="none" fill="currentColor">
-  <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+  <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
 </symbol>
-<!-- https://huggingface.co/front/assets/huggingface_logo-noborder.svg -->
 <symbol id="hf-mark" viewBox="0 0 95 88" stroke="none">
   <path fill="#FFD21E" d="M47.21 76.5a34.75 34.75 0 1 0 0-69.5 34.75 34.75 0 0 0 0 69.5Z"/>
   <path fill="#FF9D0B" d="M81.96 41.75a34.75 34.75 0 1 0-69.5 0 34.75 34.75 0 0 0 69.5 0Zm-73.5 0a38.75 38.75 0 1 1 77.5 0 38.75 38.75 0 0 1-77.5 0Z"/>
@@ -60,204 +62,952 @@ SOFTWARE.
 <symbol id="wave" viewBox="0 0 24 24"><path d="M2 10v4m5-9v14M12 2v20m5-15v10m5-7v4"/></symbol>
 <symbol id="replay" viewBox="0 0 24 24"><path d="M3 5v6h6M3.5 11a8.5 8.5 0 1 1 2 7"/></symbol>
 </svg>
+
 <header><div class="wrap row">
-  <a href="#top" class="brand"><img src="./logo.svg" alt="" width="34" height="34">VisualFD-27k</a>
+  <a href="#top" class="brand"><img src="./logo.svg?shared-video" width="28" height="28" alt="" aria-hidden="true"><span>VisualFD-27k</span></a>
   <nav aria-label="Main">
-    <a href="#examples">Examples</a>
-    <a href="#download">Download</a>
     <a href="#dataset">Dataset</a>
+    <a href="#capabilities"><span class="nav-full">Interactive Demos</span><span class="nav-short">Demo</span></a>
+    <a href="#method">Method</a>
+    <a href="#results">Results</a>
+    <a href="#quickstart">Quickstart</a>
+    <a href="#resources">Resources</a>
   </nav>
+  <div class="page-language" role="group" aria-label="Page language" hidden><button data-lang="en" lang="en">EN</button><button data-lang="zh" lang="zh-CN">中文</button></div>
 </div></header>
+
 <main>
 <section class="hero">
-  <div class="showreel">
+  <div class="video-wall">
     <picture aria-hidden="true">
-      <source media="(max-width: 700px)" srcset="./portrait.jpg">
+      <source media="(max-width: 800px)" srcset="./portrait.jpg">
       <img src="./mosaic.jpg" alt="" fetchpriority="high">
     </picture>
-    <video id="mosaic" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
-    <div class="hero-copy wrap">
-      <h1>VisualFD<span>-27k</span></h1>
-      <p>A large-scale audio-visual dialogue dataset with real-time interruptions, <span>self-revisions</span>, and evolving visual context.</p>
-      <div class="actions" id="download">
-        <a class="watch" href="#examples" aria-label="Explore demos and play the selected highlight"><svg aria-hidden="true"><use href="#play"/></svg>Explore demos</a>
-        <a id="hub" href="https://huggingface.co/datasets?search=VisualFD-27k" title="Search Hugging Face for VisualFD-27k" aria-label="Download Dataset · Coming soon. Search Hugging Face for VisualFD-27k">
-          <svg aria-hidden="true"><use href="#hf-mark"/></svg>
-          <span>Download Dataset</span><small>Coming soon</small>
-          <svg aria-hidden="true"><use href="#download-icon"/></svg>
+    <canvas class="scene-wall" aria-hidden="true"></canvas>
+    <video id="mosaic" autoplay muted loop playsinline aria-hidden="true" tabindex="-1"></video>
+    <div class="intro wrap">
+      <h1 lang="en">
+        VisualFD<span class="scale-name">-27k</span><span class="title-colon">:</span>
+        <span class="paper-title">Building <span>27k-Hour</span> <span>Audio-Visual</span> <span>Full-Duplex</span> Dialogue
+          <span class="method-line">with <span>Realization-Guided</span> <span>Vision–Speech Rollout</span></span></span>
+      </h1>
+      <div class="byline" lang="en">
+        <span>AI Training Platform Team</span>
+        <a class="institute" href="https://www.slai.edu.cn/en">
+          <img src="./slai.png" width="697" height="111" alt="Shenzhen Loop Area Institute">
         </a>
       </div>
-      <div class="resources" role="group" aria-label="Project resources">
-        <a id="paper" href="./dataset.html#paper">Paper <small>Coming soon</small><svg aria-hidden="true"><use href="#document"/></svg></a>
-        <a id="repo" href="https://github.com/SLAI-AITP/VisualFD-27K"><svg aria-hidden="true"><use href="#github-mark"/></svg>GitHub</a>
-        <a class="link" href="./dataset.html"><svg aria-hidden="true"><use href="#database"/></svg>Dataset overview</a>
+      <div class="actions">
+        <a class="watch" href="#examples"><svg aria-hidden="true"><use href="#play"/></svg>Play Demo</a>
+        <a href="#paper"><svg aria-hidden="true"><use href="#document"/></svg><span>Paper <small>coming soon</small></span></a>
+        <a href="https://huggingface.co/datasets/HIT-TMG/VisualFD-27k"><svg aria-hidden="true"><use href="#hf-mark"/></svg>Hugging Face<svg class="ext-arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a href="https://github.com/jjjjiaozi/VisualFD-27K-demo" aria-label="GitHub, public demo repository"><svg aria-hidden="true"><use href="#github-mark"/></svg>GitHub<svg class="ext-arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
-      <a class="institute" href="https://www.slai.edu.cn/en">
-        <img src="./slai.png" width="697" height="111" alt="Shenzhen Loop Area Institute">
-      </a>
-    </div>
-  </div>
-  <div class="facts" role="group" aria-label="Corpus highlights">
-    <div>
-      <b>27.3K</b>
-      <span>Interaction hours</span>
-      <svg aria-hidden="true" viewBox="0 0 84 76">
-        <linearGradient id="sound" x2="1" y2=".7">
-          <stop stop-color="#c953b8"/><stop offset="1" stop-color="#6740dc"/>
-        </linearGradient>
-        <path stroke="url(#sound)" stroke-width="5" d="M6 34v8m9-16v24m9-36v48m9-32v16M42 6v64m9-49v34m9-25v16m9-27v38m9-24v10"/>
-      </svg>
-    </div>
-    <div>
-      <b>597,705</b>
-      <span>Dialogues <i>ZH / EN</i></span>
-      <svg aria-hidden="true" viewBox="0 0 84 76">
-        <linearGradient id="speech" x2=".85" y2="1">
-          <stop stop-color="#a394ff"/><stop offset="1" stop-color="#5951df"/>
-        </linearGradient>
-        <path fill="#514ec4" stroke="#8987fd" d="M34 28h33q11 0 11 11v29l-12-8H34q-11 0-11-11V39q0-11 11-11Z"/>
-        <path fill="url(#speech)" stroke="none" d="M6 20Q6 8 18 8h29q12 0 12 12v14q0 12-12 12H20L6 56Z"/>
-        <path stroke="#ffffff" stroke-width="4" d="M20 23h25M20 32h14"/>
-      </svg>
-    </div>
-    <div>
-      <b>300,908</b>
-      <span>Videos</span>
-      <svg aria-hidden="true" viewBox="0 0 84 76">
-        <linearGradient id="video" x2=".8" y2="1">
-          <stop stop-color="#41b6e4"/><stop offset="1" stop-color="#4163e1"/>
-        </linearGradient>
-        <path d="M23 8h45q10 0 10 10v27" stroke="#5776c9" stroke-width="3"/>
-        <path d="M15 16h46q9 0 9 9v28" stroke="#7fadff" stroke-width="3"/>
-        <rect x="5" y="23" width="58" height="44" rx="9" fill="url(#video)" stroke="none"/>
-        <path d="M29 36v18l14-9Z" stroke="#ffffff" fill="#ffffff"/>
-      </svg>
     </div>
   </div>
 </section>
-<section class="gallery" aria-labelledby="examples-title">
-  <div id="examples" class="wrap">
-    <h2 id="examples-title">Dialogue examples</h2>
-    <div class="player-frame">
-      <h3 id="scene" aria-live="polite">Opening a key fob</h3>
-      <div class="moment" hidden>
-        <div class="moment-copy">
-          <div class="tags">
-            <span class="revision"><svg aria-hidden="true"><use href="#revise"/></svg><span>Self-revision</span></span>
-            <span class="interruption"><svg aria-hidden="true"><use href="#wave"/></svg><span>User interruption</span></span>
-          </div>
-          <p id="cue" aria-live="polite"></p>
-        </div>
-        <button id="highlight"><svg aria-hidden="true"><use href="#play"/></svg><span>Play highlight</span><time></time></button>
+
+<section id="dataset" aria-labelledby="overview-title">
+  <span id="overview" aria-hidden="true"></span>
+  <div class="wrap overview-copy">
+    <h2 id="overview-title">Dataset Overview</h2>
+    <p>VisualFD-27k is a large-scale Chinese–English corpus of full-duplex dialogues grounded in real-world videos.</p>
+    <div class="facts" role="group" aria-label="Corpus highlights">
+      <div>
+        <b>27.3K</b>
+        <span>Interaction hours</span>
+        <small>24.9K hours of speech</small>
       </div>
-      <div class="studio">
-        <div class="screen">
-          <video id="film" playsinline controls controlslist="nodownload" preload="metadata" aria-describedby="cue description"></video>
-          <button id="start" aria-label="Play conversation"><svg><use href="#play"/></svg></button>
-          <div class="step" role="group" aria-label="Switch example">
-            <button id="prev" aria-label="Previous example"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
-            <span id="counter">01 / 04</span>
-            <button id="next" aria-label="Next example"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
-          </div>
-          <button id="theater" aria-label="Theater mode" title="Theater mode" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="1.5"/><path d="M6 12h12m-9-3-3 3 3 3m6-6 3 3-3 3"/></svg></button>
-        </div>
-        <section class="speech" aria-label="Synchronized transcript">
-          <div class="row"><h3>Speech &amp; transcript</h3><div class="languages" role="group" aria-label="Example audio and transcript language"><button id="en" aria-label="English audio and transcript — four examples" title="English audio and transcript" aria-pressed="true">EN</button><button id="zh" aria-label="Chinese audio and transcript — four examples" title="Chinese audio and transcript" aria-pressed="false">ZH</button></div></div>
-          <div id="lines" tabindex="0"></div>
-        </section>
-        <div class="mix">
-          <audio id="solo" preload="none"></audio>
-          <div class="legend" role="group" aria-label="Listen to one speaker">
-            <button class="user" data-track="user"><svg aria-hidden="true"><use href="#play"/></svg>User</button>
-            <button class="assistant" data-track="assistant"><svg aria-hidden="true"><use href="#play"/></svg>Assistant</button>
-          </div>
-          <div class="waveform">
-            <canvas aria-hidden="true"></canvas>
-            <div id="overlap"></div><div id="needle"></div>
-            <input aria-label="Seek through the conversation" type="range" id="seek" min="0" value="0" step="0.01">
-          </div>
-          <button id="jump"><svg><use href="#replay"/></svg><span>Play interruption<small id="when"></small></span></button>
-        </div>
+      <div>
+        <b>597,705</b>
+        <span>Dialogues</span>
+        <small>By duration · 49.7% ZH / 50.3% EN</small>
+      </div>
+      <div>
+        <b>300,908</b>
+        <span>Source videos</span>
+        <small>Real-world video clips</small>
+      </div>
+      <div>
+        <b>19</b>
+        <span>Video topics</span>
+        <small>Cooking, sports, wildlife</small>
       </div>
     </div>
-    <p id="solo-error" role="alert" hidden>Audio track unavailable. Play the video to hear both speakers.</p>
-    <p id="error" role="alert" hidden>Video unavailable. The transcript and audio timeline are still available.</p>
-    <div id="choices" aria-label="Choose an example"></div>
-    <div class="example-notes">
-      <p id="description">English speech · Select User or Assistant to hear just that speaker. Play the video to hear both.</p>
-    </div>
-    <noscript>Enable JavaScript to watch four English and four Chinese conversations.</noscript>
+    <ul class="key-points">
+      <li>
+        <strong>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 8s3.5-5 10-5 10 5 10 5-3.5 5-10 5S2 8 2 8Z"/><circle cx="12" cy="8" r="2.4"/><path d="M4 18h2m3-2v4m3-5v6m3-5v4m3-2h2"/></svg>
+          Continuous Vision–Speech Alignment
+        </strong>
+        <span>Speakers continually use what they’ve seen and heard so far to decide when to speak and what to say.</span>
+      </li>
+      <li>
+        <strong>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M11 14H7l-5 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v2"/><path d="M13 10h7a2 2 0 0 1 2 2v9l-4-3h-5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2Z"/></svg>
+          Visually Grounded Interruptions
+        </strong>
+        <span>Users can interrupt a reply as new details appear on screen. Visual cues are involved in 95.5% of user interruptions.</span>
+      </li>
+      <li>
+        <strong>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V3m0 6h6M3 9a9 9 0 1 1 1 9"/><path d="M9 12h7m-7 3h5"/></svg>
+          Real-Time Self-Revisions
+        </strong>
+        <span>As the scene changes, both users and assistants can revise what they’re saying mid-sentence.</span>
+      </li>
+    </ul>
+    <figure class="paper-figure">
+      <button type="button" aria-haspopup="dialog" aria-label="Enlarge figure" aria-describedby="caption-dialogue-timeline">
+        <img loading="lazy" decoding="async" src="./media/dialogue-timeline.svg" width="892" height="557" alt="">
+        <span aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6m-3-3v6"/></svg>Enlarge figure</span>
+      </button>
+      <figcaption id="caption-dialogue-timeline"><b>Figure 1</b> <span>Two viewers watch the same video. One revises a question, then interrupts when red filling appears.</span></figcaption>
+    </figure>
   </div>
-</section>
-<section id="dataset" aria-labelledby="highlights-title"><div class="wrap">
-  <div class="about">
-    <h2 id="highlights-title">Full-duplex dialogue in action</h2>
-  </div>
-  <div class="features">
-    <article class="evidence">
-      <div class="illustration">
-        <div class="frames" role="img" aria-label="A blank page at 2 seconds, a pen poised above it at 5 seconds and a black line at 9.5 seconds.">
-          <div></div><div></div><div></div>
-        </div>
-        <div class="ticks" aria-hidden="true"><span>2.0 s</span><span>5.0 s</span><span>9.5 s</span></div>
+
+  <section class="wrap bilingual-scale" id="bilingual-scale" aria-labelledby="scale-title">
+    <div class="split-copy">
+      <h3 id="scale-title">Bilingual Dialogue at Scale</h3>
+      <div class="dataset-feature">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></svg>
+        <h4>Large-Scale Interaction</h4>
+        <p>VisualFD-27k offers <strong class="hour-ratio">6.72×</strong> as many interaction hours as Seamless Interaction.</p>
       </div>
-      <div class="copy">
-        <h3>Visual grounding</h3>
-        <p>As the scene changes, the assistant can <strong>revise its answer mid-sentence</strong>.</p>
-        <button data-demo="case-17" data-time="4.5"><svg><use href="#play"/></svg>Watch the pen stroke</button>
+      <div class="dataset-feature">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></svg>
+        <h4>Balanced Bilingual Coverage</h4>
+        <p>Chinese and English each account for about half of total interaction time.</p>
       </div>
-    </article>
-    <article class="timing">
-      <div class="illustration">
-        <div class="detail-wave" role="img" aria-label="The user cuts in at 12.42 seconds. The annotated turns overlap for 703 milliseconds.">
-          <span class="cut-label">12.42 s</span>
-          <span>User</span><span>Assistant</span>
-          <canvas id="detail-plot" width="560" height="180"></canvas>
-        </div>
+      <div class="dataset-feature">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h9a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3H7l-5 4V6a3 3 0 0 1 3-3Z"/><path d="M20 9a3 3 0 0 1 2 3v10l-4-3h-7a3 3 0 0 1-3-2"/></svg>
+        <h4>Multi-Turn Dialogue</h4>
+        <p>In <strong>98.1%</strong> of dialogues, the assistant responds at least twice.</p>
       </div>
-      <div class="copy">
-        <h3>Overlapping speech</h3>
-        <p>The user can <strong>interrupt the assistant</strong> as soon as something changes on screen.</p>
-        <button data-demo="case-16" data-time="9.418"><svg><use href="#play"/></svg>Hear both voices</button>
-      </div>
-    </article>
-    <article class="follow-up">
-      <div class="illustration">
-        <div class="bubble"><b>User</b><span>“He cut off both ends. Is that necessary?”</span></div>
-        <div class="bubble"><b>Assistant</b><span>“…gives the onion a flat base…”</span></div>
-      </div>
-      <div class="copy">
-        <h3>Multi-turn dialogue</h3>
-        <p>In <strong>98.1% of dialogues</strong>, the assistant replies at least twice.</p>
-        <button data-demo="case-11" data-time="18"><svg><use href="#play"/></svg>Play the exchange</button>
-      </div>
-    </article>
-  </div>
-  <section class="rates" id="interruptions" aria-labelledby="rates-title">
-    <div class="rates-intro">
-      <div class="eyebrow">Inside the corpus</div>
-      <h2 id="rates-title">Interruptions and self-revisions</h2>
-      <p>Users interrupt the assistant or revise their own words in <strong>80.4%</strong> of dialogues. In <strong>30.0%</strong>, they do both.</p>
-      <a class="link" href="./dataset.html#counts">See the breakdown <svg aria-hidden="true"><use href="#arrow"/></svg></a>
     </div>
     <figure>
-      <figcaption>Share of dialogues <span><i>Chinese</i><i>English</i></span></figcaption>
-      <div class="pair"><b>Either <span>behavior</span></b><div>
-        <div style="--rate:81.9%"><span></span><strong aria-label="Chinese 81.9 percent">81.9%</strong></div>
-        <div style="--rate:79%"><span></span><strong aria-label="English 79 percent">79.0%</strong></div>
-      </div></div>
-      <div class="pair"><b>User <span>interruption</span></b><div>
-        <div style="--rate:63.2%"><span></span><strong aria-label="Chinese 63.2 percent">63.2%</strong></div>
-        <div style="--rate:64.9%"><span></span><strong aria-label="English 64.9 percent">64.9%</strong></div>
-      </div></div>
-      <div class="pair"><b>User <span>self-revision</span></b><div>
-        <div style="--rate:51.8%"><span></span><strong aria-label="Chinese 51.8 percent">51.8%</strong></div>
-        <div style="--rate:41%"><span></span><strong aria-label="English 41 percent">41.0%</strong></div>
-      </div></div>
+      <figcaption><span>Interaction hours</span><span class="hour-key"><span>Chinese</span><span>English</span></span></figcaption>
+      <div class="hour-row hour-total">
+        <strong>VisualFD-27k</strong><b>27,318 h</b>
+        <div class="hour-track">
+          <span style="width:calc(100% * 13583 / 27318)"><span>Chinese</span> 49.72% · 13,583 h</span>
+          <span style="width:calc(100% * 13735 / 27318)"><span>English</span> 50.28% · 13,735 h</span>
+        </div>
+      </div>
+      <div class="hour-row">
+        <span>Seamless Interaction</span><b>4,065 h</b>
+        <div class="hour-track"><span style="width:calc(100% * 4065 / 27318)"><span>English</span></span></div>
+      </div>
+      <div class="hour-row">
+        <span>HoloAssist (train)</span><b>109 h</b>
+        <div class="hour-track"><span style="width:calc(100% * 109 / 27318)"><span>English</span></span></div>
+      </div>
     </figure>
   </section>
-</div></section>
+
+  <section class="wrap viewer-section" id="viewers" aria-labelledby="viewer-title">
+    <div class="viewer-intro split-copy">
+      <div>
+        <h3 id="viewer-title">Diverse Videos, Personalized Dialogues</h3>
+        <p>PersonaHub profiles adapted to each video shape what users notice and ask about.</p>
+      </div>
+      <dl>
+        <div><dt>Real-world Videos</dt><dd>300K+</dd></div>
+        <div><dt>Visual Topics</dt><dd>19</dd></div>
+        <div><dt>Persona Profiles</dt><dd>620K</dd></div>
+      </dl>
+    </div>
+    <div class="topic-grid" role="group" aria-labelledby="viewer-title">
+      <video muted loop playsinline preload="none" poster="./media/viewer-scenes.jpg" src="./media/viewer-scenes.mp4" aria-hidden="true"></video>
+      <button type="button" aria-pressed="false" aria-controls="perspectives"><span>Aquariums</span></button>
+      <button type="button" aria-pressed="false" aria-controls="perspectives"><span>Football</span></button>
+      <button type="button" aria-pressed="true" aria-controls="perspectives"><span>Origami</span></button>
+      <button type="button" aria-pressed="false" aria-controls="perspectives"><span>Cooking</span></button>
+      <button type="button" aria-pressed="false" aria-controls="perspectives"><span>Aviation</span></button>
+      <button type="button" aria-pressed="false" aria-controls="perspectives"><span>Wildlife</span></button>
+      <button type="button" aria-pressed="false" aria-controls="perspectives"><span>Fireworks</span></button>
+      <button type="button" aria-pressed="false" aria-controls="perspectives"><span>Surfing</span></button>
+      <button type="button" aria-pressed="false" aria-controls="perspectives"><span>Pet care</span></button>
+    </div>
+    <div class="perspective-box">
+      <div class="perspective-head">
+        <div>
+          <h4>Same Video, Different Users</h4>
+          <span id="active-topic">Origami</span>
+        </div>
+        <div class="scene-controls">
+          <span id="scene-position"></span>
+          <button id="prev-topic" type="button" aria-label="Previous scene" title="Previous scene" aria-controls="perspectives"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <button id="auto-topic" type="button" aria-label="Auto-advance scenes" title="Auto-advance scenes" aria-pressed="true" aria-controls="perspectives"><svg aria-hidden="true"><use href="#pause"/></svg></button>
+          <button id="next-topic" type="button" aria-label="Next scene" title="Next scene" aria-controls="perspectives"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+      <svg class="symbols" aria-hidden="true">
+        <symbol id="viewer-icon" viewBox="0 0 24 24">
+          <circle cx="12" cy="7.5" r="4"/>
+          <path d="M4.5 21v-1.5a7.5 5 0 0 1 15 0V21"/>
+        </symbol>
+      </svg>
+      <div id="perspectives" aria-live="off" aria-atomic="true">
+        <div hidden>
+          <div class="user-view" data-language="zh">
+            <div class="user-focus"><svg aria-hidden="true"><use href="#viewer-icon"/></svg><span>ZH</span><strong>Fish positions</strong></div>
+            <blockquote lang="zh">诶，这条黄色的游到前面来了，侧着身子，后面那条有条纹的就待在后面。</blockquote>
+          </div>
+          <div class="user-view" data-language="en">
+            <div class="user-focus"><svg aria-hidden="true"><use href="#viewer-icon"/></svg><span>EN</span><strong>Unusual swimming posture</strong></div>
+            <blockquote lang="en">That orange one in the front is swimming tipped over on its side. Is that just how it moves, or does it look off to you?</blockquote>
+          </div>
+        </div>
+        <div hidden>
+          <div class="user-view" data-language="zh">
+            <div class="user-focus"><svg aria-hidden="true"><use href="#viewer-icon"/></svg><span>ZH</span><strong>A late attack</strong></div>
+            <blockquote lang="zh">补时还平着，白衣这边还在往禁区里吊，这场面一下子绷紧了。</blockquote>
+          </div>
+          <div class="user-view" data-language="en">
+            <div class="user-focus"><svg aria-hidden="true"><use href="#viewer-icon"/></svg><span>EN</span><strong>The tied score</strong></div>
+            <blockquote lang="en">It&#x27;s 1-1 with stoppage time showing, so it looks like this one is still hanging in the balance.</blockquote>
+          </div>
+        </div>
+        <div>
+          <div class="user-view" data-language="zh">
+            <div class="user-focus"><svg aria-hidden="true"><use href="#viewer-icon"/></svg><span>ZH</span><strong>Wing angle</strong></div>
+            <blockquote lang="zh">哦，原来是只纸鹤，他还专门在调翅膀的角度，做得挺细的。</blockquote>
+          </div>
+          <div class="user-view" data-language="en">
+            <div class="user-focus"><svg aria-hidden="true"><use href="#viewer-icon"/></svg><span>EN</span><strong>Paper and tools</strong></div>
+            <blockquote lang="en">That paper bird looks pretty neat. Is that something you can make with just regular paper, or does it need special tools?</blockquote>
+          </div>
+        </div>
+        <div hidden>
+          <div class="user-view" data-language="zh">
+            <div class="user-focus"><svg aria-hidden="true"><use href="#viewer-icon"/></svg><span>ZH</span><strong>Pressing the patty</strong></div>
+            <blockquote lang="zh">诶，这肉饼旁边怎么还放了个黑色的牌子？上……哎——等会儿，怎么突然拿杯子压上去了？</blockquote>
+          </div>
+          <div class="user-view" data-language="en">
+            <div class="user-focus"><svg aria-hidden="true"><use href="#viewer-icon"/></svg><span>EN</span><strong>Purpose of the label</strong></div>
+            <blockquote lang="en">There&#x27;s a raw meat patty on some paper, and next to it there&#x27;s a black label with a gear on it. What is that label for?</blockquote>
+          </div>
+        </div>
+        <div hidden>
+          <div class="user-view" data-language="zh">
+            <div class="user-focus"><svg aria-hidden="true"><use href="#viewer-icon"/></svg><span>ZH</span><strong>Signs of landing</strong></div>
+            <blockquote lang="zh">你看这飞机，轮子都放下来了，飞得这么低，灰蒙蒙的天，是准备落地了吗？</blockquote>
+          </div>
+          <div class="user-view" data-language="en">
+            <div class="user-focus"><svg aria-hidden="true"><use href="#viewer-icon"/></svg><span>EN</span><strong>Flight path over buildings</strong></div>
+            <blockquote lang="en">That plane is flying really low, and the wheels are already down. It looks like it&#x27;s coming in to land right over those buildings.</blockquote>
+          </div>
+        </div>
+        <div hidden>
+          <div class="user-view" data-language="zh">
+            <div class="user-focus"><svg aria-hidden="true"><use href="#viewer-icon"/></svg><span>ZH</span><strong>The calf’s steady steps</strong></div>
+            <blockquote lang="zh">你看那只小象，跟在那么大的大象旁边，一高一矮，走得多稳当。</blockquote>
+          </div>
+          <div class="user-view" data-language="en">
+            <div class="user-focus"><svg aria-hidden="true"><use href="#viewer-icon"/></svg><span>EN</span><strong>The herd’s route</strong></div>
+            <blockquote lang="en">There are a few small ones walking with the bigger elephants through those bare trees. Are they just moving through, or does this look like a regular route for them?</blockquote>
+          </div>
+        </div>
+        <div hidden>
+          <div class="user-view" data-language="zh">
+            <div class="user-focus"><svg aria-hidden="true"><use href="#viewer-icon"/></svg><span>ZH</span><strong>Sudden fireworks</strong></div>
+            <blockquote lang="zh">哦，这是晚上游乐园的入口吧，那……哎——放烟花了！快看那边！</blockquote>
+          </div>
+          <div class="user-view" data-language="en">
+            <div class="user-focus"><svg aria-hidden="true"><use href="#viewer-icon"/></svg><span>EN</span><strong>Entrance lights and atmosphere</strong></div>
+            <blockquote lang="en">We&#x27;re moving right through the crowd under that lit-up sign, and the whole entrance has this warm nighttime feel with the flags and lights around it.</blockquote>
+          </div>
+        </div>
+        <div hidden>
+          <div class="user-view" data-language="zh">
+            <div class="user-focus"><svg aria-hidden="true"><use href="#viewer-icon"/></svg><span>ZH</span><strong>Keeping balance</strong></div>
+            <blockquote lang="zh">诶你看这个人，胳膊张这么开，脚底下水花溅得挺凶的，是在水面上稳住自己吗？</blockquote>
+          </div>
+          <div class="user-view" data-language="en">
+            <div class="user-focus"><svg aria-hidden="true"><use href="#viewer-icon"/></svg><span>EN</span><strong>Identifying the sport</strong></div>
+            <blockquote lang="en">What is that person doing on the water with that flat board? They keep their arms out like they&#x27;re trying hard to stay steady.</blockquote>
+          </div>
+        </div>
+        <div hidden>
+          <div class="user-view" data-language="zh">
+            <div class="user-focus"><svg aria-hidden="true"><use href="#viewer-icon"/></svg><span>ZH</span><strong>Signs of comfort</strong></div>
+            <blockquote lang="zh">诶你看这狗，仰着躺得那么平，四肢都摊开了，梳肚子也一点不躲，是真舒服啊。</blockquote>
+          </div>
+          <div class="user-view" data-language="en">
+            <div class="user-focus"><svg aria-hidden="true"><use href="#viewer-icon"/></svg><span>EN</span><strong>Body posture</strong></div>
+            <blockquote lang="en">That dog is completely sprawled out while getting its belly brushed.</blockquote>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap rates" id="interruptions" aria-labelledby="rates-title">
+    <div class="rates-intro split-copy">
+      <h3 id="rates-title">Interaction Dynamics</h3>
+      <p class="dynamics-lead"><strong>80.80%</strong> of dialogues include a user interruption or a self-revision by either speaker.</p>
+      <div class="behavior-demos">
+        <a href="#en-pitch" data-zh-href="#zh-balloon-inlet" data-moment="interruption" data-kind="interruption">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#wave"/></svg>
+          <strong>User Interruption</strong>
+          <span>The user cuts in while the assistant is speaking.</span>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#play"/></svg>
+        </a>
+        <a href="#en-camera" data-zh-href="#zh-powder-compact" data-moment="userRevision" data-kind="userRevision">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#revise"/></svg>
+          <strong>User Self-Revision</strong>
+          <span>The user rephrases a question mid-sentence.</span>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#play"/></svg>
+        </a>
+        <a href="#en-coins" data-zh-href="#zh-pencil-jar" data-moment="assistantRevision" data-kind="assistantRevision">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 17a9 9 0 1 1 6 3H4l2-3Z"/><path d="M15 10H9l2-2m-2 2 2 2m-2 2h4a2 2 0 0 0 2-2v-2"/></svg>
+          <strong>Assistant Self-Revision</strong>
+          <span>The assistant revises its answer as events unfold.</span>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#play"/></svg>
+        </a>
+      </div>
+    </div>
+    <figure class="data-card breakdown-card">
+      <figcaption>Share of dialogues by user behavior</figcaption>
+      <div class="rate-key" aria-hidden="true">
+        <span>Chinese</span><span>English</span><b>Overall</b>
+      </div>
+      <dl class="rate-bars">
+        <div>
+          <dt>User interruption</dt>
+          <dd><span>Chinese</span><i style="--fraction:0.6320"></i>63.2%</dd>
+          <dd><span>English</span><i style="--fraction:0.6490"></i>64.9%</dd>
+          <dd><span>Overall</span>64.05%</dd>
+        </div>
+        <div>
+          <dt>User self-revision</dt>
+          <dd><span>Chinese</span><i style="--fraction:0.5180"></i>51.8%</dd>
+          <dd><span>English</span><i style="--fraction:0.4100"></i>41.0%</dd>
+          <dd><span>Overall</span>46.43%</dd>
+        </div>
+        <div>
+          <dt>Both behaviors</dt>
+          <dd><span>Chinese</span><i style="--fraction:0.3310"></i>33.1%</dd>
+          <dd><span>English</span><i style="--fraction:0.2700"></i>27.0%</dd>
+          <dd><span>Overall</span>30.03%</dd>
+        </div>
+        <div>
+          <dt>One or both behaviors</dt>
+          <dd><span>Chinese</span><i style="--fraction:0.8190"></i>81.9%</dd>
+          <dd><span>English</span><i style="--fraction:0.7900"></i>79.0%</dd>
+          <dd><span>Overall</span>80.45%</dd>
+        </div>
+      </dl>
+      <output class="rate-comparison" hidden></output>
+    </figure>
+  </section>
+
+  <section class="wrap corpus-highlights" id="visual-interaction" aria-labelledby="visual-interaction-title">
+    <div class="split-copy">
+      <h3 id="visual-interaction-title">Visual Grounding of Interruptions</h3>
+      <div class="dataset-feature" data-cue="visual">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+        <h4>Visual Cues Only</h4>
+        <p>A visual change prompts the user to interrupt, regardless of the assistant’s words.</p>
+      </div>
+      <div class="dataset-feature" data-cue="mixed">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M6 11v2m3-5v8m3-6v4m3-7v10m3-6v2"/></svg>
+        <h4>Visual and Spoken Cues</h4>
+        <p>The user interrupts in response to both a visual change and the assistant’s words.</p>
+      </div>
+      <div class="dataset-feature" data-cue="spoken">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H9l-6 4V7a3 3 0 0 1 3-3Z"/><path d="M7 9h10M7 13h6"/></svg>
+        <h4>Spoken Cues Only</h4>
+        <p>The assistant’s words alone prompt an interruption, such as a request for clarification.</p>
+      </div>
+    </div>
+    <figure class="cue-chart">
+      <figcaption>What triggers a user interruption?</figcaption>
+      <div class="cue-distribution">
+        <div class="cue-ring">
+          <!-- The combined visual share is rounded independently of its two components. -->
+          <svg viewBox="0 0 100 100" class="cue-sectors">
+            <g data-cue="visual" role="button" tabindex="0" aria-labelledby="cue-example-visual">
+              <path id="cue-arc-visual" d="M50.594 7.004 A43 43 0 1 1 40.620 91.964"/>
+              <use href="#cue-arc-visual" stroke="transparent" stroke-width="17"/>
+            </g>
+            <g data-cue="mixed" role="button" tabindex="0" aria-labelledby="cue-example-mixed">
+              <path id="cue-arc-mixed" d="M39.463 91.689 A43 43 0 0 1 37.460 8.869"/>
+              <use href="#cue-arc-mixed" stroke="transparent" stroke-width="17"/>
+            </g>
+            <g data-cue="spoken" role="button" tabindex="0" aria-labelledby="cue-example-spoken">
+              <path id="cue-arc-spoken" d="M38.601 8.538 A43 43 0 0 1 49.406 7.004"/>
+              <use href="#cue-arc-spoken" stroke="transparent" stroke-width="17"/>
+            </g>
+          </svg>
+          <strong>95.51%</strong>
+          <span>involve visual cues</span>
+        </div>
+        <div class="cue-examples">
+          <a href="#en-pitch" data-zh-href="#zh-balloon-inlet" data-moment="interruption" data-cue="visual" id="cue-example-visual">
+            <span>Visual cues only</span><b>53.72%</b>
+            <small>The ball leaves the pitcher’s hand</small>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#play"/></svg>
+          </a>
+          <a href="#en-jump-ring" data-zh-href="#zh-pond-caps" data-moment="interruption" data-cue="mixed" id="cue-example-mixed">
+            <span>Visual and spoken cues</span><b>41.78%</b>
+            <small>The gap in the ring widens</small>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#play"/></svg>
+          </a>
+          <a href="#en-betta-breath" data-zh-href="#zh-powder-compact" data-moment="interruption" data-cue="spoken" id="cue-example-spoken">
+            <span>Spoken cues only</span><b>4.49%</b>
+            <small>What is a labyrinth organ?</small>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#play"/></svg>
+          </a>
+        </div>
+      </div>
+    </figure>
+  </section>
+</section>
+
+<section id="capabilities" class="gallery" aria-labelledby="examples-title">
+  <div class="wrap">
+    <div class="demo-heading" id="examples">
+      <h2 id="examples-title">Interactive Demos</h2>
+      <div class="demo-picker">
+        <h3 id="demo-language"><svg aria-hidden="true"><use href="#wave"/></svg>Dialogue language</h3>
+        <div class="languages" role="group" aria-labelledby="demo-language">
+          <button id="en" aria-pressed="true" aria-controls="choices film lines">English <span></span></button>
+          <button id="zh" aria-pressed="false" aria-controls="choices film lines">Chinese <span></span></button>
+        </div>
+      </div>
+    </div>
+    <div id="demo-player">
+      <div id="interaction-filters" role="group" aria-label="Filter examples by interaction"></div>
+      <div id="cue-filters" role="group" aria-label="Interruption cues" hidden>
+        <button data-cue="interruption" aria-controls="choices">All cues</button>
+        <button data-cue="visual" aria-controls="choices">Visual only</button>
+        <button data-cue="mixed" aria-controls="choices">Visual + speech</button>
+        <button data-cue="semantic" aria-controls="choices">Speech only</button>
+      </div>
+      <div id="choices" role="group" aria-label="Choose an example"></div>
+      <div class="player-frame">
+        <div class="moment" hidden>
+          <div class="moment-copy">
+            <h3 id="scene" aria-live="polite"></h3>
+            <details id="edit-note" hidden>
+              <summary></summary>
+              <p></p>
+            </details>
+            <details id="cue-details" hidden>
+              <summary>Interruption timing</summary>
+              <div id="triggers" hidden></div>
+              <p id="cue-gap" hidden></p>
+            </details>
+          </div>
+          <div class="key-moments">
+            <h4 id="moments-title">Key moments</h4>
+            <div id="events" role="group" aria-labelledby="moments-title"></div>
+          </div>
+        </div>
+        <div class="studio">
+          <div class="screen">
+            <button type="button" id="solo-mode" hidden></button>
+            <video id="film" playsinline controls controlslist="nodownload" preload="metadata"></video>
+            <button id="start" aria-label="Play conversation"><svg><use href="#play"/></svg></button>
+            <div class="step" role="group" aria-label="Switch example">
+              <button id="prev" aria-label="Previous example"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+              <span id="counter">01 / 05</span>
+              <button id="next" aria-label="Next example"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+            </div>
+            <button id="theater" aria-label="Theater mode" title="Theater mode" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="1.5"/><path d="M6 12h12m-9-3-3 3 3 3m6-6 3 3-3 3"/></svg></button>
+          </div>
+          <section class="speech" aria-label="Synchronized transcript">
+            <div class="row">
+              <h3>Live transcript</h3>
+              <span id="play-clock" aria-hidden="true">00:00 / 00:00</span>
+            </div>
+            <div id="lines" tabindex="0"></div>
+            <button id="resume-follow" type="button" aria-controls="lines" hidden><svg aria-hidden="true"><use href="#wave"/></svg>Follow playback</button>
+          </section>
+          <div class="mix">
+            <audio id="solo" preload="none"></audio>
+            <div class="legend" role="group" aria-label="Listen to one speaker">
+              <button class="user" data-track="user"><svg aria-hidden="true"><use href="#play"/></svg>User</button>
+              <button class="assistant" data-track="assistant"><svg aria-hidden="true"><use href="#play"/></svg>Assistant</button>
+            </div>
+            <div class="waveform">
+              <div id="played-fill" aria-hidden="true"></div>
+              <canvas aria-hidden="true"></canvas>
+              <div id="overlap"></div>
+              <div id="trigger-track" aria-hidden="true"></div>
+              <div id="wave-events"></div>
+              <div id="hover-cursor" aria-hidden="true"><time></time></div>
+              <div id="needle"></div>
+              <input aria-label="Seek through the conversation" type="range" id="seek" min="0" value="0" step="0.01">
+            </div>
+          </div>
+          <div class="player-tips" aria-hidden="true">
+            <span><kbd>Space</kbd> Play / Pause</span>
+            <span><i class="overlap-swatch"></i> Shading marks overlapping turns, including pauses</span>
+          </div>
+        </div>
+      </div>
+      <p id="solo-error" role="alert" hidden>Audio track unavailable. Play the video to hear both speakers.</p>
+      <p id="error" role="alert" hidden>Video unavailable. The transcript and audio timeline are still available.</p>
+    </div>
+    <noscript>Enable JavaScript to watch English and Chinese conversations.</noscript>
+  </div>
+</section>
+
+<section id="method" aria-labelledby="method-title">
+  <div class="wrap">
+    <h2 id="method-title">Method</h2>
+    <div class="method-layout">
+      <ol>
+        <li>
+          <span class="stage-symbol" aria-hidden="true"><svg><use href="#filter-funnel"/></svg></span>
+          <div>
+            <h3><span class="stage-num">01</span> Interaction-Oriented Video Curation</h3>
+            <p>We select visually informative videos with suitable pacing that can be understood without the original soundtrack.</p>
+            <dl class="curation">
+              <div><dt>Candidates</dt><dd>1,682,464</dd></div>
+              <div><dt>Passed filters</dt><dd>315,321</dd></div>
+              <div><dt>With dialogue</dt><dd>300,908</dd></div>
+            </dl>
+          </div>
+        </li>
+        <li>
+          <span class="stage-symbol" aria-hidden="true"><svg><use href="#layers"/></svg></span>
+          <div>
+            <h3><span class="stage-num">02</span> Role-Specific Hierarchical Visual Contexts</h3>
+            <p>We combine recent visual details with summaries of earlier events, tailoring visual descriptions to each speaker’s role.</p>
+          </div>
+        </li>
+        <li>
+          <span class="stage-symbol" aria-hidden="true"><svg><use href="#timeline"/></svg></span>
+          <div>
+            <h3><span class="stage-num">03</span> Realization-Guided Vision–Speech Rollout</h3>
+            <p>At each visual event, synthesized speech timestamps determine what each speaker has heard, enabling real-time interruptions and mid-utterance self-revisions.</p>
+          </div>
+        </li>
+      </ol>
+      <figure class="paper-figure">
+        <button type="button" aria-haspopup="dialog" aria-label="Enlarge figure" aria-describedby="caption-synthesis-framework">
+          <img loading="lazy" decoding="async" src="./media/synthesis-framework.svg" width="892" height="673" alt="">
+          <span aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6m-3-3v6"/></svg>Enlarge figure</span>
+        </button>
+        <figcaption id="caption-synthesis-framework">
+          <b>Figure 2</b> <span>The user interrupts when the red filling appears.</span>
+          <dl class="method-times">
+            <div><dt>65.0 s</dt><dd>Red filling appears</dd></div>
+            <div><dt>65.4 s</dt><dd>User interrupts</dd></div>
+            <div><dt>66.3 s</dt><dd>Assistant stops</dd></div>
+          </dl>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="results" aria-labelledby="results-title">
+  <div class="wrap">
+    <h2 id="results-title">Results</h2>
+    <p class="setup">We compare <strong>MiniCPM-o 4.5</strong> before and after fine-tuning on VisualFD-27k.</p>
+    <div class="result-switch" role="group" aria-label="Choose evaluation">
+      <button id="interaction-label" aria-controls="interaction-scores" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-7 4V6a2 2 0 0 1 2-2Z"/><path d="M7 10v2m3-5v8m4-6v4m3-3v2"/></svg><span>VisualFD-Bench</span><span>VisualFD-Bench</span></button>
+      <button id="video-label" aria-controls="video-scores" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m10 8 6 4-6 4Z"/></svg><span>Video Understanding and Interaction</span><span>Video tasks</span></button>
+      <button id="speech-label" aria-controls="speech-scores" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#wave"/></svg><span>Speech-Only Interaction</span><span>Speech tasks</span></button>
+    </div>
+
+    <section class="scores" id="interaction-scores" aria-labelledby="interaction-label">
+      <p class="result-finding">On the VisualFD-Bench development set, interruption success doubles. The model also tracks evolving user intent better and revises answers more often as scenes change.</p>
+      <div class="result-highlights" aria-label="Headline gains">
+        <div data-kind="interruption">
+          <div class="result-metric"><strong>Interruption Success</strong><em class="gain">+29.09 pp</em></div>
+          <div class="result-bar"><span>Base</span><i aria-hidden="true" style="--rate:29.09%"></i><b>29.09%</b></div>
+          <div class="result-bar"><span>Fine-tuned</span><i aria-hidden="true" style="--rate:58.18%"></i><b>58.18%</b></div>
+        </div>
+        <div data-kind="userRevision">
+          <div class="result-metric"><strong>Revised Intent Coverage</strong><em class="gain">+15.00 pp</em></div>
+          <div class="result-bar"><span>Base</span><i aria-hidden="true" style="--rate:69.00%"></i><b>69.00%</b></div>
+          <div class="result-bar"><span>Fine-tuned</span><i aria-hidden="true" style="--rate:84.00%"></i><b>84.00%</b></div>
+        </div>
+        <div data-kind="assistantRevision">
+          <div class="result-metric"><strong>Same-Turn Revision Success</strong><em class="gain">+10.20 pp</em></div>
+          <div class="result-bar"><span>Base</span><i aria-hidden="true" style="--rate:0.00%"></i><b>0.00%</b></div>
+          <div class="result-bar"><span>Fine-tuned</span><i aria-hidden="true" style="--rate:10.20%"></i><b>10.20%</b></div>
+        </div>
+      </div>
+      <div class="result-meta">
+        <details class="full-scores">
+          <summary><span>Show all scores</span><span>Hide scores</span> (12)</summary>
+          <div class="score-key" aria-label="How to read the results">
+            <div><span class="gain">✓ Improved</span><span class="loss">× Declined</span><span class="same">= Unchanged</span></div>
+            <p>↑ Higher is better &nbsp; ↓ Lower is better</p>
+          </div>
+          <table>
+            <caption>Visually Grounded Full-Duplex Interaction</caption>
+            <thead><tr><th scope="col">Metric</th><th scope="col">Base</th><th scope="col">Fine-tuned</th><th scope="col">Change</th></tr></thead>
+            <tbody>
+              <tr><th colspan="4" scope="rowgroup" data-kind="interruption">User Interruption</th></tr>
+              <tr><th scope="row">Interruption Success Rate (%) ↑</th><td>29.09</td><td><strong>58.18</strong></td><td class="gain" aria-label="Improved, 29.09 pp higher"><span aria-hidden="true">✓</span> +29.09 pp</td></tr>
+              <tr><th scope="row">Stop Latency (s) ↓</th><td>2.91</td><td><strong>2.52</strong></td><td class="gain" aria-label="Improved, 0.39 s faster"><span aria-hidden="true">✓</span> −0.39 s</td></tr>
+              <tr><th scope="row">Response Quality (1–5) ↑</th><td>3.74</td><td><strong>3.86</strong></td><td class="gain" aria-label="Improved, 0.12 pts higher"><span aria-hidden="true">✓</span> +0.12 pts</td></tr>
+            </tbody>
+            <tbody>
+              <tr><th colspan="4" scope="rowgroup" data-kind="userRevision">User Self-Revision</th></tr>
+              <tr><th scope="row">Revised Intent Coverage (%) ↑</th><td>69.00</td><td><strong>84.00</strong></td><td class="gain" aria-label="Improved, 15.00 pp higher"><span aria-hidden="true">✓</span> +15.00 pp</td></tr>
+              <tr><th scope="row">Premature Response Rate (%) ↓</th><td>64.95</td><td><strong>35.05</strong></td><td class="gain" aria-label="Improved, 29.90 pp lower"><span aria-hidden="true">✓</span> −29.90 pp</td></tr>
+              <tr><th scope="row">Response Latency (s) ↓</th><td><strong>2.60</strong></td><td>3.10</td><td class="loss" aria-label="Declined, 0.49 s slower"><span aria-hidden="true">×</span> +0.49 s</td></tr>
+              <tr><th scope="row">Response Quality (1–5) ↑</th><td>3.52</td><td><strong>3.84</strong></td><td class="gain" aria-label="Improved, 0.32 pts higher"><span aria-hidden="true">✓</span> +0.32 pts</td></tr>
+            </tbody>
+            <tbody>
+              <tr><th colspan="4" scope="rowgroup" data-kind="assistantRevision">Assistant Self-Revision</th></tr>
+              <tr><th scope="row">Revision Rate (%) ↑</th><td>9.18</td><td><strong>23.47</strong></td><td class="gain" aria-label="Improved, 14.29 pp higher"><span aria-hidden="true">✓</span> +14.29 pp</td></tr>
+              <tr><th scope="row">Successful Revision Rate (%) ↑</th><td>8.16</td><td><strong>14.29</strong></td><td class="gain" aria-label="Improved, 6.12 pp higher"><span aria-hidden="true">✓</span> +6.12 pp</td></tr>
+              <tr><th scope="row">Same-Turn Successful Revision Rate (%) ↑</th><td>0.00</td><td><strong>10.20</strong></td><td class="gain" aria-label="Improved, 10.20 pp higher"><span aria-hidden="true">✓</span> +10.20 pp</td></tr>
+              <tr><th scope="row">Median Successful Revision Latency (s) ↓</th><td><strong>2.80</strong></td><td>4.24</td><td class="loss" aria-label="Declined, 1.44 s slower"><span aria-hidden="true">×</span> +1.44 s</td></tr>
+              <tr><th scope="row">Revision Quality (1–5) ↑</th><td>1.88</td><td><strong>2.16</strong></td><td class="gain" aria-label="Improved, 0.28 pts higher"><span aria-hidden="true">✓</span> +0.28 pts</td></tr>
+            </tbody>
+          </table>
+        </details>
+        <details class="protocol">
+          <summary>Evaluation protocol</summary>
+          <dl>
+            <dt>VisualFD-Bench</dt>
+            <dd>Each task covers 50 scenarios. We report development results because earlier model outputs helped guide question selection and interruption timing.</dd>
+            <dt data-kind="interruption">User Interruption</dt>
+            <dd>An interruption succeeds if the assistant stops speaking within 2.5 seconds of the user’s first words. We measure timing only when all models were generating and playing speech as the first interruption audio arrived. The mean includes stops beyond 2.5 seconds.</dd>
+            <dt data-kind="userRevision">User Self-Revision</dt>
+            <dd>We check whether the answer fully addresses what the user ultimately asks. A reply is premature if its first recognized word precedes the end of the question. When all models wait, we measure the time from the end of the question to the first substantive answer.</dd>
+            <dt data-kind="assistantRevision">Assistant Self-Revision</dt>
+            <dd>A revision succeeds if the assistant correctly updates or clarifies the same visual attribute within 15 seconds of a change and does not retract it. Same-turn success requires updating a previously correct answer while still speaking. We report the median time from the first changed frame to the first audible word of a successful revision.</dd>
+          </dl>
+        </details>
+      </div>
+    </section>
+
+    <section class="scores" id="video-scores" aria-labelledby="video-label">
+      <p class="result-finding">Accuracy improves on all six video QA benchmarks, led by OVO-Bench (+16.89 percentage points).</p>
+      <div class="result-highlights" aria-label="Headline gains">
+        <div>
+          <div class="result-metric"><strong>OVO-Bench</strong><em class="gain">+16.89 pp</em></div>
+          <div class="result-bar"><span>Base</span><i aria-hidden="true" style="--rate:28.22%"></i><b>28.22%</b></div>
+          <div class="result-bar"><span>Fine-tuned</span><i aria-hidden="true" style="--rate:45.11%"></i><b>45.11%</b></div>
+        </div>
+        <div>
+          <div class="result-metric"><strong>WorldSense</strong><em class="gain">+12.64 pp</em></div>
+          <div class="result-bar"><span>Base</span><i aria-hidden="true" style="--rate:27.35%"></i><b>27.35%</b></div>
+          <div class="result-bar"><span>Fine-tuned</span><i aria-hidden="true" style="--rate:39.99%"></i><b>39.99%</b></div>
+        </div>
+        <div>
+          <div class="result-metric"><strong>Video-MME (short)</strong><em class="gain">+10.44 pp</em></div>
+          <div class="result-bar"><span>Base</span><i aria-hidden="true" style="--rate:64.00%"></i><b>64.00%</b></div>
+          <div class="result-bar"><span>Fine-tuned</span><i aria-hidden="true" style="--rate:74.44%"></i><b>74.44%</b></div>
+        </div>
+      </div>
+      <div class="result-meta">
+        <details class="full-scores">
+          <summary><span>Show all scores</span><span>Hide scores</span> (7)</summary>
+          <div class="score-key" aria-label="How to read the results">
+            <div><span class="gain">✓ Improved</span><span class="loss">× Declined</span><span class="same">= Unchanged</span></div>
+            <p>↑ Higher is better &nbsp; ↓ Lower is better</p>
+          </div>
+          <table>
+            <caption>Video Understanding and Interaction</caption>
+            <thead><tr><th scope="col">Benchmark</th><th scope="col">Base</th><th scope="col">Fine-tuned</th><th scope="col">Change</th></tr></thead>
+            <tbody>
+              <tr><th colspan="4" scope="rowgroup">Streaming Video Understanding</th></tr>
+              <tr><th scope="row">OVO-Bench<small>MCQ accuracy (%) ↑</small></th><td>28.22</td><td><strong>45.11</strong></td><td class="gain" aria-label="Improved, 16.89 pp higher"><span aria-hidden="true">✓</span> +16.89 pp</td></tr>
+              <tr><th scope="row">OVBench<small>MCQ accuracy (%) ↑</small></th><td>28.40</td><td><strong>31.80</strong></td><td class="gain" aria-label="Improved, 3.40 pp higher"><span aria-hidden="true">✓</span> +3.40 pp</td></tr>
+              <tr><th scope="row">ODV-Bench<small>MCQ accuracy (%) ↑</small></th><td>42.05</td><td><strong>49.23</strong></td><td class="gain" aria-label="Improved, 7.18 pp higher"><span aria-hidden="true">✓</span> +7.18 pp</td></tr>
+              <tr><th scope="row">StreamingBench<small>MCQ accuracy (%) ↑</small></th><td>52.81</td><td><strong>60.34</strong></td><td class="gain" aria-label="Improved, 7.53 pp higher"><span aria-hidden="true">✓</span> +7.53 pp</td></tr>
+            </tbody>
+            <tbody>
+              <tr><th colspan="4" scope="rowgroup">Video-Grounded Dialogue</th></tr>
+              <tr><th scope="row">OmniMMI (Full) <em class="provisional">Provisional</em><small>QA score (0–5) ↑</small></th><td>2.50</td><td><strong>2.72</strong></td><td class="gain" aria-label="Improved, 0.22 pts higher"><span aria-hidden="true">✓</span> +0.22 pts</td></tr>
+            </tbody>
+            <tbody>
+              <tr><th colspan="4" scope="rowgroup">Audiovisual Understanding</th></tr>
+              <tr><th scope="row">WorldSense<small>MCQ accuracy (%) ↑</small></th><td>27.35</td><td><strong>39.99</strong></td><td class="gain" aria-label="Improved, 12.64 pp higher"><span aria-hidden="true">✓</span> +12.64 pp</td></tr>
+            </tbody>
+            <tbody>
+              <tr><th colspan="4" scope="rowgroup">General Video Understanding</th></tr>
+              <tr><th scope="row">Video-MME (short)<small>MCQ accuracy (%) ↑</small></th><td>64.00</td><td><strong>74.44</strong></td><td class="gain" aria-label="Improved, 10.44 pp higher"><span aria-hidden="true">✓</span> +10.44 pp</td></tr>
+            </tbody>
+          </table>
+        </details>
+        <details class="protocol">
+          <summary>Evaluation protocol</summary>
+          <dl>
+            <dt>Video understanding</dt>
+            <dd>We measure multiple-choice accuracy on four streaming benchmarks, WorldSense, and short videos from Video-MME.</dd>
+            <dt>Video dialogue</dt>
+            <dd>OmniMMI measures multi-turn video question answering. Scores are provisional because the summary and per-question results differ.</dd>
+          </dl>
+        </details>
+      </div>
+    </section>
+
+    <section class="scores" id="speech-scores" aria-labelledby="speech-label">
+      <p class="result-finding">HumDial-FDBench scores rise by 11.00 points on average across Chinese and English. The model waits through every tested pause.</p>
+      <div class="result-highlights" aria-label="Headline gains">
+        <div>
+          <div class="result-metric"><strong>HumDial-FDBench (EN)</strong><em class="gain">+14.90 pts</em></div>
+          <div class="result-bar"><span>Base</span><i aria-hidden="true" style="--rate:47.60%"></i><b>47.60</b></div>
+          <div class="result-bar"><span>Fine-tuned</span><i aria-hidden="true" style="--rate:62.50%"></i><b>62.50</b></div>
+        </div>
+        <div>
+          <div class="result-metric"><strong>HumDial-FDBench (ZH)</strong><em class="gain">+7.10 pts</em></div>
+          <div class="result-bar"><span>Base</span><i aria-hidden="true" style="--rate:52.20%"></i><b>52.20</b></div>
+          <div class="result-bar"><span>Fine-tuned</span><i aria-hidden="true" style="--rate:59.30%"></i><b>59.30</b></div>
+        </div>
+        <div>
+          <div class="result-metric"><strong>Waits Through Pause (EN / ZH)</strong><em class="gain">+50.00 / +61.67 pp</em></div>
+          <div class="result-bar"><span>Base · EN</span><i aria-hidden="true" style="--rate:50.00%"></i><b>50.00%</b></div>
+          <div class="result-bar"><span>Base · ZH</span><i aria-hidden="true" style="--rate:38.33%"></i><b>38.33%</b></div>
+          <div class="result-bar"><span>Fine-tuned</span><i aria-hidden="true" style="--rate:100%"></i><b>100%</b></div>
+        </div>
+      </div>
+      <div class="result-meta">
+        <details class="full-scores">
+          <summary><span>Show all scores</span><span>Hide scores</span> (24)</summary>
+          <div class="score-key" aria-label="How to read the results">
+            <div><span class="gain">✓ Improved</span><span class="loss">× Declined</span><span class="same">= Unchanged</span></div>
+            <p>↑ Higher is better &nbsp; ↓ Lower is better</p>
+          </div>
+          <table>
+            <caption>Speech-Only Interaction</caption>
+            <thead><tr><th scope="col">Benchmark</th><th scope="col">Base</th><th scope="col">Fine-tuned</th><th scope="col">Change</th></tr></thead>
+            <tbody>
+              <tr><th colspan="4" scope="rowgroup">Spoken Instruction Following</th></tr>
+              <tr><th scope="row">AlpacaEval-ZH<small>Response Content Quality (1–10) ↑</small></th><td>3.89</td><td><strong>4.89</strong></td><td class="gain" aria-label="Improved, 1.00 pts higher"><span aria-hidden="true">✓</span> +1.00 pts</td></tr>
+              <tr><th scope="row">Speech Chatbot AlpacaEval<small>Response Content Quality (1–10) ↑</small></th><td>4.32</td><td><strong>4.61</strong></td><td class="gain" aria-label="Improved, 0.29 pts higher"><span aria-hidden="true">✓</span> +0.29 pts</td></tr>
+            </tbody>
+            <tbody>
+              <tr><th colspan="4" scope="rowgroup" data-kind="interruption">User Interruptions</th></tr>
+              <tr><th scope="row">Full-Duplex-Bench v1.0 (EN)<small>Stop latency (s) ↓</small></th><td>2.18</td><td><strong>1.45</strong></td><td class="gain" aria-label="Improved, 0.73 s faster"><span aria-hidden="true">✓</span> −0.73 s</td></tr>
+              <tr><th scope="row">Full-Duplex-Bench v1.5 (EN)<small>Stop latency (s) ↓</small></th><td>2.05</td><td><strong>1.41</strong></td><td class="gain" aria-label="Improved, 0.65 s faster"><span aria-hidden="true">✓</span> −0.65 s</td></tr>
+              <tr><th scope="row">SoulX-Duplug-Eval (ZH)<small>Stop latency (s) ↓</small></th><td>1.68</td><td><strong>1.39</strong></td><td class="gain" aria-label="Improved, 0.29 s faster"><span aria-hidden="true">✓</span> −0.29 s</td></tr>
+              <tr><th scope="row">Full-Duplex-Bench v1.0 (EN)<small>Takeover rate (%) ↑</small></th><td><strong>95.50</strong></td><td>93.00</td><td class="loss" aria-label="Declined, 2.50 pp lower"><span aria-hidden="true">×</span> −2.50 pp</td></tr>
+              <tr><th scope="row">Full-Duplex-Bench v1.5 (EN)<small>Takeover rate (%) ↑</small></th><td>94.00</td><td><strong>95.00</strong></td><td class="gain" aria-label="Improved, 1.00 pp higher"><span aria-hidden="true">✓</span> +1.00 pp</td></tr>
+              <tr><th scope="row">Full-Duplex-Bench v1.0 (EN)<small>Takeover latency (s) ↓</small></th><td><strong>2.01</strong></td><td>2.27</td><td class="loss" aria-label="Declined, 0.26 s slower"><span aria-hidden="true">×</span> +0.26 s</td></tr>
+              <tr><th scope="row">Full-Duplex-Bench v1.5 (EN)<small>Interruption Response Rate (%) ↑</small></th><td>70.50</td><td><strong>93.00</strong></td><td class="gain" aria-label="Improved, 22.50 pp higher"><span aria-hidden="true">✓</span> +22.50 pp</td></tr>
+              <tr><th scope="row">SoulX-Duplug-Eval (ZH)<small>Interruption Response Rate (%) ↑</small></th><td>72.67</td><td><strong>95.03</strong></td><td class="gain" aria-label="Improved, 22.36 pp higher"><span aria-hidden="true">✓</span> +22.36 pp</td></tr>
+              <tr><th scope="row">Full-Duplex-Bench v1.0 (EN)<small>Interruption relevance (0–5) ↑</small></th><td>3.86</td><td><strong>4.36</strong></td><td class="gain" aria-label="Improved, 0.50 pts higher"><span aria-hidden="true">✓</span> +0.50 pts</td></tr>
+              <tr><th scope="row">SoulX-Duplug-Eval (ZH)<small>Interruption relevance (0–5) ↑</small></th><td>3.83</td><td><strong>4.63</strong></td><td class="gain" aria-label="Improved, 0.80 pts higher"><span aria-hidden="true">✓</span> +0.80 pts</td></tr>
+              <tr><th scope="row">HumDial-FDBench (EN)<small>Interruption score (0–100) ↑</small></th><td>57.87</td><td><strong>86.53</strong></td><td class="gain" aria-label="Improved, 28.67 pts higher"><span aria-hidden="true">✓</span> +28.67 pts</td></tr>
+              <tr><th scope="row">HumDial-FDBench (ZH)<small>Interruption score (0–100) ↑</small></th><td>73.73</td><td><strong>80.07</strong></td><td class="gain" aria-label="Improved, 6.33 pts higher"><span aria-hidden="true">✓</span> +6.33 pts</td></tr>
+            </tbody>
+            <tbody>
+              <tr><th colspan="4" scope="rowgroup">Pause Handling</th></tr>
+              <tr><th scope="row">Full-Duplex-Bench v1.0 (EN, synthetic)<small>Pause takeover (%) ↓</small></th><td>18.98</td><td><strong>2.19</strong></td><td class="gain" aria-label="Improved, 16.79 pp lower"><span aria-hidden="true">✓</span> −16.79 pp</td></tr>
+              <tr><th scope="row">Full-Duplex-Bench v1.0 (EN, CANDOR)<small>Pause takeover (%) ↓</small></th><td>36.57</td><td><strong>5.56</strong></td><td class="gain" aria-label="Improved, 31.01 pp lower"><span aria-hidden="true">✓</span> −31.01 pp</td></tr>
+              <tr><th scope="row">SoulX-Duplug-Eval (ZH)<small>Pause takeover (%) ↓</small></th><td>3.77</td><td><strong>0.00</strong></td><td class="gain" aria-label="Improved, 3.77 pp lower"><span aria-hidden="true">✓</span> −3.77 pp</td></tr>
+              <tr><th scope="row">HumDial-FDBench (EN)<small>Waits through pause (%) ↑</small></th><td>50.00</td><td><strong>100.00</strong></td><td class="gain" aria-label="Improved, 50.00 pp higher"><span aria-hidden="true">✓</span> +50.00 pp</td></tr>
+              <tr><th scope="row">HumDial-FDBench (ZH)<small>Waits through pause (%) ↑</small></th><td>38.33</td><td><strong>100.00</strong></td><td class="gain" aria-label="Improved, 61.67 pp higher"><span aria-hidden="true">✓</span> +61.67 pp</td></tr>
+            </tbody>
+            <tbody>
+              <tr><th colspan="4" scope="rowgroup">Turn Taking</th></tr>
+              <tr><th scope="row">Full-Duplex-Bench v1.0 (EN)<small>Takeover rate (%) ↑</small></th><td><strong>93.28</strong></td><td>92.44</td><td class="loss" aria-label="Declined, 0.84 pp lower"><span aria-hidden="true">×</span> −0.84 pp</td></tr>
+              <tr><th scope="row">SoulX-Duplug-Eval (ZH)<small>Takeover rate (%) ↑</small></th><td>100.00</td><td>100.00</td><td class="same" aria-label="Unchanged"><span aria-hidden="true">=</span> 0.00 pp</td></tr>
+              <tr><th scope="row">Full-Duplex-Bench v1.0 (EN)<small>Takeover latency (s) ↓</small></th><td><strong>1.88</strong></td><td>2.07</td><td class="loss" aria-label="Declined, 0.20 s slower"><span aria-hidden="true">×</span> +0.20 s</td></tr>
+            </tbody>
+            <tbody>
+              <tr><th colspan="4" scope="rowgroup">Overall Scores</th></tr>
+              <tr><th scope="row">HumDial-FDBench (EN)<small>Overall score (0–100) ↑</small></th><td>47.60</td><td><strong>62.50</strong></td><td class="gain" aria-label="Improved, 14.90 pts higher"><span aria-hidden="true">✓</span> +14.90 pts</td></tr>
+              <tr><th scope="row">HumDial-FDBench (ZH)<small>Overall score (0–100) ↑</small></th><td>52.20</td><td><strong>59.30</strong></td><td class="gain" aria-label="Improved, 7.10 pts higher"><span aria-hidden="true">✓</span> +7.10 pts</td></tr>
+            </tbody>
+          </table>
+        </details>
+        <details class="protocol">
+          <summary>Evaluation protocol</summary>
+          <dl>
+            <dt>Spoken instructions</dt>
+            <dd>Response quality improves on both spoken instruction benchmarks without video input.</dd>
+            <dt>Turn-taking</dt>
+            <dd>The assistant stops sooner when interrupted and is less likely to speak during a pause. It takes slightly longer to respond after a completed turn.</dd>
+          </dl>
+        </details>
+      </div>
+    </section>
+
+    <div class="units">
+      <p><strong>Change</strong> = Fine-tuned − Base. Values and changes are rounded independently.</p>
+      <dl>
+        <dt>pp</dt><dd>percentage points</dd>
+        <dt>pts</dt><dd>points</dd>
+        <dt>s</dt><dd>seconds</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="quickstart" aria-labelledby="quick-title">
+  <div class="wrap">
+    <div class="quick-heading">
+      <h2 id="quick-title">Quickstart</h2>
+      <a href="https://huggingface.co/datasets/HIT-TMG/VisualFD-27k"><svg aria-hidden="true"><use href="#hf-mark"/></svg>Hugging Face <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="data-access">
+      <div class="record-guide">
+        <section class="record-audio" aria-label="Interruption excerpt">
+          <h3><svg aria-hidden="true"><use href="#wave"/></svg>Hear the interruption</h3>
+          <audio id="record-sound" preload="none" src="./media/salad-interruption.flac"></audio>
+          <div class="record-bar">
+            <button id="record-play" aria-label="Play excerpt"><svg aria-hidden="true"><use href="#play"/></svg></button>
+            <time id="record-clock">6.386 s</time>
+            <button type="button" class="record-duration" title="Replay the interruption" aria-label="Replay the interruption"><svg aria-hidden="true"><use href="#replay"/></svg><span>Turn overlap</span> <b></b></button>
+          </div>
+          <div class="record-tracks">
+            <div class="record-roles"><span class="user">User</span><span class="assistant">Assistant</span></div>
+            <div class="record-wave">
+              <div class="record-region"><time></time><time></time></div>
+              <i></i>
+              <input id="record-seek" type="range" step="0.001" aria-label="Seek in excerpt">
+            </div>
+          </div>
+          <div class="record-text" lang="en">
+            <p class="assistant"></p>
+            <p class="user"></p>
+          </div>
+          <p id="record-error" role="alert" hidden>Audio unavailable. Press play to retry.</p>
+        </section>
+        <section class="record-files">
+          <h3><svg aria-hidden="true"><use href="#database"/></svg>Dataset files</h3>
+          <dl>
+            <div><dt>Metadata</dt><dd><code>metadata/metadata.jsonl</code><code>metadata/metadata.parquet</code></dd></div>
+            <div><dt>Audio archive</dt><dd><code>speech/speech-00015-of-00306.zip</code></dd></div>
+            <div><dt>Video mapping</dt><dd><code>video/dialogue_video.jsonl</code></dd></div>
+          </dl>
+        </section>
+      </div>
+      <div class="record-view">
+        <div class="record-controls">
+          <button aria-controls="sample-record" aria-pressed="true">Sample JSON</button>
+          <button aria-controls="read-record" aria-pressed="false">Python</button>
+          <button id="copy-record" aria-live="polite">Copy</button>
+        </div>
+        <div id="sample-record">
+          <div class="record-times">
+            <button type="button"><svg aria-hidden="true"><use href="#play"/></svg><span>User starts</span> <time>9.360 s</time></button>
+            <button type="button"><svg aria-hidden="true"><use href="#play"/></svg><span>Assistant stops</span> <time>10.294 s</time></button>
+          </div>
+          <pre tabindex="0"><code>{
+  "dialogue_id": "PerceptionTest__video_10505__6b13102933abae13",
+  "language": "en",
+  "video_id": "video_10505",
+  "audio_duration_sec": 32.637,
+  "speech_archive": "speech/speech-00015-of-00306.zip",
+  "turns": [
+    {
+      "user": {
+        "start": 2.0, "end": 6.16,
+        "text": "Why are they ripping the lettuce apart like that instead of cutting it?"
+      },
+      "assistant": {
+        "start": 6.386, "end": 10.294,
+        "text": "They're tearing it on purpose. Tearing gives rough edges",
+        "text_full": "They're tearing it on purpose. Tearing gives rough edges that hold dressing better, and it avoids the bruising a knife would cause.",
+        "is_ai_been_interrupted": true
+      }
+    },
+    {
+      "user": {
+        "start": 9.36, "end": 15.92,
+        "text": "Hold on — they're already adding green slices and red chunks. What's going in now?"
+      },
+      "assistant": {
+        "start": 16.157, "end": 32.637,
+        "text": "Cucumber slices and tomato wedges are going in now. She's shaking the cucumber from her hand so it spreads over the lettuce, and the red tomato chunks are added right along with it. These are the next layers building up the salad.",
+        "is_ai_been_interrupted": false
+      }
+    }
+  ]
+}</code></pre>
+        </div>
+        <div id="read-record" hidden>
+          <p>Run this Python script to fetch the same record, calculate the 934 ms overlap, and print the audio paths.</p>
+          <pre tabindex="0"><code>import json
+from itertools import islice
+from urllib.request import urlopen
+
+repo = "https://huggingface.co/datasets/HIT-TMG/VisualFD-27k"
+revision = "5419ea7edbeb745f0da156a87507d59e719771d4"
+url = f"{repo}/resolve/{revision}/metadata/metadata.jsonl"
+with urlopen(url) as stream:
+    record = json.loads(next(islice(stream, 22, 23)))
+
+first, second = record["turns"]
+reply = first["assistant"]
+assert reply["is_ai_been_interrupted"]
+overlap = reply["end"] - second["user"]["start"]
+print(record["dialogue_id"], round(overlap * 1000), "ms")
+print(record["speech_archive"], record["audio_path"])
+print(reply["audio_path"])</code></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="resources" aria-labelledby="resources-title">
+  <div class="wrap">
+    <h2 id="resources-title">Resources</h2>
+    <div class="resource-layout">
+      <div class="resource-grid" id="download">
+        <a href="https://huggingface.co/datasets/HIT-TMG/VisualFD-27k">
+          <svg aria-hidden="true"><use href="#database"/></svg>
+          <span>Dataset</span>
+          <small>Hugging Face</small>
+          <svg class="resource-arrow" aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
+        <a href="#examples">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="M10 9l5 3-5 3Z"/></svg>
+          <span>Interactive demo</span>
+          <small>10 dialogues</small>
+          <svg class="resource-arrow" aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
+        <a href="https://github.com/jjjjiaozi/VisualFD-27K-demo">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>
+          <span>Demo code</span>
+          <small>GitHub</small>
+          <svg class="resource-arrow" aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
+        <div id="paper">
+          <svg aria-hidden="true"><use href="#document"/></svg>
+          <span>Paper</span>
+          <small>PDF coming soon</small>
+        </div>
+      </div>
+      <section class="citation" aria-labelledby="citation-title">
+        <div class="citation-head">
+          <h3 id="citation-title">Cite VisualFD-27k</h3>
+          <button type="button" id="copy-citation" aria-live="polite">Copy BibTeX</button>
+        </div>
+        <pre><code id="bibtex" lang="en">@misc{visualfd27k,
+  title = {{VisualFD-27k}},
+  howpublished = {Hugging Face Datasets},
+  url = {https://huggingface.co/datasets/HIT-TMG/VisualFD-27k}
+}</code></pre>
+      </section>
+    </div>
+  </div>
+</section>
 </main>
-<footer class="wrap row"><span>VisualFD-27k · Research preview</span><a href="#top">Back to top ↑</a></footer>
+<dialog id="figure-viewer" aria-labelledby="figure-heading">
+  <div class="figure-tools">
+    <strong id="figure-heading"></strong>
+    <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+    <output id="zoom-value"></output>
+    <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+    <button type="button" id="zoom-fit">Fit</button>
+    <button type="button" id="close-figure" aria-label="Close" autofocus>×</button>
+  </div>
+  <div class="figure-viewport" tabindex="0"><img alt="" draggable="false"></div>
+</dialog>
+<footer>
+  <div class="wrap row">
+    <span class="footer-brand"><img src="./logo.svg?shared-video" width="23" height="23" alt="">VisualFD-27k</span>
+    <a class="back-top" href="#top">Back to top<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  </div>
+</footer>
 </body>
 </html>

@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="197" height="20" viewBox="0 0 197 20" role="img" aria-label="Hugging Face · Coming soon">
-  <title>Hugging Face · Coming soon</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="197" height="20" viewBox="0 0 197 20" role="img" aria-label="Hugging Face · Dataset">
+  <title>Hugging Face · Dataset</title>
   <rect width="197" height="20" rx="3" fill="#555"/>
-  <path d="M110 0h84q3 0 3 3v14q0 3-3 3H110Z" fill="#987214"/>
+  <path d="M110 0h84q3 0 3 3v14q0 3-3 3H110Z" fill="#005F94"/>
   <svg x="4" y="2" width="17" height="16" viewBox="0 0 95 88">
   <path fill="#FFD21E" d="M47.21 76.5a34.75 34.75 0 1 0 0-69.5 34.75 34.75 0 0 0 0 69.5Z"/>
   <path fill="#FF9D0B" d="M81.96 41.75a34.75 34.75 0 1 0-69.5 0 34.75 34.75 0 0 0 69.5 0Zm-73.5 0a38.75 38.75 0 1 1 77.5 0 38.75 38.75 0 0 1-77.5 0Z"/>
@@ -15,6 +15,6 @@
 </svg>
   <g fill="white" text-anchor="middle" font-family="Verdana,DejaVu Sans,sans-serif" font-size="11">
     <text x="65.5" y="14">Hugging Face</text>
-    <text x="153.5" y="14">Coming soon</text>
+    <text x="153.5" y="14">Dataset</text>
   </g>
 </svg>

@@ -1,0 +1,82 @@
+{
+  "conversation_id": "PerceptionTest__video_10505__6b13102933abae13",
+  "language": "en",
+  "data_source": "PerceptionTest",
+  "video_path": "videos/PerceptionTest__video_10505__6b13102933abae13_dialogue.mp4",
+  "video_status": "external_not_packaged",
+  "source_run_id": "PerceptionTest::video_10505__6b13102933abae13",
+  "source_part_id": 5,
+  "source_release_line": 22,
+  "speech_archive": "speech/speech-00015-of-00306.zip",
+  "audio_path": "audio/user/cfce31a6a73dc59534f8c5dc19c3e65f87c5f05ba2162e43ca8d718b220e97ac.flac",
+  "audio_duration_sec": 32.637,
+  "audio_channels": 1,
+  "audio_role": "user",
+  "audio_mode": "user-full-assistant-clips",
+  "user_audio_source": "audio_path",
+  "assistant_audio_source": "turns[].assistant.audio_path",
+  "turns": [
+    {
+      "user": {
+        "start": 2.0,
+        "end": 6.16,
+        "text": "Why are they ripping the lettuce apart like that instead of cutting it?",
+        "audio_source": "record.audio_path"
+      },
+      "assistant": {
+        "start": 6.386,
+        "end": 10.294,
+        "text": "They're tearing it on purpose. Tearing gives rough edges",
+        "text_full": "They're tearing it on purpose. Tearing gives rough edges that hold dressing better, and it avoids the bruising a knife would cause.",
+        "text_spoken": "They're tearing it on purpose. Tearing gives rough edges",
+        "audio_path": "audio/assistant/982ca32bf59638cc1d9dd2aef4a5dd71e5e8348f981eacb2ab2e171adf71b228.flac",
+        "clip_path": "audio/assistant/982ca32bf59638cc1d9dd2aef4a5dd71e5e8348f981eacb2ab2e171adf71b228.flac",
+        "audio_sha256": "a28a8b12942ffef9b343aed0bf1f292341c0d92871948cc2be5d64317f381288",
+        "actual_audio_duration_sec": 3.908,
+        "is_ai_been_interrupted": true,
+        "uid": "77a66fc5c1b3c22de65cd81f901bc6352e28c59bef7a46fc0b951f532064df12",
+        "tempo_speed": 1.0,
+        "tts_model": "Qwen3-TTS-12Hz-1.7B-CustomVoice",
+        "tts_speaker": "Serena",
+        "end_semantics": "actual_WAV_end",
+        "final_audio_ready": true,
+        "source_generated_audio_sha256": "144af33cc5e63ec8fc16603cfb99762a433bb1e5a4d96838ebaa87d28f64cbd0"
+      }
+    },
+    {
+      "user": {
+        "start": 9.36,
+        "end": 15.92,
+        "text": "Hold on — they're already adding green slices and red chunks. What's going in now?",
+        "audio_source": "record.audio_path"
+      },
+      "assistant": {
+        "start": 16.157,
+        "end": 32.637,
+        "text": "Cucumber slices and tomato wedges are going in now. She's shaking the cucumber from her hand so it spreads over the lettuce, and the red tomato chunks are added right along with it. These are the next layers building up the salad.",
+        "audio_path": "audio/assistant/ddfec23bebe25380ec29ce6e4f418a455f28bb8a726cc6cdcca567a6b8a61b5f.flac",
+        "clip_path": "audio/assistant/ddfec23bebe25380ec29ce6e4f418a455f28bb8a726cc6cdcca567a6b8a61b5f.flac",
+        "audio_sha256": "0374620da086586cbb37becb2b580943c66b4ebc13a096965ed1b2b8f2a81e02",
+        "actual_audio_duration_sec": 16.48,
+        "is_ai_been_interrupted": false,
+        "uid": "8f4b268d6f8430f0e46c801c3a8eecfeb575002a16ce16f9b4c7610bb09d2538",
+        "tempo_speed": 1.0,
+        "tts_model": "Qwen3-TTS-12Hz-1.7B-CustomVoice",
+        "tts_speaker": "Serena",
+        "end_semantics": "actual_WAV_end",
+        "final_audio_ready": true,
+        "source_generated_audio_sha256": "c5e571850d1ae5eca6310e54b878d9dace3b14c481ed00a7e03c9c0dcffbf6f7",
+        "quality_json": "{\"source_ASR_passed\":true,\"timing_verified\":true}"
+      }
+    }
+  ],
+  "dialogue_id": "PerceptionTest__video_10505__6b13102933abae13",
+  "yb_url": null,
+  "video_id": "video_10505",
+  "youtube_id": null,
+  "source_url": null,
+  "url_method": "dataset_id_only",
+  "audio_sha256": "4ebe74c11e6e561a2c241529027f4101f58e43a9c08219248d8640e734d1de19",
+  "user_sample_rate": 48000,
+  "assistant_sample_rate": 24000
+}
