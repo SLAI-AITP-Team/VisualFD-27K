@@ -56,7 +56,7 @@
 | 助手自我修正 | 1.50% |
 | 用户既打断助手，也修正自己的发言 | 30.03% |
 
-一段对话可以包含多种行为。同一种行为出现多次，该行也只计一次。
+同一段对话可包含多种行为。
 
 ### 用户为什么打断助手？
 
@@ -67,8 +67,6 @@
 | 仅由画面变化触发 | 53.72% |
 | 画面变化与助手的话共同触发 | 41.78% |
 | 仅由助手的话触发 | 4.49% |
-
-各项比例分别四舍五入。
 
 ## 快速上手
 
@@ -116,7 +114,7 @@ for turn in dialogue["turns"]:
 - [JSONL (6.00 GB)](https://huggingface.co/datasets/HIT-TMG/VisualFD-27k/resolve/5419ea7edbeb745f0da156a87507d59e719771d4/metadata/metadata.jsonl?download=true) 适合逐条读取对话。
 - [Parquet (1.49 GB)](https://huggingface.co/datasets/HIT-TMG/VisualFD-27k/resolve/5419ea7edbeb745f0da156a87507d59e719771d4/metadata/metadata.parquet?download=true) 适合按列筛选和统计。
 
-在仓库根目录运行以下命令，下载并校验 Parquet 文件。
+在仓库根目录下载并校验 Parquet 文件。
 
 ```bash
 python3 scripts/download_hf.py --file metadata/metadata.parquet
@@ -142,7 +140,7 @@ python3 scripts/download_hf.py --file metadata/metadata.parquet
 
 [![VisualFD-Bench 三项任务的微调前后对比](assets/results-visualfd-bench.svg)](assets/results-visualfd-bench.svg)
 
-Fine-tuned 列按指标选取两个微调检查点中双语合并后表现较好的结果。成功修正时延取自修正成功率较高的检查点。✓ 表示改善，百分比指标的变化以百分点计。
+Fine-tuned 列按指标选取两个微调检查点中双语合并后表现较好的结果。成功修正时延取自修正成功率较高的检查点。百分比指标的变化以百分点计。
 
 [评测方法与双语样例](evaluation/README_zh.md) · [运行评测](evaluation/RUNNING.md)
 

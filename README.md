@@ -56,7 +56,7 @@ In **98.1%** of dialogues, the assistant replies at least twice. In **80.8%**, t
 | Assistant self-revision | 1.50% |
 | Both user interruption and user self-revision | 30.03% |
 
-A dialogue can contain several behaviors. Each row counts a dialogue at most once.
+A dialogue can include multiple behaviors.
 
 ### What prompts an interruption?
 
@@ -67,8 +67,6 @@ A dialogue can contain several behaviors. Each row counts a dialogue at most onc
 | Visual cues only | 53.72% |
 | Visual and spoken cues | 41.78% |
 | Spoken cues only | 4.49% |
-
-Percentages are rounded independently.
 
 ## Quickstart
 
@@ -116,7 +114,7 @@ In the [sample dialogue](schema/sample_dialogue.json), the user starts speaking 
 - [JSONL (6.00 GB)](https://huggingface.co/datasets/HIT-TMG/VisualFD-27k/resolve/5419ea7edbeb745f0da156a87507d59e719771d4/metadata/metadata.jsonl?download=true) for reading one dialogue at a time.
 - [Parquet (1.49 GB)](https://huggingface.co/datasets/HIT-TMG/VisualFD-27k/resolve/5419ea7edbeb745f0da156a87507d59e719771d4/metadata/metadata.parquet?download=true) for filtering and analyzing selected columns.
 
-To download and verify the Parquet file, run this command from the repository root.
+Download and verify the Parquet file from the repository root.
 
 ```bash
 python3 scripts/download_hf.py --file metadata/metadata.parquet
@@ -142,7 +140,7 @@ On the VisualFD-Bench development set, fine-tuning **MiniCPM-o 4.5** on VisualFD
 
 [![VisualFD-Bench results before and after fine-tuning across three tasks](assets/results-visualfd-bench.svg)](assets/results-visualfd-bench.svg)
 
-For each metric, Fine-tuned shows the better of two checkpoints after pooling both languages. Revision latency comes from the checkpoint with the higher revision success rate. A ✓ marks improvement. Percentage changes are shown in percentage points.
+For each metric, Fine-tuned shows the better of two checkpoints after pooling both languages. Revision latency comes from the checkpoint with the higher revision success rate. Changes in rates are in percentage points.
 
 [Evaluation protocol and bilingual examples](evaluation/README.md) · [Run the evaluation](evaluation/RUNNING.md)
 
