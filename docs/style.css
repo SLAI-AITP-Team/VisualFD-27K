@@ -2988,6 +2988,21 @@ html[lang="en"] .user-view[data-language="en"] { order: -1; }
   text-wrap: pretty;
 }
 
+.bench-latency { margin: 12px 0 0; font-size: 14px; line-height: 1.55; color: var(--sub); }
+.bench-links { margin: -6px 0 12px; font-size: 14px; }
+.bench-links a, .bench-cases a { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
+.bench-trials { margin: 0 0 18px; font-size: 14px; line-height: 1.55; }
+.bench-trials summary { cursor: pointer; font-weight: 650; }
+.bench-trials p { margin: 9px 0 0; color: var(--ink-soft); }
+.bench-cases { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; margin-top: 12px; }
+.bench-cases article { padding: 14px; border: 1px solid var(--edge); border-top: 3px solid var(--accent); border-radius: var(--radius-md); }
+.bench-cases h3 { font-size: 15px; margin: 0; color: var(--tone); }
+@media (min-width: 921px) { .bench-cases p:first-child { min-height: 4.65em; } .bench-cases p:nth-child(3) { min-height: 3.1em; } }
+.bench-cases audio { display: block; width: 100%; height: 36px; margin-top: 12px; }
+.bench-cases p:last-child { border-top: 1px solid var(--edge); padding-top: 9px; }
+html[lang="zh-CN"] .bench-cases [lang="en"], html[lang="en"] .bench-cases [lang="zh"] { display: none; }
+@media (max-width: 920px) { .bench-cases { grid-template-columns: 1fr; } }
+
 .result-highlights {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

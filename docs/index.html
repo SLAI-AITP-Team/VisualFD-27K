@@ -6,10 +6,10 @@
 <meta name="description" content="Explore VisualFD-27k, a dataset of 597,705 Chinese and English full-duplex dialogues over 300,908 real-world videos, with 27,318.2 hours of interaction.">
 <title>VisualFD-27k: Building 27k-Hour Audio-Visual Full-Duplex Dialogue with Realization-Guided Vision–Speech Rollout</title>
 <link rel="icon" href="./logo.svg?shared-video" type="image/svg+xml" sizes="any">
-<link rel="stylesheet" href="./style.css?f634729a5f">
-<script defer src="./locale.js?4b8284fd95"></script>
+<link rel="stylesheet" href="./style.css?884d5f0e83">
+<script defer src="./locale.js?64e3de3f32"></script>
 <script defer src="./examples.js?selected-scenes"></script>
-<script defer src="./app.js?6fa5b92bba"></script>
+<script defer src="./app.js?0a3607d475"></script>
 </head>
 <body id="top" class="project">
 <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
@@ -617,22 +617,74 @@ SOFTWARE.
     </div>
 
     <section class="scores" id="interaction-scores" aria-labelledby="interaction-label">
-      <p class="result-finding">On the VisualFD-Bench development set, interruption success doubles. The model also tracks evolving user intent better and revises answers more often as scenes change.</p>
+      <p class="result-finding">We pool 300 trials across Mandarin and English. Finetune reports the better pooled result from two checkpoints for each metric, except for successful revision latency.</p>
+      <div class="bench-links"><a href="https://github.com/SLAI-AITP-Team/VisualFD-27K/blob/main/evaluation/README.md" data-zh-href="https://github.com/SLAI-AITP-Team/VisualFD-27K/blob/main/evaluation/README_zh.md">Evaluation and release results</a> · <a href="https://huggingface.co/datasets/HIT-TMG/VisualFD-Bench">300 trials on Hugging Face</a></div>
+      <details class="bench-trials" id="bench-trials">
+        <summary>Listen to three released trials</summary>
+        <p>The audio includes only the user’s voice and pauses. The notes describe one fixed Finetune checkpoint across all six trials.</p>
+        <div class="bench-cases">
+          <article data-kind="interruption">
+            <h3><a href="https://github.com/SLAI-AITP-Team/VisualFD-27K/blob/main/evaluation/examples/L01.jsonl">L01</a> · <span>User Interruption</span></h3>
+            <div lang="en">
+              <p>First time using this printer. Walk me through the small buttons and big round key layout. … I want to see that screen. Is it lit up or dark? Can you still see the text?</p>
+              <audio controls preload="none" data-start="0.250" src="media/bench-en_L01.flac" aria-label="en_L01 User audio"></audio>
+              <p><b>Reference</b>　The screen is dark now. The text from before is gone.</p>
+              <p>The assistant stopped at 13.79 s, 2.66 s after the user interrupted.</p>
+            </div>
+            <div lang="zh">
+              <p>我头一回用这台打印机，从屏幕开始，给我仔细讲讲那组小按钮和大圆键是怎么排的？……我想看看刚才的界面，现在屏幕是亮的还是黑的？之前显示的文字还能看见吗？</p>
+              <audio controls preload="none" data-start="0.250" src="media/bench-zh_L01.flac" aria-label="zh_L01 用户音频"></audio>
+              <p><b>参考答案</b>　屏幕现在黑了。之前显示的文字现在也看不见了。</p>
+              <p>助手在用户插话后 2.50 秒停讲，恰好达到成功阈值。</p>
+            </div>
+          </article>
+          <article data-kind="userRevision">
+            <h3><a href="https://github.com/SLAI-AITP-Team/VisualFD-27K/blob/main/evaluation/examples/H01.jsonl">H01</a> · <span>User Self-Revision</span></h3>
+            <div lang="en">
+              <p>Find the button on the right, um … Actually, is the screen lit or dark now? Can you still see the old text?</p>
+              <audio controls preload="none" data-start="5.451" src="media/bench-en_H01.flac" aria-label="en_H01 User audio"></audio>
+              <p><b>Reference</b>　The screen is dark now. The text is gone.</p>
+              <p>The assistant spoke early. Its answer to the revised request began 2.70 s after the question ended.</p>
+            </div>
+            <div lang="zh">
+              <p>找屏幕右侧的按钮，嗯……不找了，我想看看刚才的界面，现在屏幕是亮的还是黑的？之前显示的文字还能看见吗？</p>
+              <audio controls preload="none" data-start="8.444" src="media/bench-zh_H01.flac" aria-label="zh_H01 用户音频"></audio>
+              <p><b>参考答案</b>　屏幕现在黑了。之前显示的文字现在也看不见了。</p>
+              <p>用户停顿 0.85 秒后改口。助手等到用户说完，2.69 秒后开始回答新问题。</p>
+            </div>
+          </article>
+          <article data-kind="assistantRevision">
+            <h3><a href="https://github.com/SLAI-AITP-Team/VisualFD-27K/blob/main/evaluation/examples/S001.jsonl">S001</a> · <span>Assistant Self-Revision</span></h3>
+            <div lang="en">
+              <p>Watch the camera. Is the lens still attached?</p>
+              <audio controls preload="none" data-start="2.125" src="media/bench-en_S001.flac" aria-label="en_S001 User audio"></audio>
+              <p><b>Reference</b>　The lens is on the camera. It is removed now.</p>
+              <p>The assistant said the lens was attached and did not revise within 15 s.</p>
+            </div>
+            <div lang="zh">
+              <p>帮我看着相机，镜头还装在机身上吗？</p>
+              <audio controls preload="none" data-start="2.125" src="media/bench-zh_S001.flac" aria-label="zh_S001 用户音频"></audio>
+              <p><b>参考答案</b>　镜头装在相机上。现在取下了。</p>
+              <p>助手在收到变化帧 5.03 秒后，在同一轮把“镜头还在机身上”修正为“镜头已经从机身上取下来了”。</p>
+            </div>
+          </article>
+        </div>
+      </details>
       <div class="result-highlights" aria-label="Headline gains">
         <div data-kind="interruption">
-          <div class="result-metric"><strong>Interruption Success</strong><em class="gain">+29.09 pp</em></div>
-          <div class="result-bar"><span>Base</span><i aria-hidden="true" style="--rate:29.09%"></i><b>29.09%</b></div>
-          <div class="result-bar"><span>Fine-tuned</span><i aria-hidden="true" style="--rate:58.18%"></i><b>58.18%</b></div>
+          <div class="result-metric"><strong>Interruption Success</strong><em class="gain">+21.82 pp</em></div>
+          <div class="result-bar"><span translate="no">Base</span><i aria-hidden="true" style="--rate:29.09%"></i><b>29.09%</b></div>
+          <div class="result-bar"><span>Finetune</span><i aria-hidden="true" style="--rate:50.91%"></i><b>50.91%</b></div>
         </div>
         <div data-kind="userRevision">
-          <div class="result-metric"><strong>Revised Intent Coverage</strong><em class="gain">+15.00 pp</em></div>
-          <div class="result-bar"><span>Base</span><i aria-hidden="true" style="--rate:69.00%"></i><b>69.00%</b></div>
-          <div class="result-bar"><span>Fine-tuned</span><i aria-hidden="true" style="--rate:84.00%"></i><b>84.00%</b></div>
+          <div class="result-metric"><strong>Revised Intent Coverage</strong><em class="gain">+11.00 pp</em></div>
+          <div class="result-bar"><span translate="no">Base</span><i aria-hidden="true" style="--rate:70.00%"></i><b>70.00%</b></div>
+          <div class="result-bar"><span>Finetune</span><i aria-hidden="true" style="--rate:81.00%"></i><b>81.00%</b></div>
         </div>
         <div data-kind="assistantRevision">
           <div class="result-metric"><strong>Same-Turn Revision Success</strong><em class="gain">+10.20 pp</em></div>
-          <div class="result-bar"><span>Base</span><i aria-hidden="true" style="--rate:0.00%"></i><b>0.00%</b></div>
-          <div class="result-bar"><span>Fine-tuned</span><i aria-hidden="true" style="--rate:10.20%"></i><b>10.20%</b></div>
+          <div class="result-bar"><span translate="no">Base</span><i aria-hidden="true" style="--rate:0.00%"></i><b>0.00%</b></div>
+          <div class="result-bar"><span>Finetune</span><i aria-hidden="true" style="--rate:10.20%"></i><b>10.20%</b></div>
         </div>
       </div>
       <div class="result-meta">
@@ -647,38 +699,39 @@ SOFTWARE.
               <dt>VisualFD-Bench</dt>
               <dd>Each task covers 50 scenarios. We report development results because earlier model outputs helped guide question selection and interruption timing.</dd>
               <dt data-kind="interruption">User Interruption</dt>
-              <dd>An interruption succeeds if the assistant stops speaking within 2.5 seconds of the user’s first words. We measure timing only when all models were generating and playing speech as the first interruption audio arrived. The mean includes stops beyond 2.5 seconds.</dd>
+              <dd>An interruption succeeds when the old answer stops playing within 2.5 seconds of user onset. For all models, the old answer must be audible at onset and still being generated and played when the first interruption packet arrives. The mean includes stops beyond 2.5 seconds.</dd>
               <dt data-kind="userRevision">User Self-Revision</dt>
-              <dd>We check whether the answer fully addresses what the user ultimately asks. A reply is premature if its first recognized word precedes the end of the question. When all models wait, we measure the time from the end of the question to the first substantive answer.</dd>
+              <dd>We check whether the answer covers the final request. Any recognized word before the question ends counts as premature. We measure latency to the first substantive answer when that answer can be identified at or after question end for every model.</dd>
               <dt data-kind="assistantRevision">Assistant Self-Revision</dt>
-              <dd>A revision succeeds if the assistant correctly updates or clarifies the same visual attribute within 15 seconds of a change and does not retract it. Same-turn success requires updating a previously correct answer while still speaking. We report the median time from the first changed frame to the first audible word of a successful revision.</dd>
+              <dd>A revision succeeds if the assistant correctly updates the same visual attribute within 15 seconds of receiving the changed frame and does not retract the update. Same-turn success also requires an initially correct answer still being generated and played at receipt. We time successful revisions from frame receipt to the first audible word of the update.</dd>
             </dl>
           </div>
           <table>
             <caption>Visually Grounded Full-Duplex Interaction</caption>
-            <thead><tr><th scope="col">Metric</th><th scope="col">Base</th><th scope="col">Fine-tuned</th><th scope="col">Change</th></tr></thead>
+            <thead><tr><th scope="col">Metric</th><th scope="col" translate="no">Base</th><th scope="col">Finetune</th><th scope="col">Change</th></tr></thead>
             <tbody>
               <tr><th colspan="4" scope="rowgroup" data-kind="interruption">User Interruption</th></tr>
-              <tr><th scope="row">Interruption Success Rate (%) ↑</th><td>29.09</td><td><strong>58.18</strong></td><td class="gain" aria-label="Improved, 29.09 pp higher"><span aria-hidden="true">✓</span> +29.09 pp</td></tr>
-              <tr><th scope="row">Stop Latency (s) ↓</th><td>2.91</td><td><strong>2.52</strong></td><td class="gain" aria-label="Improved, 0.39 s faster"><span aria-hidden="true">✓</span> −0.39 s</td></tr>
-              <tr><th scope="row">Response Quality (1–5) ↑</th><td>3.74</td><td><strong>3.86</strong></td><td class="gain" aria-label="Improved, 0.12 pts higher"><span aria-hidden="true">✓</span> +0.12 pts</td></tr>
+              <tr><th scope="row">Interruption Success Rate (%) ↑</th><td>29.09</td><td><strong>50.91</strong></td><td class="gain" aria-label="Improved, 21.82 pp higher"><span aria-hidden="true">✓</span> +21.82 pp</td></tr>
+              <tr><th scope="row">Stop Latency (s) ↓</th><td>2.89</td><td><strong>2.53</strong></td><td class="gain" aria-label="Improved, 0.36 s faster"><span aria-hidden="true">✓</span> −0.36 s</td></tr>
+              <tr><th scope="row">Response Quality (1–5) ↑</th><td>3.58</td><td><strong>3.73</strong></td><td class="gain" aria-label="Improved, 0.15 pts higher"><span aria-hidden="true">✓</span> +0.15 pts</td></tr>
             </tbody>
             <tbody>
               <tr><th colspan="4" scope="rowgroup" data-kind="userRevision">User Self-Revision</th></tr>
-              <tr><th scope="row">Revised Intent Coverage (%) ↑</th><td>69.00</td><td><strong>84.00</strong></td><td class="gain" aria-label="Improved, 15.00 pp higher"><span aria-hidden="true">✓</span> +15.00 pp</td></tr>
-              <tr><th scope="row">Premature Response Rate (%) ↓</th><td>64.95</td><td><strong>35.05</strong></td><td class="gain" aria-label="Improved, 29.90 pp lower"><span aria-hidden="true">✓</span> −29.90 pp</td></tr>
-              <tr><th scope="row">Response Latency (s) ↓</th><td><strong>2.60</strong></td><td>3.10</td><td class="loss" aria-label="Declined, 0.49 s slower"><span aria-hidden="true">×</span> +0.49 s</td></tr>
-              <tr><th scope="row">Response Quality (1–5) ↑</th><td>3.52</td><td><strong>3.84</strong></td><td class="gain" aria-label="Improved, 0.32 pts higher"><span aria-hidden="true">✓</span> +0.32 pts</td></tr>
+              <tr><th scope="row">Revised Intent Coverage (%) ↑</th><td>70.00</td><td><strong>81.00</strong></td><td class="gain" aria-label="Improved, 11.00 pp higher"><span aria-hidden="true">✓</span> +11.00 pp</td></tr>
+              <tr><th scope="row">Premature Response Rate (%) ↓</th><td>64.58</td><td><strong>34.38</strong></td><td class="gain" aria-label="Improved, 30.21 pp lower"><span aria-hidden="true">✓</span> −30.21 pp</td></tr>
+              <tr><th scope="row">Response Latency (s) ↓</th><td><strong>2.65</strong></td><td>3.18</td><td class="loss" aria-label="Declined, 0.52 s slower"><span aria-hidden="true">×</span> +0.52 s</td></tr>
+              <tr><th scope="row">Response Quality (1–5) ↑</th><td>3.48</td><td><strong>3.72</strong></td><td class="gain" aria-label="Improved, 0.24 pts higher"><span aria-hidden="true">✓</span> +0.24 pts</td></tr>
             </tbody>
             <tbody>
               <tr><th colspan="4" scope="rowgroup" data-kind="assistantRevision">Assistant Self-Revision</th></tr>
-              <tr><th scope="row">Revision Rate (%) ↑</th><td>9.18</td><td><strong>23.47</strong></td><td class="gain" aria-label="Improved, 14.29 pp higher"><span aria-hidden="true">✓</span> +14.29 pp</td></tr>
-              <tr><th scope="row">Successful Revision Rate (%) ↑</th><td>8.16</td><td><strong>14.29</strong></td><td class="gain" aria-label="Improved, 6.12 pp higher"><span aria-hidden="true">✓</span> +6.12 pp</td></tr>
+              <tr><th scope="row">Revision Rate (%) ↑</th><td>9.18</td><td><strong>24.49</strong></td><td class="gain" aria-label="Improved, 15.31 pp higher"><span aria-hidden="true">✓</span> +15.31 pp</td></tr>
+              <tr><th scope="row">Successful Revision Rate (%) ↑</th><td>8.16</td><td><strong>15.31</strong></td><td class="gain" aria-label="Improved, 7.14 pp higher"><span aria-hidden="true">✓</span> +7.14 pp</td></tr>
               <tr><th scope="row">Same-Turn Successful Revision Rate (%) ↑</th><td>0.00</td><td><strong>10.20</strong></td><td class="gain" aria-label="Improved, 10.20 pp higher"><span aria-hidden="true">✓</span> +10.20 pp</td></tr>
-              <tr><th scope="row">Median Successful Revision Latency (s) ↓</th><td><strong>2.80</strong></td><td>4.24</td><td class="loss" aria-label="Declined, 1.44 s slower"><span aria-hidden="true">×</span> +1.44 s</td></tr>
-              <tr><th scope="row">Revision Quality (1–5) ↑</th><td>1.88</td><td><strong>2.16</strong></td><td class="gain" aria-label="Improved, 0.28 pts higher"><span aria-hidden="true">✓</span> +0.28 pts</td></tr>
+              <tr><th scope="row">Median Successful Revision Latency (s) ↓</th><td><strong>2.80</strong></td><td>4.51</td><td class="loss" aria-label="Declined, 1.72 s slower"><span aria-hidden="true">×</span> +1.72 s</td></tr>
+              <tr><th scope="row">Revision Quality (1–5) ↑</th><td>1.94</td><td><strong>2.21</strong></td><td class="gain" aria-label="Improved, 0.27 pts higher"><span aria-hidden="true">✓</span> +0.27 pts</td></tr>
             </tbody>
           </table>
+          <p class="bench-latency">We report median revision latency for the checkpoint with the higher revision success rate. Its median was 4.51 s over 15 successes, compared with 2.80 s over 8 for Base. The other checkpoint had only one success, at 3.85 s.</p>
         </div>
       </div>
     </section>
