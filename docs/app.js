@@ -1012,6 +1012,40 @@ for(const link of document.querySelectorAll('a[data-moment]')){
   comparison.hidden = false;
 }
 
+// Pause hidden examples and skip only the initial microphone silence.
+const benchTrials = $('#bench-trials');
+const benchAudio = benchTrials.querySelectorAll('audio');
+function pauseTrials(except) {
+  for (const track of benchAudio) if (track !== except) track.pause();
+}
+// Local static servers may lack byte-range support. A small in-memory copy
+// makes seeking to the first utterance work on those servers as well.
+async function prepareTrial(track) {
+  if (track.dataset.ready || !track.offsetWidth) return;
+  track.dataset.ready = 'loading';
+  try {
+    const response = await fetch(track.src);
+    if (!response.ok) throw new Error('Audio unavailable');
+    const blob = await response.blob();
+    if (track.paused && !track.currentTime) {
+      track.onloadedmetadata = () => { track.currentTime = Number(track.dataset.start); };
+      track.preload = 'metadata';
+      track.src = URL.createObjectURL(blob);
+    }
+    track.dataset.ready = 'yes';
+  } catch {
+    // Native playback from the original src still works for file:// previews.
+    delete track.dataset.ready;
+  }
+}
+function updateTrials() {
+  pauseTrials();
+  if (benchTrials.open) benchAudio.forEach(prepareTrial);
+}
+document.addEventListener('play', event => pauseTrials(event.target), true);
+document.addEventListener('page-language', updateTrials);
+benchTrials.addEventListener('toggle', updateTrials);
+
 // Keep every table readable when JavaScript is unavailable.
 const switches=document.querySelectorAll('.result-switch button');
 function showPanel(buttons,selected){
@@ -1022,6 +1056,7 @@ function showPanel(buttons,selected){
 }
 for(const [index,button] of switches.entries()){
   button.onclick=()=>{
+    pauseTrials();
     showPanel(switches,button);
     // Keep the controls still unless the new results would start below the fold.
     if(button.parentElement.getBoundingClientRect().bottom > innerHeight - 160){

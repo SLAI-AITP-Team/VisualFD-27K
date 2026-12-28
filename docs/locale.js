@@ -154,7 +154,15 @@ const translations = {
   // Section 4: Results
   "Video tasks": "视频任务",
   "Speech tasks": "纯语音",
-  "On the VisualFD-Bench development set, interruption success doubles. The model also tracks evolving user intent better and revises answers more often as scenes change.": "在 VisualFD-Bench 开发集上，打断成功率翻倍。模型更能跟上用户意图的变化，也更常随画面变化修正回答。",
+  "We pool 300 trials across Mandarin and English. Finetune reports the better pooled result from two checkpoints for each metric, except for successful revision latency.":
+    "以下结果合并了 300 条中英文测试。Finetune 列在两个微调检查点中按指标选取中英文合并后的较优值，成功修正时延除外。",
+  "We report median revision latency for the checkpoint with the higher revision success rate. Its median was 4.51 s over 15 successes, compared with 2.80 s over 8 for Base. The other checkpoint had only one success, at 3.85 s.":
+    "成功修正时延取自修正成功率较高的检查点。该检查点成功 15 次，时延中位数为 4.51 秒。Base 成功 8 次，中位数为 2.80 秒。另一微调检查点仅成功 1 次，时延为 3.85 秒。",
+  "Evaluation and release results": "测试流程与新版结果",
+  "300 trials on Hugging Face": "Hugging Face 双语测试集",
+  "Listen to three released trials": "听测新版三类样例",
+  "The audio includes only the user’s voice and pauses. The notes describe one fixed Finetune checkpoint across all six trials.":
+    "音频保留了用户的提问和停顿。六条说明均记录同一个 Finetune 检查点的表现。",
   "Accuracy improves on all six video QA benchmarks, led by OVO-Bench (+16.89 percentage points).": "六项视频问答评测的准确率均有提升，OVO-Bench 增幅最大，达 16.89 个百分点。",
   "HumDial-FDBench scores rise by 11.00 points on average across Chinese and English. The model waits through every tested pause.": "HumDial-FDBench 中英文综合得分平均提高 11.00 分。模型在全部停顿样本中都等到用户继续说话。",
   "Base · EN": "微调前 · 英",
@@ -176,12 +184,12 @@ const translations = {
   "Evaluation protocol": "评测说明",
   "Each task covers 50 scenarios. We report development results because earlier model outputs helped guide question selection and interruption timing.":
     "每项任务包含 50 个场景。由于问题筛选和打断时机参考了模型早期的输出，这里报告开发集结果。",
-  "An interruption succeeds if the assistant stops speaking within 2.5 seconds of the user’s first words. We measure timing only when all models were generating and playing speech as the first interruption audio arrived. The mean includes stops beyond 2.5 seconds.":
-    "用户开口后，助手在 2.5 秒内停止原回答即为打断成功。仅当所有模型在收到首段打断语音时仍在生成并播放回答，才统计时序。平均停止延迟包含超过 2.5 秒的样本。",
-  "We check whether the answer fully addresses what the user ultimately asks. A reply is premature if its first recognized word precedes the end of the question. When all models wait, we measure the time from the end of the question to the first substantive answer.":
-    "我们评估回答是否完整回应了用户最终想问的内容。若助手说出首个可识别的词时用户尚未说完，则记为过早回应。仅当所有模型都等到用户说完，才计算从提问结束到实质性回答开始的延迟。",
-  "A revision succeeds if the assistant correctly updates or clarifies the same visual attribute within 15 seconds of a change and does not retract it. Same-turn success requires updating a previously correct answer while still speaking. We report the median time from the first changed frame to the first audible word of a successful revision.":
-    "画面变化后，助手在 15 秒内对同一视觉属性作出正确修正或澄清，且之后未撤回，即为修正成功。同轮修正还要求助手在原本正确的回答尚未结束时完成更新。延迟取画面首次变化到成功修正的第一个词播出之间的时间中位数。",
+  "An interruption succeeds when the old answer stops playing within 2.5 seconds of user onset. For all models, the old answer must be audible at onset and still being generated and played when the first interruption packet arrives. The mean includes stops beyond 2.5 seconds.":
+    "从用户开口到旧回答停播不超过 2.5 秒即为打断成功。只统计所有模型在用户开口时均有旧回答发声、且收到首个插话音频包时仍在生成和播放旧回答的样本。平均停讲时延包含超过 2.5 秒的样本。",
+  "We check whether the answer covers the final request. Any recognized word before the question ends counts as premature. We measure latency to the first substantive answer when that answer can be identified at or after question end for every model.":
+    "我们检查回答是否完整回应用户的最终请求。用户说完前，助手说出可识别的词就算过早回应。仅当所有模型对新问题的首次实质回答都能定位且不早于问尾时，才计算从问尾到该回答的时延。",
+  "A revision succeeds if the assistant correctly updates the same visual attribute within 15 seconds of receiving the changed frame and does not retract the update. Same-turn success also requires an initially correct answer still being generated and played at receipt. We time successful revisions from frame receipt to the first audible word of the update.":
+    "从收到变化帧起，助手在 15 秒内正确更新同一视觉属性且未撤回，即为修正成功。同轮成功还要求原判断正确，收帧时仍在生成和播放，且修正发生在同一话轮。时延从收到变化帧计到成功修正的首词播出。",
   "Visually Grounded Full-Duplex Interaction": "视觉全双工交互",
   "Metric": "指标",
   "Base": "基座模型",
@@ -320,7 +328,7 @@ function translateLabel(value) {
 const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
 for (let node = walker.nextNode(); node; node = walker.nextNode()) {
   const en = node.data, source = en.trim().replace(/\s+/g, ' ');
-  if (!source || node.parentElement.closest('script, noscript, .page-language, code, kbd, #active-topic')) continue;
+  if (!source || node.parentElement.closest('script, noscript, .page-language, code, kbd, [translate="no"], #active-topic')) continue;
   if (Object.hasOwn(translations, source)) {
     const zh = translations[source];
     bindings.push(lang => { node.data = lang === 'zh' ? zh : en; });

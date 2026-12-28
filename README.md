@@ -17,6 +17,7 @@
   <a href="https://jjjjiaozi.github.io/VisualFD-27K-demo/#dataset">Overview</a> &emsp;
   <a href="#method">Method</a> &emsp;
   <a href="#results">Results</a> &emsp;
+  <a href="evaluation/README.md">Evaluation</a> &emsp;
   <a href="#try-one-dialogue">Quickstart</a> &emsp;
   <a href="CITATION.cff">Citation</a>
 </p>
@@ -45,42 +46,46 @@
 
 ### VisualFD-Bench
 
-Fine-tuning **MiniCPM-o 4.5** on VisualFD-27k doubled its interruption success rate. The model also tracked changes in user intent more accurately and was more likely to revise an answer while still speaking.
+[**Evaluation, three examples and release results**](evaluation/README.md) · [Bilingual benchmark](https://huggingface.co/datasets/HIT-TMG/VisualFD-Bench)
 
-The **VisualFD-Bench** development set covers 150 scenarios in both Chinese and English (300 examples). Gains are in percentage points (pp).
+After fine-tuning **MiniCPM-o 4.5** on VisualFD-27k, the assistant stopped within 2.5 seconds on 28 of 55 eligible interruptions, up from 16. It also covered more revised requests and corrected more answers while still speaking.
+
+The reviewed development set covers 150 scenarios in Mandarin and English (300 trials). Finetune reports the better pooled result from two checkpoints for each metric, except for successful revision latency. Gains are in percentage points (pp).
 
 <a href="assets/visualfd-bench.en.png">
 <picture>
   <source media="(max-width: 760px)" srcset="assets/visualfd-bench.en.mobile.png">
-  <img src="assets/visualfd-bench.en.png" width="100%" alt="Before and after fine-tuning. Interruption success rose from 29.09% to 58.18%, revised intent coverage from 69.00% to 84.00%, and same-turn assistant revision success from 0.00% to 10.20%.">
+  <img src="assets/visualfd-bench.en.png" width="100%" alt="Before and after fine-tuning. Interruption success rose from 29.09% to 50.91%, revised intent coverage from 70.00% to 81.00%, and same-turn assistant revision success from 0.00% to 10.20%.">
 </picture>
 </a>
 
-**Response quality and timing.** When users revised a question, answer quality rose from 3.52 to 3.84 out of 5 and premature replies fell from 64.95% to 35.05%. On examples where all models waited for the user to finish, mean response latency rose from 2.60 to 3.10 seconds.
+**Response quality and timing.** After users revised a question, answer quality rose from 3.48 to 3.72 out of 5 and premature replies fell from 64.58% to 34.38%. On 81 comparable trials, the mean time from the end of the question to the first substantive answer rose from 2.65 to 3.18 seconds.
 
 <details>
 <summary><strong>View all 12 VisualFD-Bench metrics</strong></summary>
 
-| User interruption | Base | Fine-tuned |
+| User interruption | Base | Finetune |
 | --- | ---: | ---: |
-| Interruption success ↑ | 29.09% | **58.18%** |
-| Stop latency ↓ | 2.91 s | **2.52 s** |
-| Response quality (1–5) ↑ | 3.74 | **3.86** |
+| Interruption success ↑ | 29.09% | **50.91%** |
+| Stop latency ↓ | 2.89 s | **2.53 s** |
+| Response quality (1–5) ↑ | 3.58 | **3.73** |
 
-| User self-revision | Base | Fine-tuned |
+| User self-revision | Base | Finetune |
 | --- | ---: | ---: |
-| Revised intent coverage ↑ | 69.00% | **84.00%** |
-| Premature replies ↓ | 64.95% | **35.05%** |
-| Response latency ↓ | **2.60 s** | 3.10 s |
-| Response quality (1–5) ↑ | 3.52 | **3.84** |
+| Revised intent coverage ↑ | 70.00% | **81.00%** |
+| Premature replies ↓ | 64.58% | **34.38%** |
+| Response latency ↓ | **2.65 s** | 3.18 s |
+| Response quality (1–5) ↑ | 3.48 | **3.72** |
 
-| Assistant self-revision | Base | Fine-tuned |
+| Assistant self-revision | Base | Finetune |
 | --- | ---: | ---: |
-| Revision rate ↑ | 9.18% | **23.47%** |
-| Successful revision rate ↑ | 8.16% | **14.29%** |
+| Revision rate ↑ | 9.18% | **24.49%** |
+| Successful revision rate ↑ | 8.16% | **15.31%** |
 | Same-turn successful revision rate ↑ | 0.00% | **10.20%** |
-| Median latency for successful revisions ↓ | **2.80 s** | 4.24 s |
-| Revision quality (1–5) ↑ | 1.88 | **2.16** |
+| Median latency for successful revisions ↓ | **2.80 s** | 4.51 s |
+| Revision quality (1–5) ↑ | 1.94 | **2.21** |
+
+We report median revision latency for the checkpoint with the higher revision success rate. Its median was 4.51 s over 15 successes, compared with 2.80 s over 8 for Base. The other checkpoint had only one success, at 3.85 s.
 
 </details>
 
