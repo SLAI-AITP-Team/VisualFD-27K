@@ -30,7 +30,7 @@ class Preview(SimpleHTTPRequestHandler):
             return self.send_error(404)
         name = source.relative_to(ROOT).as_posix()
         if name not in PAGES:
-            if name in ("docs", "schema/sample_dialogue.json") or name.startswith(("docs/", "assets/")):
+            if name in ("docs", "schema/sample_dialogue.json", "CITATION.cff") or name.startswith(("docs/", "assets/")):
                 return super().send_head()
             if (name.startswith("evaluation/") and source.is_file()
                     and source.suffix in (".jsonl", ".py", ".txt", ".sh")):

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="128" height="128" role="img" aria-label="VisualFD">
+<defs>
+<linearGradient id="violet" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#a299ff"/><stop offset=".53" stop-color="#7362fa"/><stop offset="1" stop-color="#4833cb"/></linearGradient>
+<linearGradient id="fold" x1="0" y1=".2" x2=".84" y2=".54"><stop stop-color="#382694" stop-opacity="0"/><stop offset="1" stop-color="#29188f" stop-opacity=".86"/></linearGradient>
+<linearGradient id="mint" x1=".85" y1="0" x2=".2" y2="1"><stop stop-color="#46eed2"/><stop offset=".54" stop-color="#12c7b8"/><stop offset="1" stop-color="#009baa"/></linearGradient>
+</defs>
+<g transform="translate(17 4) skewX(-5)"><g id="folded-v">
+<path fill="url(#violet)" d="M-7 6H15Q21 6 23.4 13L46 78L33 96Q28 95 26 89Z"/>
+<path fill="url(#fold)" d="M17 66L30 32L46 78L33 96Q28 95 26 89Z"/>
+<path fill="url(#mint)" d="M27 91Q29 93 32 85L59 10Q61.5 3 68 3H88L56 89Q53 97 46 97H35Q29.5 97 27 91Z"/>
+<path fill="#fff" d="M59 23Q59.3 21 61 22.5L72 31Q73.6 32.5 71.5 33.5L56 41Q54.2 41.8 54.8 39.6Z"/>
+</g></g></svg>

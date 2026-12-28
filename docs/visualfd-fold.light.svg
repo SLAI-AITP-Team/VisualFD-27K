@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 890 132" width="890" height="132" fill-rule="evenodd">
+<title>VisualFD-27k</title>
+<defs>
+<linearGradient id="violet" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#a299ff"/><stop offset=".53" stop-color="#7362fa"/><stop offset="1" stop-color="#4833cb"/></linearGradient>
+<linearGradient id="fold" x1="0" y1=".2" x2=".84" y2=".54"><stop stop-color="#382694" stop-opacity="0"/><stop offset="1" stop-color="#29188f" stop-opacity=".86"/></linearGradient>
+<linearGradient id="mint" x1=".85" y1="0" x2=".2" y2="1"><stop stop-color="#46eed2"/><stop offset=".54" stop-color="#12c7b8"/><stop offset="1" stop-color="#009baa"/></linearGradient>
+</defs>
+<defs><linearGradient id="duplex" x1="0" y1="0.25" x2="1" y2=".8"><stop stop-color="#008880"/><stop offset=".52" stop-color="#2464b5"/><stop offset="1" stop-color="#6545d8"/></linearGradient>
+<g id="visual"><path d="M94 26H116V97H94Z"/><path d="M124 76L145 73Q147 83 157 83Q167 83 167 77C167 66 125 77 125 48Q125 24 156 24Q184 24 187 45L167 48Q166 40 156 40Q147 40 147 46C147 56 189 46 189 75Q189 99 156 99Q127 99 124 76Z"/><path d="M197 26H219V66Q219 79 230 79Q243 79 243 63V26H265V97H244V88Q237 99 221 99Q197 99 197 72Z"/><path d="M326 26H348V97H326V89Q319 99 305 99C261 99 261 24 305 24Q319 24 326 34ZM326 61.5C326 38 295 38 295 61.5C295 85 326 85 326 61.5Z M359 0H381V97H359Z"/></g><g id="fd"><path d="M395 3H462V23H419V42H455V62H419V97H395Z M472 3H509C578 3 578 97 509 97H472ZM495 23V77H508C547 77 547 23 508 23Z"/></g><g id="scale"><path d="M574 44H611V62H574Z M622 97V80L655 51C676 33 668 20 657 20Q644 20 643 37L621 34C624 -11 692 -10 692 30Q692 47 673 63L656 77H693V97Z M699 3H770V21L734 97H708L745 23H699Z M779 0H801V52L822 26H849L821 57L850 97H823L806 71L801 77V97H779Z"/></g><g id="dot"><circle cx="105" cy="9" r="12"/></g></defs>
+<style>@media(prefers-reduced-motion:no-preference){
+   .pulse{transform-origin:0 50px;animation:talk .87s ease-in-out 2}
+   @keyframes talk{0%,100%{transform:scaleY(1)}28%{transform:scaleY(.38)}58%{transform:scaleY(1.14)}}
+   .echo{animation:align 1.2s cubic-bezier(.2,.65,.2,1) both}
+   @keyframes align{from{transform:translateX(-6px)}to{transform:translateX(0)}}
+   }</style>
+<g transform="translate(18 15) skewX(-5) translate(7 0)">
+<g id="folded-v">
+<path fill="url(#violet)" d="M-7 6H15Q21 6 23.4 13L46 78L33 96Q28 95 26 89Z"/>
+<path fill="url(#fold)" d="M17 66L30 32L46 78L33 96Q28 95 26 89Z"/>
+<path fill="url(#mint)" d="M27 91Q29 93 32 85L59 10Q61.5 3 68 3H88L56 89Q53 97 46 97H35Q29.5 97 27 91Z"/>
+<path fill="#fff" d="M59 23Q59.3 21 61 22.5L72 31Q73.6 32.5 71.5 33.5L56 41Q54.2 41.8 54.8 39.6Z"/>
+</g>
+<g transform="translate(2.5 3.5)"><g class="echo"><use xlink:href="#fd" fill="#6458d3"/></g></g>
+<use xlink:href="#visual" fill="#111c37"/>
+<use xlink:href="#dot" fill="#00867c"/>
+<use xlink:href="#fd" fill="url(#duplex)"/>
+<use xlink:href="#scale" fill="#263963"/>
+<rect class="pulse" x="499" y="46.0" width="4.8" height="8" rx="2.4" fill="#00867c" style="animation-delay:0.0s"/>
+<rect class="pulse" x="506" y="40.5" width="4.8" height="19" rx="2.4" fill="#00867c" style="animation-delay:0.105s"/>
+<rect class="pulse" x="513" y="32.0" width="4.8" height="36" rx="2.4" fill="#111c37" style="animation-delay:0.21s"/>
+<rect class="pulse" x="520" y="38.5" width="4.8" height="23" rx="2.4" fill="#5745cc" style="animation-delay:0.315s"/>
+<rect class="pulse" x="527" y="44.5" width="4.8" height="11" rx="2.4" fill="#5745cc" style="animation-delay:0.42s"/>
+</g>
+</svg>

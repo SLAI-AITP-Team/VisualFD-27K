@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Explore VisualFD-27k, a dataset of 597,705 Chinese and English full-duplex dialogues over 300,908 real-world videos, with 27,318.2 hours of interaction.">
 <title>VisualFD-27k: Building 27k-Hour Audio-Visual Full-Duplex Dialogue with Realization-Guided Vision–Speech Rollout</title>
-<link rel="icon" href="./logo.svg?shared-video" type="image/svg+xml" sizes="any">
-<link rel="stylesheet" href="./style.css?884d5f0e83">
-<script defer src="./locale.js?64e3de3f32"></script>
+<link rel="icon" href="./fold.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./style.css?21d14e37c6">
+<script defer src="./locale.js?0a69b67ef6"></script>
 <script defer src="./examples.js?selected-scenes"></script>
 <script defer src="./app.js?0a3607d475"></script>
 </head>
@@ -64,7 +64,7 @@ SOFTWARE.
 </svg>
 
 <header><div class="wrap row">
-  <a href="#top" class="brand"><img src="./logo.svg?shared-video" width="28" height="28" alt="" aria-hidden="true"><span>VisualFD-27k</span></a>
+  <a href="#top" class="brand" aria-label="VisualFD-27k" translate="no"><img src="./fold.svg" width="20" height="20" alt=""><span>isualFD-27k</span></a>
   <nav aria-label="Main">
     <a href="#dataset">Dataset</a>
     <a href="#capabilities"><span class="nav-full">Interactive Demos</span><span class="nav-short">Demo</span></a>
@@ -87,7 +87,7 @@ SOFTWARE.
     <video id="mosaic" autoplay muted loop playsinline aria-hidden="true" tabindex="-1"></video>
     <div class="intro wrap">
       <h1 lang="en">
-        VisualFD<span class="scale-name">-27k</span><span class="title-colon">:</span>
+        <img class="wordmark" src="./visualfd-fold.dark.svg" width="890" height="132" alt="VisualFD-27k"><span class="title-colon">:</span>
         <span class="paper-title">Building <span>27k-Hour</span> <span>Audio-Visual</span> <span>Full-Duplex</span> Dialogue
           <span class="method-line">with <span>Realization-Guided</span> <span>Vision–Speech Rollout</span></span></span>
       </h1>
@@ -898,6 +898,15 @@ SOFTWARE.
     </div>
     <div class="data-access">
       <div class="record-guide">
+        <section class="record-files">
+          <h3><svg aria-hidden="true"><use href="#database"/></svg>Dataset files</h3>
+          <p>Choose one metadata format. Both contain the same dialogues.</p>
+          <dl>
+            <div><dt>Metadata</dt><dd><a href="https://huggingface.co/datasets/HIT-TMG/VisualFD-27k/resolve/5419ea7edbeb745f0da156a87507d59e719771d4/metadata/metadata.jsonl?download=true"><code>metadata/metadata.jsonl</code><span>↓ 6.00 GB</span></a><a href="https://huggingface.co/datasets/HIT-TMG/VisualFD-27k/resolve/5419ea7edbeb745f0da156a87507d59e719771d4/metadata/metadata.parquet?download=true"><code>metadata/metadata.parquet</code><span>↓ 1.49 GB</span></a></dd></div>
+            <div><dt>Audio archive</dt><dd><code>speech/speech-00015-of-00306.zip</code></dd></div>
+            <div><dt>Video mapping</dt><dd><code>video/dialogue_video.jsonl</code></dd></div>
+          </dl>
+        </section>
         <section class="record-audio" aria-label="Interruption excerpt">
           <h3><svg aria-hidden="true"><use href="#wave"/></svg>Hear the interruption</h3>
           <audio id="record-sound" preload="none" src="./media/salad-interruption.flac"></audio>
@@ -920,14 +929,6 @@ SOFTWARE.
           </div>
           <p id="record-error" role="alert" hidden>Audio unavailable. Press play to retry.</p>
         </section>
-        <section class="record-files">
-          <h3><svg aria-hidden="true"><use href="#database"/></svg>Dataset files</h3>
-          <dl>
-            <div><dt>Metadata</dt><dd><code>metadata/metadata.jsonl</code><code>metadata/metadata.parquet</code></dd></div>
-            <div><dt>Audio archive</dt><dd><code>speech/speech-00015-of-00306.zip</code></dd></div>
-            <div><dt>Video mapping</dt><dd><code>video/dialogue_video.jsonl</code></dd></div>
-          </dl>
-        </section>
       </div>
       <div class="record-view">
         <div class="record-controls">
@@ -936,6 +937,7 @@ SOFTWARE.
           <button id="copy-record" aria-live="polite">Copy</button>
         </div>
         <div id="sample-record">
+          <p>Each turn pairs the user’s words with the assistant’s reply. Start and end times are in seconds. The speech archive contains the user track and assistant clips.</p>
           <div class="record-times">
             <button type="button"><svg aria-hidden="true"><use href="#play"/></svg><span>User starts</span> <time>9.360 s</time></button>
             <button type="button"><svg aria-hidden="true"><use href="#play"/></svg><span>Assistant stops</span> <time>10.294 s</time></button>
@@ -974,7 +976,7 @@ SOFTWARE.
 }</code></pre>
         </div>
         <div id="read-record" hidden>
-          <p>Run this Python script to fetch the same record, calculate the 934 ms overlap, and print the audio paths.</p>
+          <p>Stream the sample without downloading audio. The script prints the dialogue ID, language, speech archive and timestamped transcript.</p>
           <pre tabindex="0"><code>import json
 from itertools import islice
 from urllib.request import urlopen
@@ -982,16 +984,18 @@ from urllib.request import urlopen
 repo = "https://huggingface.co/datasets/HIT-TMG/VisualFD-27k"
 revision = "5419ea7edbeb745f0da156a87507d59e719771d4"
 url = f"{repo}/resolve/{revision}/metadata/metadata.jsonl"
-with urlopen(url) as stream:
+
+with urlopen(url, timeout=60) as stream:
     record = json.loads(next(islice(stream, 22, 23)))
 
-first, second = record["turns"]
-reply = first["assistant"]
-assert reply["is_ai_been_interrupted"]
-overlap = reply["end"] - second["user"]["start"]
-print(record["dialogue_id"], round(overlap * 1000), "ms")
-print(record["speech_archive"], record["audio_path"])
-print(reply["audio_path"])</code></pre>
+print(record["dialogue_id"], record["language"])
+print(record["speech_archive"])
+for turn in record["turns"]:
+    for role in ("user", "assistant"):
+        segment = turn.get(role)
+        if segment:
+            text = segment.get("text_spoken") or segment["text"]
+            print(role, segment["start"], segment["end"], text)</code></pre>
         </div>
       </div>
     </div>
@@ -1055,7 +1059,7 @@ print(reply["audio_path"])</code></pre>
 </dialog>
 <footer>
   <div class="wrap row">
-    <span class="footer-brand"><img src="./logo.svg?shared-video" width="23" height="23" alt="">VisualFD-27k</span>
+    <span class="footer-brand">VisualFD-27k</span>
     <a class="back-top" href="#top">Back to top<svg aria-hidden="true"><use href="#arrow"/></svg></a>
   </div>
 </footer>
