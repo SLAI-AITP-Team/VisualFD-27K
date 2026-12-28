@@ -1,8 +1,8 @@
 const pageLanguage = (() => {
 const translations = {
   // Document title & Hero
-  "VisualFD-27k: Building 27k-Hour Audio-Visual Full-Duplex Dialogue with Realization-Guided Vision–Speech Rollout":
-    "VisualFD-27k：基于合成语音时序生成的 2.7 万小时视听全双工对话数据集",
+  "VisualFD-27k: Building 27k-Hour Audio-Visual Full-Duplex Dialogue with Streaming Causal Vision–Speech Rollout":
+    "VisualFD-27k：基于流式因果视觉–语音推演生成的 2.7 万小时视听全双工对话数据集",
   "Play Demo": "播放示例",
   "Paper": "论文",
   "coming soon": "即将发布",
@@ -141,7 +141,7 @@ const translations = {
   "We select visually informative videos with suitable pacing that can be understood without the original soundtrack.": "我们选取画面信息丰富、节奏适中、无需原声就能看懂的视频。",
   "Role-Specific Hierarchical Visual Contexts": "按角色构建分层视觉上下文",
   "We combine recent visual details with summaries of earlier events, tailoring visual descriptions to each speaker’s role.": "我们结合近期画面细节和此前事件摘要，为双方分别生成符合其角色的画面描述。",
-  "Realization-Guided Vision–Speech Rollout": "合成语音时序引导的视听对话生成",
+  "Streaming Causal Vision–Speech Rollout": "流式因果视觉–语音推演",
   "At each visual event, synthesized speech timestamps determine what each speaker has heard, enabling real-time interruptions and mid-utterance self-revisions.": "每当画面发生变化，我们根据合成语音的时间戳确定双方已听到的内容，让用户能实时打断，双方也能在说话途中修正表达。",
   "Candidates": "候选视频",
   "Passed filters": "通过筛选",

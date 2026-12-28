@@ -6,7 +6,7 @@
 </h1>
 
 <p align="center">
-  <strong>基于合成语音时序的视听全双工对话生成</strong><br>
+  <strong>基于流式因果视觉–语音推演的视听全双工对话生成</strong><br>
   深圳河套学院 · AI 训练平台团队<br>
   <a href="README.md">English</a> · <strong>简体中文</strong>
 </p>

@@ -6,7 +6,7 @@
 </h1>
 
 <p align="center">
-  <strong>Building 27k-Hour Audio-Visual Full-Duplex Dialogue<br>with Realization-Guided Vision–Speech Rollout</strong><br>
+  <strong>Building 27k-Hour Audio-Visual Full-Duplex Dialogue<br>with Streaming Causal Vision–Speech Rollout</strong><br>
   <span>AI Training Platform Team</span> · <span>Shenzhen Loop Area Institute</span><br>
   <strong>English</strong> · <a href="README_zh.md">简体中文</a>
 </p>
@@ -128,7 +128,7 @@ python3 scripts/download_hf.py --file metadata/metadata.parquet
 
 [![Visual-FD selects videos, builds role-specific visual contexts and generates speech in sync with visual events.](docs/media/synthesis-framework.svg)](docs/media/synthesis-framework.svg)
 
-**Figure 2 · How Visual-FD generates dialogue.** Visual-FD selects videos that viewers can follow without the original soundtrack and builds a visual context for each speaker from recent frames and summaries of earlier events. During **Realization-Guided Vision–Speech Rollout**, word timestamps reveal how much of the current utterance the listener has heard when the scene changes. The speaker can revise the remaining words without changing what the listener has already heard.
+**Figure 2 · How Visual-FD generates dialogue.** Visual-FD selects videos that viewers can follow without the original soundtrack and builds a visual context for each speaker from recent frames and summaries of earlier events. During **Streaming Causal Vision–Speech Rollout**, word timestamps reveal how much of the current utterance the listener has heard when the scene changes. The speaker can revise the remaining words without changing what the listener has already heard.
 
 ## Evaluation results
 
