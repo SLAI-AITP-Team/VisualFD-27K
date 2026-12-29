@@ -12,9 +12,10 @@
 </p>
 
 <p align="center">
-  <a href="https://slai-aitp-team.github.io/VisualFD-27K/"><img src="assets/project.svg" alt="项目主页"></a>
-  <a href="https://huggingface.co/datasets/HIT-TMG/VisualFD-27k"><img src="assets/huggingface.svg" alt="Hugging Face 数据集"></a>
-  <img src="assets/paper.svg" alt="论文即将发布">
+  <a href="https://slai-aitp-team.github.io/VisualFD-27K/"><img src="assets/project.svg" alt="Project Page"></a>
+  <a href="https://huggingface.co/datasets/HIT-TMG/VisualFD-27k"><img src="assets/huggingface.svg" alt="Dataset"></a>
+  <a href="https://huggingface.co/datasets/HIT-TMG/VisualFD-Bench"><img src="assets/benchmark.svg" alt="Benchmark"></a>
+  <a href="https://slai-aitp-team.github.io/VisualFD-27K/#examples"><img src="assets/demos.svg" alt="Demos"></a>
 </p>
 
 **VisualFD-27k** 收录了近 **60 万段**中英文合成全双工对话，交互总时长达 **2.73 万小时**。双方根据当时已经看到的画面和听到的话，决定何时开口、说什么。画面变化时，用户可以打断助手，双方也可以在发言途中修正自己的表达。

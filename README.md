@@ -12,9 +12,10 @@
 </p>
 
 <p align="center">
-  <a href="https://slai-aitp-team.github.io/VisualFD-27K/"><img src="assets/project.svg" alt="Project page"></a>
-  <a href="https://huggingface.co/datasets/HIT-TMG/VisualFD-27k"><img src="assets/huggingface.svg" alt="Hugging Face dataset"></a>
-  <img src="assets/paper.svg" alt="Paper coming soon">
+  <a href="https://slai-aitp-team.github.io/VisualFD-27K/"><img src="assets/project.svg" alt="Project Page"></a>
+  <a href="https://huggingface.co/datasets/HIT-TMG/VisualFD-27k"><img src="assets/huggingface.svg" alt="Dataset"></a>
+  <a href="https://huggingface.co/datasets/HIT-TMG/VisualFD-Bench"><img src="assets/benchmark.svg" alt="Benchmark"></a>
+  <a href="https://slai-aitp-team.github.io/VisualFD-27K/#examples"><img src="assets/demos.svg" alt="Demos"></a>
 </p>
 
 **VisualFD-27k** contains **27.3K hours** of synthesized full-duplex dialogue in Chinese and English. Across nearly **600K dialogues**, speakers decide when to speak and what to say based on the video and speech available at that moment. As the scene changes, users can interrupt the assistant and either speaker can revise what they are saying mid-utterance.
