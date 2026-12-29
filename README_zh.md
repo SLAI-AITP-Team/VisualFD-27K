@@ -29,7 +29,7 @@
 | 类型 | 资源 | 入口 | 内容 |
 | --- | --- | :---: | --- |
 | 数据集 | **VisualFD-27k** | [![Hugging Face](assets/access-dataset.svg)](https://huggingface.co/datasets/HIT-TMG/VisualFD-27k) | 对话标注、语音分片和源视频索引。 |
-| 评测基准 | **VisualFD-Bench** | [![Hugging Face](assets/access-dataset.svg)](https://huggingface.co/datasets/HIT-TMG/VisualFD-Bench) | 三项全双工任务，共 300 个中英文样本。[评测结果与方法](https://slai-aitp-team.github.io/VisualFD-27K/#results) |
+| 评测基准 | **[VisualFD-Bench](evaluation/README_zh.md)** | [![Hugging Face](assets/access-dataset.svg)](https://huggingface.co/datasets/HIT-TMG/VisualFD-Bench) | 三项全双工任务，共 300 个中英文样本。[评测结果与方法](https://slai-aitp-team.github.io/VisualFD-27K/#results) |
 | 演示 | **交互演示** | [![播放示例](assets/access-demos.svg)](https://slai-aitp-team.github.io/VisualFD-27K/#examples) | 中英文各 5 段对话，视频、双轨语音与字幕同步播放。 |
 | 快速上手 | **对话元数据** | [![查看指南](assets/access-quickstart.svg)](#快速上手) | 下载元数据，查看对话记录。 |
 | 论文 | **VisualFD-27k** | ![即将发布](assets/access-paper.svg) | 介绍生成方法、语料和评测的技术报告。 |

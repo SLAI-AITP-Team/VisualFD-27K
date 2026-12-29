@@ -1,6 +1,17 @@
-# VisualFD-Bench
+<h1 align="center">
+  <a href="https://slai-aitp-team.github.io/VisualFD-27K/#results"><img src="../assets/visualfd-bench.svg" width="460" alt="VisualFD-Bench"></a>
+</h1>
 
-[VisualFD-27k](../README_zh.md) · [English](README.md) · **简体中文** · [双语测试集](https://huggingface.co/datasets/HIT-TMG/VisualFD-Bench)
+<p align="center">
+  <a href="https://slai-aitp-team.github.io/VisualFD-27K/"><img src="../assets/project.svg" alt="项目主页"></a>
+  <a href="https://huggingface.co/datasets/HIT-TMG/VisualFD-27k"><img src="../assets/huggingface.svg" alt="训练集"></a>
+  <a href="https://huggingface.co/datasets/HIT-TMG/VisualFD-Bench"><img src="../assets/benchmark.svg" alt="评测集"></a>
+  <a href="https://slai-aitp-team.github.io/VisualFD-27K/#examples"><img src="../assets/demos.svg" alt="交互演示"></a>
+</p>
+
+<p align="center"><a href="README.md">English</a> · <strong>简体中文</strong></p>
+
+[VisualFD-27k](../README_zh.md) · [评测结果](https://slai-aitp-team.github.io/VisualFD-27K/#results) · [运行评测](RUNNING.md)
 
 用户插话时，助手多久能停下？用户停顿后改口，助手能否等到问题问完？画面变化后，助手会主动修正吗？每种行为有 50 组场景，每组各测中文和英文一次。300 条测试共用 67 个源视频中的 119 个片段。
 

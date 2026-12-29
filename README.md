@@ -29,7 +29,7 @@
 | Type | Resource | Access | Description |
 | --- | --- | :---: | --- |
 | Dataset | **VisualFD-27k** | [![Hugging Face](assets/access-dataset.svg)](https://huggingface.co/datasets/HIT-TMG/VisualFD-27k) | Dialogue metadata, speech archives and video references. |
-| Benchmark | **VisualFD-Bench** | [![Hugging Face](assets/access-dataset.svg)](https://huggingface.co/datasets/HIT-TMG/VisualFD-Bench) | 300 bilingual examples across three full-duplex tasks. [Results and evaluation protocol](https://slai-aitp-team.github.io/VisualFD-27K/#results) |
+| Benchmark | **[VisualFD-Bench](evaluation/README.md)** | [![Hugging Face](assets/access-dataset.svg)](https://huggingface.co/datasets/HIT-TMG/VisualFD-Bench) | 300 bilingual examples across three full-duplex tasks. [Results and evaluation protocol](https://slai-aitp-team.github.io/VisualFD-27K/#results) |
 | Demo | **Interactive demos** | [![Play demos](assets/access-demos.svg)](https://slai-aitp-team.github.io/VisualFD-27K/#examples) | Five Chinese and five English dialogues with synchronized video, speech and transcripts. |
 | Quickstart | **Dialogue metadata** | [![View guide](assets/access-quickstart.svg)](#quickstart) | Download metadata and explore dialogue records. |
 | Paper | **VisualFD-27k** | ![Coming soon](assets/access-paper.svg) | Technical report on Visual-FD, the corpus and its evaluation. |

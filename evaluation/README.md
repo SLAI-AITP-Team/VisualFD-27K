@@ -1,6 +1,17 @@
-# VisualFD-Bench
+<h1 align="center">
+  <a href="https://slai-aitp-team.github.io/VisualFD-27K/#results"><img src="../assets/visualfd-bench.svg" width="460" alt="VisualFD-Bench"></a>
+</h1>
 
-[VisualFD-27k](../README.md) · **English** · [简体中文](README_zh.md) · [Dataset](https://huggingface.co/datasets/HIT-TMG/VisualFD-Bench)
+<p align="center">
+  <a href="https://slai-aitp-team.github.io/VisualFD-27K/"><img src="../assets/project.svg" alt="Project Page"></a>
+  <a href="https://huggingface.co/datasets/HIT-TMG/VisualFD-27k"><img src="../assets/huggingface.svg" alt="Dataset"></a>
+  <a href="https://huggingface.co/datasets/HIT-TMG/VisualFD-Bench"><img src="../assets/benchmark.svg" alt="Benchmark"></a>
+  <a href="https://slai-aitp-team.github.io/VisualFD-27K/#examples"><img src="../assets/demos.svg" alt="Demos"></a>
+</p>
+
+<p align="center"><strong>English</strong> · <a href="README_zh.md">简体中文</a></p>
+
+[VisualFD-27k](../README.md) · [Results](https://slai-aitp-team.github.io/VisualFD-27K/#results) · [Run the evaluation](RUNNING.md)
 
 What happens when the user interrupts, changes their mind, or stays silent while the image changes? Each task has 50 scenarios recorded in Mandarin and English. The 300 trials share 119 clips from 67 source videos.
 
