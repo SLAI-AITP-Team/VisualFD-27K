@@ -1,0 +1,8 @@
+CREATE TABLE IF NOT EXISTS visits (
+  day TEXT NOT NULL,
+  visitor BLOB NOT NULL,
+  source TEXT NOT NULL,
+  region TEXT NOT NULL,
+  views INTEGER NOT NULL DEFAULT 1,
+  PRIMARY KEY (day, visitor)
+) WITHOUT ROWID;
