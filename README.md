@@ -12,6 +12,7 @@
 </p>
 
 <p align="center">
+  <a href="https://arxiv.org/abs/2612.46430"><img src="assets/paper.svg" alt="arXiv:2612.46430"></a>
   <a href="https://slai-aitp-team.github.io/VisualFD-27K/"><img src="assets/project.svg" alt="Project Page"></a>
   <a href="https://huggingface.co/datasets/HIT-TMG/VisualFD-27k"><img src="assets/huggingface.svg" alt="Dataset"></a>
   <a href="https://huggingface.co/datasets/HIT-TMG/VisualFD-Bench"><img src="assets/benchmark.svg" alt="Benchmark"></a>
@@ -32,7 +33,7 @@
 | Benchmark | **[VisualFD-Bench](evaluation/README.md)** | [![Hugging Face](assets/access-dataset.svg)](https://huggingface.co/datasets/HIT-TMG/VisualFD-Bench) | 300 bilingual examples across three full-duplex tasks. [Results and evaluation protocol](https://slai-aitp-team.github.io/VisualFD-27K/#results) |
 | Demo | **Interactive demos** | [![Play demos](assets/access-demos.svg)](https://slai-aitp-team.github.io/VisualFD-27K/#examples) | Five Chinese and five English dialogues with synchronized video, speech and transcripts. |
 | Quickstart | **Dialogue metadata** | [![View guide](assets/access-quickstart.svg)](#quickstart) | Download metadata and explore dialogue records. |
-| Paper | **VisualFD-27k** | ![Coming soon](assets/access-paper.svg) | Technical report on Visual-FD, the corpus and its evaluation. |
+| Paper | **VisualFD-27k** | [![PDF](assets/access-paper.svg)](https://arxiv.org/pdf/2612.46430) | Technical report on Visual-FD, the corpus and its evaluation. |
 
 ## Dataset
 
@@ -168,11 +169,17 @@ The model handled interruptions and pauses more effectively, gaining **11.00 poi
 ## Citation
 
 ```bibtex
-@misc{visualfd27k,
-  author = {{AI Training Platform Team, Shenzhen Loop Area Institute}},
-  title = {{VisualFD-27k}},
-  howpublished = {Hugging Face Datasets},
-  url = {https://huggingface.co/datasets/HIT-TMG/VisualFD-27k}
+@misc{wang2026visualfd27kbuilding27khouraudiovisual,
+  title={VisualFD-27k: Building 27k-Hour Audio-Visual Full-Duplex Dialogue with Streaming Causal Vision-Speech Rollout},
+  author={Kuang Wang and Yunxin Li and Zhaokai Sun and Zhenyu Liu and
+          Yitian Rong and Longteng Zhao and Taihua Chen and Xuanyu Zhang and
+          Yunrong Ma and Shuhan Zhang and Zhengjun Yue and Baotian Hu and
+          Min Zhang and Haizhou Li},
+  year={2026},
+  eprint={2612.46430},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  url={https://arxiv.org/abs/2612.46430},
 }
 ```
 

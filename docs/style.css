@@ -3599,14 +3599,6 @@ html[lang="zh-CN"] .scores table {
   outline-offset: 3px;
 }
 
-#paper {
-  color: #cbd5ed;
-  background: transparent;
-  border-style: dashed;
-}
-
-#paper svg:first-child { color: var(--resource-muted); }
-
 .citation {
   min-width: 0;
   border: 1px solid var(--resource-edge);

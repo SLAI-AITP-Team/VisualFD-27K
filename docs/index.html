@@ -6,8 +6,8 @@
 <meta name="description" content="Explore VisualFD-27k, a dataset of 597,705 Chinese and English full-duplex dialogues over 300,908 real-world videos, with 27,318.2 hours of interaction.">
 <title>VisualFD-27k: Building 27k-Hour Audio-Visual Full-Duplex Dialogue with Streaming Causal Vision–Speech Rollout</title>
 <link rel="icon" href="./fold.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./style.css?21d14e37c6">
-<script defer src="./locale.js?0a69b67ef6"></script>
+<link rel="stylesheet" href="./style.css?5222c569fa">
+<script defer src="./locale.js?d453c96298"></script>
 <script defer src="./examples.js?selected-scenes"></script>
 <script defer src="./app.js?0a3607d475"></script>
 </head>
@@ -99,7 +99,7 @@ SOFTWARE.
       </div>
       <div class="actions">
         <a class="watch" href="#examples"><svg aria-hidden="true"><use href="#play"/></svg>Play Demo</a>
-        <a href="#paper"><svg aria-hidden="true"><use href="#document"/></svg><span>Paper <small>coming soon</small></span></a>
+        <a href="https://arxiv.org/pdf/2612.46430"><svg aria-hidden="true"><use href="#document"/></svg><span>Paper <small>PDF</small></span></a>
         <a href="https://huggingface.co/datasets/HIT-TMG/VisualFD-27k"><svg aria-hidden="true"><use href="#hf-mark"/></svg>Hugging Face<svg class="ext-arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
         <a href="https://github.com/SLAI-AITP-Team/VisualFD-27K" aria-label="GitHub, VisualFD-27k repository"><svg aria-hidden="true"><use href="#github-mark"/></svg>GitHub<svg class="ext-arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
@@ -1025,21 +1025,29 @@ for turn in record["turns"]:
           <small>GitHub</small>
           <svg class="resource-arrow" aria-hidden="true"><use href="#arrow"/></svg>
         </a>
-        <div id="paper">
+        <a id="paper" href="https://arxiv.org/pdf/2612.46430">
           <svg aria-hidden="true"><use href="#document"/></svg>
           <span>Paper</span>
-          <small>PDF coming soon</small>
-        </div>
+          <small>arXiv:2612.46430</small>
+          <svg class="resource-arrow" aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
       </div>
       <section class="citation" aria-labelledby="citation-title">
         <div class="citation-head">
           <h3 id="citation-title">Cite VisualFD-27k</h3>
           <button type="button" id="copy-citation" aria-live="polite">Copy BibTeX</button>
         </div>
-        <pre><code id="bibtex" lang="en">@misc{visualfd27k,
-  title = {{VisualFD-27k}},
-  howpublished = {Hugging Face Datasets},
-  url = {https://huggingface.co/datasets/HIT-TMG/VisualFD-27k}
+        <pre><code id="bibtex" lang="en">@misc{wang2026visualfd27kbuilding27khouraudiovisual,
+  title={VisualFD-27k: Building 27k-Hour Audio-Visual Full-Duplex Dialogue with Streaming Causal Vision-Speech Rollout},
+  author={Kuang Wang and Yunxin Li and Zhaokai Sun and Zhenyu Liu and
+          Yitian Rong and Longteng Zhao and Taihua Chen and Xuanyu Zhang and
+          Yunrong Ma and Shuhan Zhang and Zhengjun Yue and Baotian Hu and
+          Min Zhang and Haizhou Li},
+  year={2026},
+  eprint={2612.46430},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  url={https://arxiv.org/abs/2612.46430},
 }</code></pre>
       </section>
     </div>

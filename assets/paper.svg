@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="124" height="28" viewBox="0 0 124 28" role="img" aria-label="Paper coming soon">
-  <title>Paper coming soon</title>
-  <rect width="124" height="28" rx="6" fill="#E9EDF4"/>
-  <g transform="translate(14 6)" fill="none" stroke="#49576C" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9.1 1.1H4q-1.5 0-1.5 1.5v10.8q0 1.5 1.5 1.5h8q1.5 0 1.5-1.5V5.5Z M9.1 1.3v4.3h4.2M5.3 8.6h5.4M5.3 11.5h3.6"/></g>
-  <text x="73" y="18.3" text-anchor="middle" fill="#49576C" font-family="Arial, sans-serif" font-size="12.5" font-weight="bold">Paper · Soon</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="124" height="28" viewBox="0 0 124 28" role="img" aria-label="arXiv:2612.46430">
+  <title>arXiv:2612.46430</title>
+  <rect width="124" height="28" rx="6" fill="#B31B1B"/>
+  <g transform="translate(14 6)" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9.1 1.1H4q-1.5 0-1.5 1.5v10.8q0 1.5 1.5 1.5h8q1.5 0 1.5-1.5V5.5Z M9.1 1.3v4.3h4.2M5.3 8.6h5.4M5.3 11.5h3.6"/></g>
+  <text x="73" y="18.3" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="12.5" font-weight="bold">arXiv</text>
 </svg>

@@ -5,7 +5,6 @@ const translations = {
     "VisualFD-27k：基于流式因果视觉–语音推演生成的 2.7 万小时视听全双工对话数据集",
   "Play Demo": "播放示例",
   "Paper": "论文",
-  "coming soon": "即将发布",
 
   // Navigation
   "Dataset Overview": "数据集概览",
@@ -245,7 +244,6 @@ const translations = {
   "seconds": "秒",
 
   // Section 5: Resources & Footer
-  "PDF coming soon": "PDF 待发布",
   "Dataset": "数据集",
   "Demo code": "演示代码",
   "Interactive demo": "交互演示",

@@ -1,8 +1,43 @@
 cff-version: 1.2.0
-message: "Please cite the VisualFD-27k dataset if you use it in your work."
+message: "Please cite the VisualFD-27k paper if you use the dataset or benchmark."
 type: dataset
 title: VisualFD-27k
 authors:
   - name: AI Training Platform Team, Shenzhen Loop Area Institute
 url: https://huggingface.co/datasets/HIT-TMG/VisualFD-27k
 repository-code: https://github.com/SLAI-AITP-Team/VisualFD-27K
+preferred-citation:
+  type: article
+  title: "VisualFD-27k: Building 27k-Hour Audio-Visual Full-Duplex Dialogue with Streaming Causal Vision-Speech Rollout"
+  authors:
+    - family-names: Wang
+      given-names: Kuang
+    - family-names: Li
+      given-names: Yunxin
+    - family-names: Sun
+      given-names: Zhaokai
+    - family-names: Liu
+      given-names: Zhenyu
+    - family-names: Rong
+      given-names: Yitian
+    - family-names: Zhao
+      given-names: Longteng
+    - family-names: Chen
+      given-names: Taihua
+    - family-names: Zhang
+      given-names: Xuanyu
+    - family-names: Ma
+      given-names: Yunrong
+    - family-names: Zhang
+      given-names: Shuhan
+    - family-names: Yue
+      given-names: Zhengjun
+    - family-names: Hu
+      given-names: Baotian
+    - family-names: Zhang
+      given-names: Min
+    - family-names: Li
+      given-names: Haizhou
+  year: 2026
+  journal: "arXiv preprint arXiv:2612.46430"
+  url: https://arxiv.org/abs/2612.46430

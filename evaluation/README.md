@@ -3,6 +3,7 @@
 </h1>
 
 <p align="center">
+  <a href="https://arxiv.org/abs/2612.46430"><img src="../assets/paper.svg" alt="arXiv:2612.46430"></a>
   <a href="https://slai-aitp-team.github.io/VisualFD-27K/"><img src="../assets/project.svg" alt="Project Page"></a>
   <a href="https://huggingface.co/datasets/HIT-TMG/VisualFD-27k"><img src="../assets/huggingface.svg" alt="Dataset"></a>
   <a href="https://huggingface.co/datasets/HIT-TMG/VisualFD-Bench"><img src="../assets/benchmark.svg" alt="Benchmark"></a>
